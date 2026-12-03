@@ -12,7 +12,7 @@
 | 地图索引、单仓单图和共享发布仓 | [地图源入口](examples/maps-example.toml) · [固定 tag 地图子源](examples/maps-document.toml) |
 | 地图 Release 正文 | [逐关中英文名、依赖和冲突](examples/map-release-note.md) · [地图制作指南](docs/map-sources.md) |
 | 官方 MOD 永久换仓 | [跳过启动片头](mods/mods-azhe-others.toml#L710) |
-| 官方 MOD 地区镜像 | [主仓](mods/mods-guojia99.toml#L29-L58) · [地区镜像与分卷摘要](mods/mods-guojia99.toml#L627-L646) |
+| 官方 MOD 地区切换 | [GitHub 国际条目](mods/mods-guojia99.toml#L3) · [Gitee 中国大陆条目](mods/mods-guojia99.toml#L625) · [附件摘要](mods/mods-guojia99.toml#L1247) |
 
 使用示例时，按实际仓库、包名和插件身份填写字段。父源与相对路径引用的子源要一起发布。上面的示例文件独立于生产入口 [mods.toml](mods.toml) 和 [maps.toml](maps.toml)。
 
@@ -597,7 +597,7 @@ Mermaid 也可用于 README 和 Release 日志中的流程图、时序图、饼�
 
 仓库源中的每个 `[[repositories]]` 都可以直接来自软件的导出配置。导出内容里的 `source_id` 只代表导出时的本地来源，发布仓库源时不需要手动修改；管理器下载仓库源后会忽略这些旧值，并统一写入当前仓库源配置的唯一 ID。
 
-## MOD 换仓与地区镜像
+## MOD 换仓与地区切换
 
 ### 永久换仓
 
@@ -616,15 +616,18 @@ replaces = [{ provider = "gitee", username = "ch3ngyz", repository = "Overcooked
 
 每项写明旧平台、所有者、仓库和渠道。渠道须与新条目相同，当前官方源包只允许一个新条目接替这条旧发布线，并须从可达的源文档中移除旧条目。旧条目仍存在时，仅调整地区、停用条目或刷新失败都不算移除。
 
-### 按地区使用同一个 MOD 的镜像
+### 按地区配置同一个 MOD 的仓库
 
-官方 DIYLevel Web 前置采用 GitHub 与 Gitee 两个 Release 地址。国际地区用 GitHub，中国大陆用 Gitee。两端共用主插件 GUID、安装目录和依赖配置，各自声明实际的发布仓库和资产匹配规则。 [主仓](mods/mods-guojia99.toml#L29-L58) · [地区镜像与分卷摘要](mods/mods-guojia99.toml#L627-L646)
+和街机 MOD 一样，为每个地区写一条普通的 `[[repositories]]`。两条记录使用同一个主插件 GUID、发布渠道和安装目录，各自填写实际的仓库坐标和资产匹配规则。DIYLevel Web 前置的两条记录都使用 `plugin_guid = "oc2.oc2diylevelruntimewloader"`，对应的主 DLL 是 `Loader.dll`。[完整 TOML 示例](mods/mods-guojia99.toml)
 
-- 主条目保留 `region = ""`，用 `mirror_primary_region = "global"` 声明主仓地区。
-- 在主条目下添加一个 `[[repositories.mirrors]]`，填写另一平台的 `provider`、`username`、`repository`、`region = "cn"` 和 `asset_rules`。
-- `[repositories.mirrors.release_asset_digests."<tag>"]` 按实际 Release tag 和附件全名填 SHA-256。分卷包为每一卷分别提供摘要，包括最终的 `.zip`。
+| `region` | `provider` | `username` | `repository` |
+| --- | --- | --- | --- |
+| `cn` | `gitee` | `ch3ngyz` | `Overcooked-2-DIYLevel-Runtime-WLoader` |
+| `global` | `github` | `guojia99` | `OC2DIYLevelRuntimeWLoader` |
 
-这套地区镜像需要包含管理器提交 `90dab21` 的构建，适配时间晚于公开版 2.5.8。官方 WLoader 同版本换仓时，管理器校验目标包并核对本地清单和实际安装文件。文件集合与内容一致时，确认后只更新清单，保留已有文件和启停状态。双向接管和分卷摘要校验以构建内置的官方 WLoader 配置为准。
+管理器按设置中的地区显示对应记录。同一个 MOD 可以由不同的账号在不同平台发布。包含地区续接适配的构建会在同一官方源中，按主插件 GUID、Release 渠道和安装目录配对两区各自唯一的可用条目。旧清单保存的平台、账号和仓库名用于核对原安装来自哪条发布线。已安装的用户切换地区后，可在目标仓库选择同版本并确认换仓。目标包通过校验且与本地清单、实际安装文件一致时，管理器只更新清单归属，保留文件和启停状态。这项改动晚于公开版 2.5.8。
+
+Gitee 条目使用 `[repositories.release_asset_digests."<tag>"]` 记录 Release 附件的 SHA-256。键为 API 返回的附件全名。分卷包需要为每一卷分别填写摘要，包括最终的 `.zip`。管理器按构建内置的官方 WLoader 配置核对这些摘要。[分卷摘要示例](mods/mods-guojia99.toml#L1250)
 
 ## 声明依赖、冲突和兼容
 
