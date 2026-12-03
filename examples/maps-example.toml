@@ -1,11 +1,11 @@
 # 地图源入口示例。请按实际发布方式选用所需条目，并替换仓库坐标和地图信息。
 type = "map"
 
-# 子文档维护地图条目。相对路径以当前文件为基准。
+# 子文档维护地图条目。`./` 表示与入口文件在同一目录。
 [[map_sources]]
 id = "example-map-document"
 mode = "document"
-url = "maps-document.toml"
+url = "./maps-document.toml"
 nickname_i18n.zh-CN = "示例地图源"
 nickname_i18n.en = "Example Map Source"
 

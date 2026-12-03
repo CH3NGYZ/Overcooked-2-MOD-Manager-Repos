@@ -3,6 +3,6 @@ type = "mod"
 
 [[repository_sources]]
 id = "example-skiploading"
-url = "mods-skiploading.toml"
+url = "./mods-skiploading.toml"
 nickname_i18n.zh-CN = "示例工具"
 nickname_i18n.en = "Example utilities"
