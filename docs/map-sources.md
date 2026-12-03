@@ -6,7 +6,7 @@
 
 | | MOD 仓库源 | 地图源 |
 |---|---|---|
-| 索引文件 | `repositories.toml` | `maps.toml` |
+| 索引文件 | `mods.toml` | `maps.toml` |
 | 收录对象 | BepInEx 插件 | DIYLevel 关卡集（ZIP） |
 | 绑定本地 | `plugin_guid`（DLL 内嵌） | `author` + `level_set_name`（info 内嵌） |
 | 安装单元 | MOD 包（可含多个 DLL） | 恰好一个关卡集 |
@@ -14,7 +14,7 @@
 
 ## 1. 三种发布形态（`document` / `repository` / `release-tags`）
 
-地图只分发 ZIP，一个 ZIP 里**恰好一个**关卡集。仓库怎么组织有两种写法：
+在线地图以包含单个关卡集的 ZIP 发布。下表列出三种来源写法。 [可复制的地图索引示例](../examples/maps-example.toml)
 
 | 形态 | 一个仓库 | 地图条目写在哪 | 读源时要联网吗 |
 |---|---|---|---|
@@ -239,6 +239,7 @@ daxue_v0.3.2.zip
 |---|---|---|
 | `level_set_name` | 本地关卡集的 `levelSetName` | 块无效，该 Release 跳过并记 warn |
 | `level_set_name_zh` | 中文名 | 允许为空 |
+| `level_names` | 按 `info` 顺序填写的关卡名称列表 | 每项用 `name` 和可选的 `name_zh`，地图安装页可按任一名称搜索 |
 | `author` | 本地关卡集的 `author`，官方导出常为空串 | 允许为空，但绑定按空串比对 |
 | `name_i18n.<locale>` | 卡片标题（五语） | 退回 `level_set_name_zh`，再退回 `level_set_name` |
 | `group_i18n.<locale>` | 分类名（五语），只影响分桶、不参与身份 | 与 `name_i18n` 相同（一 tag 一张图，各自成一类）；`tools/oc2-info` 生成时默认把中英都写成 `author` |
@@ -310,6 +311,12 @@ conflicts = { "oc2.oc2diylevelruntimewloader" = { version = ">=4.0.0", prereleas
 ```
 
 `optional = true` 表示这条关系只是提示、不参与「缺依赖」判定（只对 `requires` 有意义）。
+
+#### 按目录或文件声明冲突
+
+GUID 冲突可以添加 `location`，填写游戏根目录下的相对插件目录。管理器检查该目录及其子目录，省略时检查 `BepInEx/plugins` 及其子目录。
+
+地图还可声明普通文件冲突。Release 正文的 `[conflicts]` 里以文件名为键，填 `filepath` 和可选的 SHA-256 `hash`。地图源 TOML 使用 `[[maps.file_conflicts]]`（内联地图使用 `[[map_sources.map.file_conflicts]]`），把文件名单独写入 `filename`。`filepath` 从游戏根目录算起。提供摘要时，先核对声明路径，再按摘要查找插件目录内改名或移位的文件。完整搜索没有命中时，按路径和文件名匹配。 [TOML 子源示例](../examples/maps-document.toml) · [Release 正文示例](../examples/map-release-note.md)
 
 #### 按地图版本换一套依赖
 
@@ -470,10 +477,7 @@ builtin = true
 5. 仓库地址与 `maps.toml` 里声明的 `provider` / `username` / `repository` 完全一致；
 6. 源加载时管理器会自动读这个仓库的 Release；发完新 tag 后在管理器里点一次「刷新地图源」。
 
-发布后自测分两条路：
-
-- **默认路径**：`builtin_map_sources_only` 默认关闭，刷新先读远端 `maps.toml`；远端读不到（官方 Repos 仓里 `maps.toml` 目前仍是 404）时 `refresh_map_sources` 回退到 `src-tauri/resources/maps.toml` 里的内置声明并记 `bundled-fallback`，下次刷新继续先试远端。打开「仅使用内置地图源」则只读内置声明（`release-tags` 条目仍要联网读 Release）。内置索引现在只有 `community-maps`：改它指向的 GitHub 仓库后，在管理器里点一次刷新即可。若要在索引里加随包 `repository` / `document` 条目，改完 `maps.toml` 要重启 dev 进程（`build.rs` 把它编进二进制）。
-- **对比线上内容**：默认已经是远端索引；要看内置快照就临时打开「仅使用内置地图源」再刷新，验完关回去。远端 `maps.toml` 目前 404，所以远端刷新会落到 bundled 回退。
+发布后在管理器的地图安装页刷新对应源，核对地图卡片、版本和可下载的资产。填写了 `level_names` 时，可分别用其中的中文名和英文名搜索。官方地图索引与 MOD、代理及请求计划随同一份源码包读取，可在「设置 → 数据来源」切换实际读取渠道。
 
 ## 6. 常见失败与原因
 

@@ -1,0 +1,39 @@
+# 地图源入口示例。请按实际发布方式选用所需条目，并替换仓库坐标和地图信息。
+type = "map"
+
+# 子文档维护地图条目。相对路径以当前文件为基准。
+[[map_sources]]
+id = "example-map-document"
+mode = "document"
+url = "maps-document.toml"
+nickname_i18n.zh-CN = "示例地图源"
+nickname_i18n.en = "Example Map Source"
+
+# 整个仓库只发布同一张地图，每个 Release 对应它的一个版本。
+[[map_sources]]
+id = "example-garden-map"
+mode = "repository"
+provider = "github"
+username = "example"
+repository = "OC2-Garden-Map"
+nickname_i18n.zh-CN = "花园厨房"
+nickname_i18n.en = "Garden Kitchen"
+
+[map_sources.map]
+level_set_name = "GardenKitchen"
+level_set_name_zh = "花园厨房"
+author = "ExampleAuthor"
+name_i18n.zh-CN = "花园厨房"
+name_i18n.en = "Garden Kitchen"
+asset_rules = [{ type = "glob", value = "garden-kitchen_v*.zip" }]
+
+# 一个仓库可以发布多张地图。每张地图用一个固定 tag。
+# 请把 map-release-note.md 的示例声明放到对应的 Release 正文里。
+[[map_sources]]
+id = "example-map-releases"
+mode = "release-tags"
+provider = "github"
+username = "example"
+repository = "OC2-Community-Maps"
+nickname_i18n.zh-CN = "示例地图合集"
+nickname_i18n.en = "Example Map Collection"

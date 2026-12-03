@@ -1,0 +1,25 @@
+type = "mod"
+
+[[repositories]]
+provider = "github"
+username = "CH3NGY2"
+repository = "Overcooked-2-SkipLoading"
+enabled = true
+download_mode = "release"
+channel = "all"
+asset_rules = [
+  { type = "regex", value = '^Overcooked-2-SkipLoading-v\d+\.\d+\.\d+\.zip$' },
+]
+install_target = "BepInEx/plugins"
+
+# 换仓时应保持主插件 GUID，并按实包填写本地文件名。
+plugin_guid = "com.ch3ngyz.plugin.skiploading"
+local_original_filename = "OC2SkipLoading.dll"
+# 如需按本地版本区分发布线，可填写匹配 DLL 或清单版本的 version_regex。
+
+name_i18n.zh-CN = "跳过启动片头"
+name_i18n.en = "Skip Startup Intro"
+group_i18n.zh-CN = "实用工具"
+group_i18n.en = "Utilities"
+note_i18n.zh-CN = "自动跳过游戏启动时的品牌片头。"
+note_i18n.en = "Automatically skips the startup logos."

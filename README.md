@@ -2,7 +2,81 @@
 
 本文面向《胡闹厨房 2》MOD 作者和仓库源维护者，说明如何制作、分享和维护管理器能够读取的 TOML 仓库源。
 
-一个 MOD 仓库条目通过 `provider`、`username`、`repository` 指定 GitHub 或 Gitee 项目，可选择下载 Release 资产或指定分支中的单个文件。仓库源文件可以包含多个 MOD 仓库，也可以引用其他仓库源，组织成父源和子源。具体 MOD 仓库不填写 `url`；仓库源和加速来源继续使用 `url` 指向文件。
+一个 MOD 仓库条目通过 `provider`、`username`、`repository` 指定 GitHub、Gitee 或 GitCode 项目，可选择下载 Release 资产或指定分支中的单个文件。仓库源文件可以包含多个 MOD 仓库，也可以引用其他仓库源，组织成父源和子源。具体 MOD 仓库不填写 `url`；仓库源和代理来源继续使用 `url` 指向文件。
+
+## 配置示例
+
+| 用途 | 示例 |
+| --- | --- |
+| MOD 父源引用子源 | [MOD 源入口](examples/mods-example.toml) · [MOD 子源](examples/mods-skiploading.toml) |
+| 地图索引、单仓单图和共享发布仓 | [地图源入口](examples/maps-example.toml) · [固定 tag 地图子源](examples/maps-document.toml) |
+| 地图 Release 正文 | [逐关中英文名、依赖和冲突](examples/map-release-note.md) · [地图制作指南](docs/map-sources.md) |
+| 官方 MOD 永久换仓 | [跳过启动片头](mods/mods-azhe-others.toml#L710) |
+| 官方 MOD 地区镜像 | [主仓](mods/mods-guojia99.toml#L29-L58) · [地区镜像与分卷摘要](mods/mods-guojia99.toml#L627-L646) |
+
+使用示例时，按实际仓库、包名和插件身份填写字段。父源与相对路径引用的子源要一起发布。上面的示例文件独立于生产入口 [mods.toml](mods.toml) 和 [maps.toml](maps.toml)。
+
+## 请求计划与地区默认值
+
+源文档顶部可以声明 `type = "mod"` 或 `type = "map"`。MOD 入口只接受 MOD 源，地图入口只接受地图源。旧文件省略时由入口补齐。具体计划定义集中在官方 `network-plans.toml` 的 `[[request_plans]]` 中，`[[default_plans]]` 登记 provider、type 和地区对应的计划 ID。
+
+```toml
+type = "mod"
+
+[network_plan]
+mainland = "github-mainland"
+international = "github-public"
+```
+
+地区键使用 `mainland`、`international`；`github-public` 中的 public 是计划名的一部分。未写的地区自动取默认表：GitHub 中国大陆使用 `github-mainland`，国际地区使用 `github-public`；Gitee、GitCode 两地区分别使用各自的 `gitee-public`、`gitcode-public`。
+
+`default_plans` 和 `request_plans` 的 `type` 支持列表：相同策略可写 `type = ["mod", "map"]`，同时适用于 MOD 和地图。旧的 `type = "mod"` / `"map"` 单字符串仍可读取。源文档和具体仓库自身的 `type` 继续表示单一职责。
+
+```toml
+[[default_plans]]
+type = ["mod", "map"]
+provider = "github"
+mainland = "github-mainland"
+international = "github-public"
+```
+
+当前三平台的公开 MOD/地图合用四份计划（GitHub 分大陆和国际）；清雨青雪地图的代理专用计划保持 `type = ["map"]` 并独立引用。以后某类仓库需要不同策略时，再建立对应类型的计划，并调整默认映射或源级引用。同 provider 的默认映射类型不能重叠，所引用计划必须支持映射中的全部类型；空列表、重复类型和未知类型会被拒绝。
+
+合并后的计划使用不带 mod/map 后缀的 ID。计划的 `aliases` 保存旧 `*-mod`、`*-map` ID，已有源引用仍能解析并继续局部覆盖，不保留重复计划；别名与计划 ID 使用同一命名空间，不能冲突。
+
+源、子源和具体仓库均可设置 `network_plan`；优先级为具体仓库、最近源/父源、默认表。地区值既可为字符串计划 ID，也可为对象。例如在一个 `[[repositories]]` 条目内：
+
+```toml
+network_plan.mainland = "github-mainland"
+network_plan.international = { id = "github-public", release = { race = false, max_parallelism = 1, download_threads = 4 } }
+```
+
+也可以写 `network_plan.international.release = { race = false, max_parallelism = 1, download_threads = 4 }`，继承当前计划的候选路由并覆盖这三项。原计划已经顺序下载时，可只覆盖 `download_threads`。未写的地区、策略和字段继续继承；显式写 `id` 则从该计划重新开始，不继承父源的局部覆盖。`route` 数组整体替换。代理只能引用受信清单中的 ID，源不能定义全局代理。
+
+源条目不再声明顶层 `download_threads`。计划的 `release.download_threads`、`raw.download_threads` 控制单个候选的分片数（1–32）；`max_parallelism` 控制完整文件候选并发（1–3）。`race = true` 时每候选必须单线程；顺序模式要求 `max_parallelism = 1`，按 route 顺序尝试并在成功后停止。当前所有内置计划默认单线程。未知 ID、provider/type 不匹配、错误代理职责及非法并发组合会被拒绝。旧配置的顶层线程字段只兼容读取，不决定下载行为，也不再导出。
+
+MOD 与地图 Release 支持经典分卷 ZIP：例如 `example_v1.z01`、`example_v1.z02`、`example_v1.zip` 必须上传在同一个 Release，安装规则仍匹配最后的 `.zip`。管理器按完整文件名去掉 `.zip` 后的名称精确查找分卷，要求从 `.z01` 连续编号（最多 `.z99`），拒绝缺号、重复和越界；没有匹配分卷时保持普通单文件下载。分卷 ZIP64 与 `.zip.001` 格式暂不支持。
+
+最多两卷同时下载，每卷继承 Release 请求计划的候选、线程及代理设置，候选耗尽后最多额外重试三次；每卷校验已知大小和可用 SHA-256，全部成功后修正 ZIP 磁盘与偏移并校验完整 ZIP，再进入原安装流程。下载浮层分别显示唯一字节总进度、各卷状态、整卷重试及候选尝试，取消或失败会清理本次下载的临时文件。
+
+API 请求按所选计划排列。官方 API 使用仓库适用的 Token 或匿名访问，代理请求始终匿名。受信计划随应用内置，也可随选中的官方源更新。客户端读取已发布或内置的计划。
+
+粘贴安装时，平台 Release 和 Raw 链接按平台、地区及 MOD/地图选择默认计划。其它直链沿用直接下载。带查询参数的文件链接只使用计划中的直连步骤，保护链接中的访问凭据。BepInEx 固定安装包按实际附件平台和地区选择默认 Release 计划。MOD README 的默认分支使用仓库 API 计划，正文使用同一仓库的 Raw 计划。API、README 和小型地图源文档的每个候选独立使用设置中的 API 超时。大文件使用设置中的首字节超时，收到数据后可继续传输。
+
+### 头像请求
+
+头像也是计划的子策略，写在同一个 `[[request_plans]]` 的 `[request_plans.avatars]` 下，与 `api`、`release`、`raw` 同级。以下片段应放在已有 GitHub 计划内：
+
+```toml
+[request_plans.avatars]
+url_template = "https://github.com/{owner}.png"
+route = [{ kind = "direct" }, { kind = "proxy", id = "cdn-akaere-avatar" }]
+max_parallelism = 1
+```
+
+`url_template` 固定为对应平台的 `https://github.com/{owner}.png`、`https://gitcode.com/{owner}.png` 或 `https://gitee.com/{owner}.png`，用户名按路径段编码。GitHub 先直连，再按 route 顺序尝试 `intent = "avatar"` 的代理，成功立即停止；Gitee、GitCode 只允许直连。头像不竞速、不分片，`race` 省略或为 false，`download_threads` 省略或为 1，`max_parallelism` 必须为 1。不能引用 Raw/Release/API 代理。
+
+头像按平台与用户名共享，使用该平台当前地区默认 MOD 计划的 avatars 子表；当前 MOD/map 共用计划，因此两类仓库显示相同头像。仓库的局部 `network_plan` 覆盖仍适用于 API/Release/Raw，不改变共享头像策略。缺少 avatars 的旧计划可读取，但没有头像下载能力。头像保留 12 小时磁盘缓存与同用户名请求合并，失败时显示平台图标。
 
 ## 仓库源和导出配置的区别
 
@@ -14,7 +88,7 @@ provider = "github"
 username = "example"
 repository = "my-mod"
 download_mode = "release"
-region = "international"
+region = "global"
 channel = "all"
 install_target = "BepInEx/plugins"
 plugin_guid = "com.example.my-mod"
@@ -22,7 +96,6 @@ local_product_name = "My MOD"
 local_original_filename = "MyMod.dll"
 version_regex = ''
 max_release_count = 10
-download_threads = 16
 enabled = true
 
 name_i18n.zh-CN = "我的 MOD"
@@ -48,7 +121,6 @@ username = "gua248"
 repository = "Overcooked2-ManyRecipes"
 download_mode = "repository_file"
 branch = "master"
-download_threads = 4
 file_path = "bin/Release/OC2ManyRecipes.dll"
 plugin_guid = "dev.gua.overcooked.manyrecipes"
 local_product_name = "OC2ManyRecipes"
@@ -73,7 +145,7 @@ GitHub 文件地址按 `https://github.com/{username}/{repository}/raw/refs/head
 
 这些字段只属于软件“导出配置”生成的完整配置包。完整配置包用于在另一台管理器中导入，不能直接替代仓库源文件。
 
-仓库源可以使用 `.toml` 或 `.oc2repo.toml` 扩展名，例如 `repositories.toml` 或 `my-repositories.oc2repo.toml`。文件必须使用 UTF-8 编码；对外分享时，入口地址必须能够通过公开的 HTTP 或 HTTPS 地址返回 TOML 原文。
+仓库源可以使用 `.toml` 或 `.oc2repo.toml` 扩展名，例如 `mods.toml` 或 `my-repositories.oc2repo.toml`。文件必须使用 UTF-8 编码；对外分享时，入口地址必须能够通过公开的 HTTP 或 HTTPS 地址返回 TOML 原文。
 
 ### 在仓库源中声明其他仓库源
 
@@ -82,7 +154,7 @@ GitHub 文件地址按 `https://github.com/{username}/{repository}/raw/refs/head
 ```toml
 [[repository_sources]]
 id = "azhe-hostutilities"
-url = "repositories-azhe-hostutilities.toml"
+url = "mods/mods-azhe-hostutilities.toml"
 builtin = true
 
 [repository_sources.nickname_i18n]
@@ -107,12 +179,15 @@ zh-CN = "G_U_A"
 | 字段 | 是否必填 | 说明 |
 | --- | --- | --- |
 | `id` | 是 | 源的唯一标识，同一源文件中不能重复。建议使用字母、数字、点、短横线和下划线，首字符使用字母或数字。 |
-| `nickname_i18n` | 是 | 多语言昵称表，必须包含非空的 `zh-CN`。支持 `zh-CN`、`zh-TW`、`en`、`ko`、`ja`。 |
+| `nickname_i18n` | 新文档必填 | 多语言昵称表，建议明确包含非空 `zh-CN`；旧声明的兼容规则见下文。使用[支持的 12 种语言键](#多语言名称分组和简介)。 |
+| `note_i18n` | 否 | 安装页源标题旁的多语言说明；与昵称采用同一语言回退顺序，省略或内容为空时不显示，不从仓库地址生成说明。 |
 | `url` | 是 | 完整 HTTP(S) 直链，或相对于当前源所在仓库的文件路径。 |
-| `region` | 否 | `chinese_mainland` 仅中国大陆，`international` 仅非中国大陆；省略时对所有地区显示。 |
+| `region` | 否 | `cn` 仅中国大陆，`global` 仅国际地区；省略时对所有地区显示。 |
 | `builtin` | 否 | 子源是否继承父源的内置保护，普通自定义源通常省略。使用布尔值 `true` / `false`。 |
 
-`nickname_i18n` 根据当前界面语言选择昵称；当前语言缺失或为空时回落到 `zh-CN`，再回落到表里第一个非空值。`zh-CN` 是强制兜底值：它缺失或为空时整个源会被判为无效 —— 与仓库的 `name_i18n`、`group_i18n`、`note_i18n` 规则完全一致，不会出现「翻译表没有当前语言、单语字段又是另一种语言」这种两边都不是的状态。旧的单语 `nickname` 仍可读取，加载时会自动折叠进 `nickname_i18n.zh-CN`，但新文件不要再写它。
+展示昵称时依次选择当前界面语言、英文、简体中文、表里第一个非空值，最后使用单语镜像。为兼容旧文件，解析时优先使用 `zh-CN`，缺失时使用表里第一个非空翻译，再使用旧单语 `nickname`；解析后会补齐 `nickname_i18n.zh-CN` 和镜像值，没有任何非空昵称才报错。新文件建议明确填写非空 `zh-CN`，不要再写旧单语字段。
+
+`region` 的新文档统一使用 `cn` / `global`；省略或 `region = ""` 适用于两地区。历史 `chinese_mainland` / `international`（以及旧别名）仍兼容读取，保存时归一为新值。父源与条目的地区限制必须同时满足；不匹配的源既不展示，也不读取其下级文档或刷新其中条目。`network_plan.mainland` / `network_plan.international` 是请求计划选择字段，字段名保持不变。
 
 `region` 根据电脑地区设置筛选源，与界面语言无关：只想翻译同一个源的标题时，添加多语言表即可，不需要为了翻译重复声明源。同一 URL 可以按不同地区声明多个源，但每个源必须使用不同的 `id`。
 
@@ -126,7 +201,7 @@ zh-CN = "G_U_A"
 
 | `url` 写法 | 解析位置 |
 | --- | --- |
-| `mods/child.toml` | GitHub/Gitee raw 地址所属仓库的当前分支根目录。 |
+| `mods/child.toml` | GitHub/Gitee raw 或 Cloudflare、EdgeOne 官方代理地址所属仓库的当前分支根目录。 |
 | `./child.toml` | 当前源文件所在目录。 |
 | `../shared.toml` | 当前源文件所在目录的上一级，不能越过仓库分支根目录。 |
 | `https://example.com/child.toml` | 指定的完整直链。 |
@@ -147,7 +222,7 @@ GitHub 支持 `/raw/main/`、`/raw/refs/heads/master/` 和 `raw.githubuserconten
 
 具体 MOD 仓库使用三个必填字段：
 
-- `provider`：托管平台，填写 `github` 或 `gitee`。
+- `provider`：托管平台，填写 `github`、`gitee` 或 `gitcode`。
 - `username`：仓库所属的用户或组织名。
 - `repository`：平台上的实际仓库名，不能用 MOD 的显示名称代替。
 
@@ -161,7 +236,7 @@ repository = "Overcooked2-ManyRecipes"
 
 管理器按平台自动拼接项目主页：GitHub 使用 `https://github.com/{username}/{repository}`，Gitee 使用 `https://gitee.com/{username}/{repository}`。Release 模式据此请求对应 API；打开发布页时在主页后添加 `/releases`。不要在 `username`、`repository` 中填写完整地址、`/raw` 或 `/releases` 路径，也不要在 `[[repositories]]` 中添加 `url`。
 
-若文件位于分支中，设置 `download_mode = "repository_file"`，并提供 `branch` 和 `file_path`。文件模式只支持具体文件路径，不支持通配符或正则；GitHub Raw 加速从管理器的全局 Raw 加速列表读取。仓库源与加速来源的 `url` 指向文档地址，仍按前述直链和相对路径规则填写。
+若文件位于分支中，设置 `download_mode = "repository_file"`，并提供 `branch` 和 `file_path`。文件模式只支持具体文件路径，不支持通配符或正则；GitHub Raw 代理从管理器的全局 Raw 代理列表读取。仓库源与代理来源的 `url` 指向文档地址，仍按前述直链和相对路径规则填写。
 
 ### 2. 查看要安装的资产文件名
 
@@ -253,6 +328,15 @@ local_original_filename = "MyMod.dll"
 
 如果插件没有 BepInEx GUID，保留 `plugin_guid = ""`，并至少填写 DLL 的产品名称或原始文件名。`plugin_guid` 负责识别本地插件，`asset_rules` 负责选择 Release 下载文件；仓库文件模式用 `file_path` 指定文件，不能用识别字段替代文件路径。
 
+如果同一个 MOD 包还包含其他带有 BepInEx GUID 的 DLL，可以在对应的 `[[repositories]]` 中声明：
+
+```toml
+plugin_guid = "com.example.my-mod"
+bundled_plugin_guids = ["com.example.my-mod.helper", "com.example.my-mod.debug-log"]
+```
+
+管理器找到唯一匹配的主插件后，可把手动放入游戏目录的随包插件显示在同一张 MOD 包卡片中。匹配忽略首尾空白和 ASCII 大小写；列表必须填写有效且不重复的随包插件 GUID，不要把主插件的 GUID 或不带 GUID 的普通依赖 DLL 放进去。已有安装清单或独立仓库归属的插件保留原有身份；多个包同时认领同一个插件时保持独立。该声明不写入安装清单，也不会让更新或卸载自动覆盖、删除这些手动文件。
+
 本地绑定不等于可以检测更新。只有 Release 模式会比较已安装版本与 Release 版本；仓库文件模式可以显示来源和识别信息，但不会请求 Release，也不会据此显示“最新版”或“有更新”。
 
 ### 6. 按当前 MOD 下载渠道展示仓库
@@ -261,11 +345,11 @@ local_original_filename = "MyMod.dll"
 
 | 配置 | 展示渠道 |
 | --- | --- |
-| `region = "chinese_mainland"` | 仅中国大陆。 |
-| `region = "international"` | 仅非中国大陆。 |
+| `region = "cn"` | 仅中国大陆。 |
+| `region = "global"` | 仅非中国大陆。 |
 | 省略 `region` 或填写 `region = ""` | 所有地区。 |
 
-管理器按照电脑地区设置选择当前 MOD 下载渠道，切换界面语言不会改变渠道。仓库必须同时满足自身和所属源的地区限制才会显示；例如，中国大陆源下的 `region = "international"` 仓库不会显示。想在同一源中提供国内和国际两组仓库时，源本身不要限定地区，再为各个仓库分别填写 `region`。
+管理器按照电脑地区设置选择当前 MOD 下载渠道，切换界面语言不会改变渠道。仓库必须同时满足自身和所属源的地区限制才会显示；例如，中国大陆源下的 `region = "global"` 仓库不会显示。想在同一源中提供国内和国际两组仓库时，源本身不要限定地区，再为各个仓库分别填写 `region`。
 
 此字段控制仓库卡片展示、刷新、仓库统计、在线更新绑定和配置导出；不符合当前渠道的仓库不会参与这些操作，也不会删除已经安装的本地 MOD。修改仓库时，可以在二级菜单的“适用地区”中选择“中国大陆地区”“国际地区”或“全部地区”，新建仓库默认选择“全部地区”。
 
@@ -302,7 +386,6 @@ plugin_guid = "com.bepis.bepinex.configurationmanager"
 local_product_name = "BepInEx.ConfigurationManager"
 local_original_filename = "ConfigurationManager.dll"
 max_release_count = 10
-download_threads = 32
 enabled = true
 
 name_i18n.zh-CN = "BepInEx 配置管理器"
@@ -336,14 +419,13 @@ provider = "gitee"
 username = "ch3ngyz"
 repository = "Overcooked-2-HostUtilities-Stable-Releases"
 download_mode = "release"
-region = "chinese_mainland"
+region = "cn"
 channel = "all"
 install_target = "BepInEx/plugins"
 plugin_guid = "com.ch3ngyz.plugin.HostUtilities"
 local_product_name = "主机实用MOD (街机MOD)"
 local_original_filename = "HostUtilities.dll"
 max_release_count = 10
-download_threads = 1
 enabled = true
 
 name_i18n.zh-CN = "主机实用 MOD（街机 MOD）稳定版"
@@ -376,19 +458,26 @@ type = "exact"
 value = "HostUtilities.zip"
 ```
 
-可以参考 [仓库源入口示例](src-tauri/resources/repositories.toml) 和 [街机 MOD 仓库示例](src-tauri/resources/repositories-azhe-hostutilities.toml)。`[[repositories]]` 不需要手动填写 `id` 或 `source_id`，管理器会维护仓库标识和来源绑定；也可以直接复制软件导出的仓库条目，已有的 `source_id` 会被当前源的 ID 替换。
+可以参考 [仓库源入口](examples/mods-example.toml)和[街机 MOD 官方配置](mods/mods-azhe-hostutilities.toml)。`[[repositories]]` 不需要手动填写 `id` 或 `source_id`，管理器会维护仓库标识和来源绑定；也可以直接复制软件导出的仓库条目，已有的 `source_id` 会被当前源的 ID 替换。
 
 ## 多语言名称、分组和简介
 
 名称、分组、简介、**以及仓库源昵称**使用同一套多语言规则：只写多语言表，`zh-CN` 是强制兜底。
 
-支持的语言键是：
+管理器与数据源支持以下 12 种语言键（TOML 区分大小写）：
 
-- `zh-CN`：简体中文（**必填，且不能为空**）
-- `zh-TW`：繁體中文
 - `en`：English
+- `de`：Deutsch
+- `fr`：Français
+- `it`：Italiano
 - `ko`：한국어
+- `es-ES`：Español (España)
+- `zh-CN`：简体中文（仓库 `name_i18n` 必填且不能为空）
+- `zh-TW`：繁體中文
+- `ru`：Русский
 - `ja`：日本語
+- `pl`：Polski
+- `pt-BR`：Português (Brasil)
 
 取值顺序：当前界面语言 → `zh-CN` → 表里第一个非空值。因为表里一定会有 `zh-CN`，所以最终一定拿得到文本。
 
@@ -483,28 +572,59 @@ Mermaid 也可用于 README 和 Release 日志中的流程图、时序图、饼�
 | --- | --- | --- |
 | `name_i18n` | 是 | 多语言名称表，**必须包含非空的 `zh-CN`**。 |
 | `group_i18n` | 是 | 分组的多语言显示名称，必须存在；`group_i18n.zh-CN` 可为空字符串（不分组）。 |
-| `provider` | 是 | `github` 或 `gitee`。 |
+| `provider` | 是 | `github`、`gitee` 或 `gitcode`。 |
 | `username` | 是 | 平台上的仓库所属用户或组织名，不填写完整 URL。 |
 | `repository` | 是 | 平台上的实际仓库名，不填写 `/raw`、`/releases` 或文件路径。 |
 | `download_mode` | 否 | `release` 下载 Release 资产；`repository_file` 下载指定分支内的单个文件。省略时为 `release`。 |
 | `branch` | 文件模式必填 | 仓库文件模式使用的分支名，例如 `main` 或 `master`。 |
 | `file_path` | 文件模式必填 | 相对分支根目录的文件路径，例如 `bin/Release/Example.dll`。 |
-| `region` | 否 | `chinese_mainland` 仅中国大陆，`international` 仅非中国大陆；省略或为空时对所有地区展示，还需满足所属源的地区限制。 |
+| `region` | 否 | `cn` 仅中国大陆，`global` 仅国际地区；省略或为空时对所有地区展示，还需满足所属源的地区限制。 |
 | `channel` | 否 | 仅 Release 模式使用。`all`、`stable` 或 `beta`；省略时默认 `all`。正式版排除 prerelease，测试版只取 prerelease，全部版本包含两者；草稿 Release 不会使用。 |
 | `asset_rules` | Release 模式必填 | 一个或多个 Release 资产规则，至少一条。多个规则满足任意一条即可。 |
 | `install_target` | 是 | 游戏目录下的相对安装目录；空字符串表示按压缩包内部结构安装。 |
 | `note_i18n` | 是 | 多语言 Markdown 简介表，必须存在；`note_i18n.zh-CN` 可为空字符串。 |
 | `relations` | 否 | 与其它插件的关系表（依赖 / 冲突 / 兼容），见下一节。 |
 | `release_relations` | 否 | 按 Release 版本区间覆盖 `relations` 的规则，见下一节。 |
-| `plugin_guid` | 否 | 两种下载模式均支持的本地 BepInPlugin GUID；省略或未知时可填写空字符串，并用产品名称或原始文件名识别。 |
+| `plugin_guid` | 声明随包插件时必填 | 主插件的 BepInPlugin GUID。未声明随包插件且 GUID 未知时，可以使用产品名称或原始文件名识别。 |
+| `bundled_plugin_guids` | 否 | 随包插件的 BepInPlugin GUID 字符串数组；仅用于归组，不改变安装清单归属，缺省为空。 |
 | `local_product_name` | 否 | DLL 的 ProductName，用于本地绑定。 |
 | `local_original_filename` | 否 | DLL 的 OriginalFilename，用于本地绑定。 |
 | `version_regex` | 否 | 本地 MOD 版本正则；填写后只有版本匹配时才会绑定，留空则忽略版本条件。 |
 | `max_release_count` | 否 | 当前仓库单次获取的最大 Release 数量，范围为 1 到 100，默认 10。 |
-| `download_threads` | 否 | GitHub 下载线程范围为 1 到 32，默认 16；Gitee 强制单线程。 |
+| `type` | 否 | 仓库职责：`mod` 或 `map`；旧文档省略时由对应源入口补齐。 |
+| `network_plan` | 否 | 按地区引用请求计划，也可局部覆盖其 `api`、`release`、`raw` 子项；省略时按 provider、type、地区选择默认计划。 |
 | `enabled` | 是 | `true` 显示并刷新，`false` 暂停该仓库。 |
 
 仓库源中的每个 `[[repositories]]` 都可以直接来自软件的导出配置。导出内容里的 `source_id` 只代表导出时的本地来源，发布仓库源时不需要手动修改；管理器下载仓库源后会忽略这些旧值，并统一写入当前仓库源配置的唯一 ID。
+
+## MOD 换仓与地区镜像
+
+### 永久换仓
+
+更新新条目的仓库坐标，保留原插件的主 GUID，并填写实际 DLL 的识别信息。填写了 `version_regex` 时，已装 DLL 或旧清单所记录的 DLL 版本须匹配。旧发布线从配置移除、当前地区只有一个满足条件的新仓时，管理器可在更新或重装确认后接管旧安装清单。只有旧的单 DLL 清单时，可用清单里的文件名与 `local_original_filename` 核对身份。
+
+官方源可在新仓的 `[[repositories]]` 条目中用 `replaces` 明确声明旧坐标。以「跳过启动片头」从 Gitee 迁到 GitHub 为例。
+
+```toml
+provider = "github"
+username = "CH3NGY2"
+repository = "Overcooked-2-SkipLoading"
+channel = "all"
+plugin_guid = "com.ch3ngyz.plugin.skiploading"
+replaces = [{ provider = "gitee", username = "ch3ngyz", repository = "Overcooked-2-SkipLoading", channel = "all" }]
+```
+
+每项写明旧平台、所有者、仓库和渠道。渠道须与新条目相同，当前官方源包只允许一个新条目接替这条旧发布线，并须从可达的源文档中移除旧条目。旧条目仍存在时，仅调整地区、停用条目或刷新失败都不算移除。
+
+### 按地区使用同一个 MOD 的镜像
+
+官方 DIYLevel Web 前置采用 GitHub 与 Gitee 两个 Release 地址。国际地区用 GitHub，中国大陆用 Gitee。两端共用主插件 GUID、安装目录和依赖配置，各自声明实际的发布仓库和资产匹配规则。 [主仓](mods/mods-guojia99.toml#L29-L58) · [地区镜像与分卷摘要](mods/mods-guojia99.toml#L627-L646)
+
+- 主条目保留 `region = ""`，用 `mirror_primary_region = "global"` 声明主仓地区。
+- 在主条目下添加一个 `[[repositories.mirrors]]`，填写另一平台的 `provider`、`username`、`repository`、`region = "cn"` 和 `asset_rules`。
+- `[repositories.mirrors.release_asset_digests."<tag>"]` 按实际 Release tag 和附件全名填 SHA-256。分卷包为每一卷分别提供摘要，包括最终的 `.zip`。
+
+这套地区镜像需要包含管理器提交 `90dab21` 的构建，适配时间晚于公开版 2.5.8。官方 WLoader 同版本换仓时，管理器校验目标包并核对本地清单和实际安装文件。文件集合与内容一致时，确认后只更新清单，保留已有文件和启停状态。双向接管和分卷摘要校验以构建内置的官方 WLoader 配置为准。
 
 ## 声明依赖、冲突和兼容
 
@@ -513,14 +633,14 @@ Mermaid 也可用于 README 和 Release 日志中的流程图、时序图、饼�
 | `kind` | 含义 | 不满足时 |
 | --- | --- | --- |
 | `requires` | 目标**必须存在**，且版本落在区间内 | 线上有满足区间的版本时显示「可更新 / 可安装」并给「去安装」；一个来源都没有才显示「缺依赖」 |
-| `conflicts` | 目标**不能**落在区间内 | 显示「冲突」并给「去卸载」 |
+| `conflicts` | 目标**不能**落在区间内 | 可点「处理冲突」，先查看整套变更再确认 |
 | `compatible` | 目标**若存在**，版本必须落在区间内 | 显示「冲突」；线上有区间内版本时优先升级/降级 |
 
 ```toml
 [[repositories.relations]]
 kind = "requires"
-guid = "com.ch3ngyz.plugin.overcooked2.modsettings"
-version = ">=1.3.0"
+guid = "com.bepis.bepinex.configurationmanager"
+version = ">=19.0"
 
 [[repositories.relations]]
 kind = "conflicts"
@@ -535,7 +655,9 @@ version = "<1.9"
 - `version`：版本区间，写法与 pip 的 requirement specifier 一致 —— 逗号分隔的多个条件取**同时满足**（AND）：`""` 或 `"*"` 不限版本、`>=1.8.0`、`>1.8.0`、`<=2.0.0`、`<2.0.0`、`==1.8.7`（`=1.8.7` 同义）、`!=1.8.8`；组合写 `">=1.8.0,<2.0.0"`。**比较符必须写出来**：裸版本号（`version = "1.8.0"`）会被拒绝 —— 老写法里 `min_version = "1.8.0"` 是「至少 1.8.0」，若把裸值按「恰好等于」解释会把要求静默收窄。`~=`（兼容某段）**不支持**：本项目的版本号有 4 段写法（`1.9.8.1` ≡ `1.9.8-beta.1`），`~=1.9.8` 锁到哪一段有歧义，请写 `">=1.9.8,<1.10"`。
 - 版本比较沿用四段与 beta 语义：`1.9.8.1` ≡ `1.9.8-beta.1`，`v` 前缀忽略。
 - `prerelease`：只在 `conflicts` / `compatible` 上使用。不写 = 正式版和测试版都算；`true` = 只匹配测试版；`false` = 只匹配正式版。
+- `requires` 的本地判定与在线安装来源都按版本区间匹配，满足区间的预发布也可用于补齐依赖。例如 tag 为 `v0.11.0`、平台标记为预发布时仍满足 `>=0.11.0`；`v0.11.0-beta.1` 按版本顺序低于 `0.11.0`，不满足该下限。草稿不能作为安装来源。
 - `optional`：只在 `requires` 上使用，缺失时不提示。
+- `location` 用于 `conflicts`，填写相对游戏根目录的插件目录。省略时检查 `BepInEx/plugins` 及其子目录。
 
 `relations` 是**表数组**，必须用 `[[repositories.relations]]` 逐条声明。写成 `relations.guid = "..."` 会创建一个单表，导致整个源文件解析失败。未知的 `kind` 会被跳过（而不是让整份文档不可读），这是为了让旧版管理器仍能读取新版源文件。
 
@@ -547,7 +669,7 @@ version = "<1.9"
 [[repositories.release_relations]]
 version = ">=1.8.0,<2.0.0"
 relations = [
-  { kind = "requires", guid = "com.ch3ngyz.plugin.overcooked2.modsettings", version = ">=1.3.0" },
+  { kind = "requires", guid = "com.bepis.bepinex.configurationmanager", version = ">=19.0" },
 ]
 ```
 
@@ -575,40 +697,45 @@ prerelease = false     # 排斥正式版
 
 指向自己 GUID 的 `conflicts` / `compatible` **必须**写 `prerelease`：不写等于「我不能和自己共存」，永远为真，导入时会直接报错。发布线互斥只给「卸载」，不给「换版本」—— 换同一 GUID 的版本清不掉另一条发布线的文件。
 
-## 加速配置建议
+## 官方数据来源与整包格式
 
-API、GitHub Release 和 GitHub Raw 文件的加速统一从管理器内的“GitHub 加速配置”管理，分别维护 GitHub API、Gitee API、Release 与 Raw 列表。仓库源不保存加速策略或加速 URL；GitHub 资产的安装菜单依次提供自动加速、自动直连、直链和手动选择。中国大陆默认自动加速，国际地区默认自动直连；Release 和仓库文件下载共用这套策略，Gitee 资产只直连。
+设置页的「数据来源」可选择 GitCode、Gitee、GitHub、Cloudflare、EdgeOne 或内置。管理器每次启动按已保存的地区选择起点。手动选源和网络快照仅在本次运行有效，界面显示当前实际来源。
 
-自动直连先尝试直连，失败后按加速顺序继续。自动加速先尝试 JS 脚本来源，再尝试内置加速，全部加速失败后尝试直连。直链只请求原始地址，手动选择只请求所选启用加速。取消下载会停止后续尝试。
+- 中国大陆按 GitCode → Gitee → Cloudflare → EdgeOne → 内置回退。
+- 国际地区按 GitHub → Cloudflare → EdgeOne → 内置回退。
+- 手动选择某来源后，从该来源开始沿后备链尝试；内置直接使用随应用提供的文件。
 
-每个渠道的 Release API 按“官方直连 → 官方直连并携带 Token → 该渠道 API 加速”的顺序请求；前一步失败后才进入下一步。GitHub API 加速只接在 GitHub 请求之后，Gitee API 加速只接在 Gitee 请求之后；Token 始终只发送到官方 API，不会发送给加速。
+官方文档不再逐份请求 Raw 地址。管理器获取一份源码 ZIP，在受限的只读文件集合中读取 `mods.toml`、`maps.toml`、`proxies.toml`、`network-plans.toml` 及它们引用的相对子文档。MOD、地图、代理和请求计划共用同一份不可变快照；一次成功获取的 ZIP 供这些入口复用，换来源会取消旧请求，旧请求晚到也不能覆盖新选择。Release API 与资产下载继续使用原有流程，不包含在源码包中。
 
-内置仓库索引 `repositories.toml` 可以按地区声明多个加速来源。加速来源表只从这个内置索引读取，普通远程仓库源里的同名表不会自动作为全局加速配置加载。`url` 可以是 HTTPS 直链，也可以是相对于当前 `repositories.toml` 的路径；同仓库文件直接填写相对路径即可。`format` 可选 `toml` 或 `userscript`，默认 `toml`。多个来源都会读取并合并，重复加速模板会去重：
+Gitee 直接使用独立的原生 WebView 窗口处理站点验证。用户在该窗口完成验证并点击下载后，管理器接管原生下载，沿用浏览器中的验证会话接收源码 ZIP；GitCode 如果返回验证网页，也使用同一下载能力。普通 HTTP 下载最多等待 30 秒，网页验证与下载最多等待 120 秒；关闭验证窗口会继续尝试后备来源。原生下载使用独立临时目录，读取完成后清理，不把验证页或 HTML 当作源码包。
 
-```toml
-[[github_proxy_sources]]
-region = "chinese_mainland"
-url = "https://gitee.com/example/mod-index/raw/main/repositories-proxies.toml"
+管理器直发的源码包请求和其他直发请求使用同一个管理器 UA，包含应用版本、系统、架构和发行渠道（`Store` 或 `Standalone`），不包含设备标识、地区或系统版本。需要网页验证时，WebView 使用系统浏览器引擎自己的 UA。
 
-[[github_proxy_sources]]
-region = "international"
-url = "repositories-proxies.toml"
+| 来源 | 官方源码 ZIP |
+|---|---|
+| Gitee | `https://gitee.com/ch3ngyz/Overcooked-2-MOD-Manager-Repos/repository/archive/main.zip` |
+| GitHub | `https://github.com/CH3NGYZ/Overcooked-2-MOD-Manager-Repos/archive/refs/heads/main.zip` |
+| GitCode | `https://raw.gitcode.com/CH3NGYZ/Overcooked-2-MOD-Manager-Repos/archive/refs/heads/main.zip` |
+| Cloudflare | `https://oc2gh.ch3ng.top/CH3NGYZ/Overcooked-2-MOD-Manager-Repos/archive/refs/heads/main.zip` |
+| EdgeOne | `https://oc2gh.5882778.xyz/CH3NGYZ/Overcooked-2-MOD-Manager-Repos/archive/refs/heads/main.zip` |
 
-[[github_proxy_sources]]
-region = "international"
-format = "userscript"
-url = "https://example.com/scripts/github-proxies.user.js"
-```
+ZIP 中的统一仓库顶层目录会规范化为包根目录。包根必须提供四份官方入口，并应包含它们引用的全部相对文件：`mods.toml` 可通过 `[[repository_sources]]` 引用 `mods/` 等子文档，`maps.toml` 通过 `[[map_sources]]` 声明地图源，`proxies.toml` 引用各职责代理子清单，`network-plans.toml` 声明地区默认和请求计划。路径继续使用前述源文档解析规则；`./`、`../` 相对当前文档解析，不能逃出包根目录。ZIP 中的路径逃逸、重复文件、链接、超限内容或损坏数据会被拒绝，包内文件不解压到用户目录。
 
-`github_proxy_sources.region` 是可选的：填写 `chinese_mainland` 时只在中国大陆加载，填写 `international` 时只在国际渠道加载；省略 `region` 或填写空字符串时，两个渠道都会加载这个加速来源。来源文件内解析出的 Release、Raw 和 API 加速会按当前渠道合并，并继续按各加速条目的 `regions` 显示地区信息。
+源码包获取、解码、四份根文件存在性或官方 MOD 根与完整网络闭包校验失败时，管理器尝试下一个来源，最终才回退到内置。通过这些检查后，包、MOD 根和网络配置一起发布；地图根与其他业务子文档随后在对应节点解析，缺失或内容错误只让该节点读取失败，不能单独请求官方 Raw 或从内置文件补齐成混合快照。内置也通过同一逻辑文件集合读取；启动下载前仍保留随应用提供的安全网络默认值，但不提前展开内置业务源树。普通自定义绝对 HTTP 仓库源保留原有读取方式，不能向进程注册全局代理或要求执行脚本。
 
-JS 脚本中的 `download_url_us` 和 `raw_url` 仅解析为数据，不执行脚本；这些加速显示“远程”标签，TOML 清单条目显示“内置”。Release 和 Raw 列表把远程加速放在内置加速前面，保留各组内的排序并按模板去重。脚本请求或解析失败、列表为空时，管理器仍保留内置加速作为后备。来源标签由管理器维护，制作者不需要填写 `builtin` 或 `remote`。
+## 代理配置建议
 
-`repositories-proxies.toml` 的 `schema_version` 可省略，省略时默认为 1，目前支持版本 1。Release 和 Raw 下载加速分别使用 `[[release_proxies]]`、`[[raw_proxies]]`；API 加速按渠道分为 `[[github_api_proxies]]` 和 `[[gitee_api_proxies]]`。每项包含唯一 `id`、显示名称 `name`、安全模板 `template`、可选地区 `regions` 和说明 `description`。地区仅作界面说明，不会自动探测加速服务器的物理位置。
+MOD 官方索引为 `mods.toml`，只声明仓库和子源，不提供全局代理定义。代理注册表由 `proxies.toml` 引用各职责子清单；`network-plans.toml` 定义地区默认和请求计划。这些官方文件及其相对子文档均来自当前整包快照，完整闭包验证成功后一次替换进程网络配置；不持久化远端网络快照，不读取 JS/userscript。旧 `repositories-proxies.toml` 不再是生产读取入口。
 
-模板不会执行 Python 或其他表达式，只替换以下白名单占位符：`{url}`（目标完整 URL）、`{url_no_scheme}`、`{github_path}`、`{url_path}`（目标 URL 的路径和查询参数）、`{owner}`、`{repo}`、`{tag}`、`{asset}`、`{branch}` 和 `{path}`。例如 `https://proxy.example/{url}`、`https://oc2gtapi.example{url_path}` 或 `https://cdn.example/gh/{owner}/{repo}@{branch}/{path}`。模板必须是 HTTPS；加速列表中的重复模板会自动合并并去重。不要把 Token 写进加速 URL。
+Cloudflare、EdgeOne 与其他官方来源使用同一源码包格式。官方包内文档和普通自定义源共用源解析规则。
 
-Gitee 通常使用单线程下载，GitHub 可以使用多线程下载。仓库源中的线程数只是下载设置，不能改变 Release API 的返回内容。
+代理子清单使用 `schema_version = 1` 和 `[[proxies]]`，条目声明 `id`、`name`、`provider`、`intent`、`access`、HTTPS `template`、`token_transport`，可选 `regions`、`description`、`enabled`。`intent` 区分 `api`、`release`、`raw`、`avatar`。请求计划按 provider/type/地区解析并允许仓库局部覆盖；API 有平台 Token 时仅在官方请求携带，当前代理请求仍匿名，声明字段不授予凭据转发权限。
+
+模板仅替换固定占位符：`{url}`、`{url_no_scheme}`、`{github_path}`、`{url_path}`、`{owner}`、`{repo}`、`{tag}`、`{asset}`、`{branch}`、`{path}`，不执行表达式。
+
+三平台 API 共用按 provider 分开的滑动窗口队列：任意一秒最多启动 3 个请求，超出的排队。官方、代理、分页、重试和发布相关 API 使用同一入口；文件、头像与 Raw 下载不占 API 额度。排队期间已安装 MOD/地图的仓库优先，同优先级保持先入先出。
+
+社区自动发现目前暂停，GitHub/Gitee/GitCode 都只使用 TOML 声明的仓库；旧发现数据保留但不展示、不参与刷新。TOML 中明确声明的社区维护仓库仍然可用。
 
 ## 在管理器中添加仓库源
 
@@ -623,19 +750,15 @@ Gitee 通常使用单线程下载，GitHub 可以使用多线程下载。仓库�
 
 从软件导出仓库配置并粘贴到仓库源文件时，可以保留导出的 `source_id`，管理器会在下载时自动忽略它，并把所有仓库绑定到“仓库唯一 ID”对应的仓库源。这样同一份导出内容可以复制到不同仓库源，而不会继承旧的来源 ID。
 
-刷新源时会先清理该源的旧内容。下载或解析失败后，错误会显示在对应源的加载区域，不添加该源下的仓库，也不会用其他源的内容替代。修正文件或地址后，点击该源的刷新按钮重试；其他已成功读取的源不受影响。
+点击右下角全量刷新时，MOD 和地图安装页都先获取官方源码包，主文档读取成功前保留上次可信卡片与下级节点。主文档成功后重建目标分支，立即展示它声明的仓库与子源标题；每份子文档解析完成后继续补入卡片并声明更下一级标题。两页共用目录组件与源状态规则，分组刷新只更新目标分支，其他分支保持原状。
 
-### 官方源失败时的内置回退
+自定义源和子源下载或解析失败后，错误显示在失败源分组下，分组保留刷新按钮，其他成功分支不受影响。全量刷新未能读取主文档时保留上次可信数据；主文档成功后，失败子节点只展示本轮错误，其旧卡片不混入本轮 Release 队列。官方整包获取或根与网络闭包校验失败才按所属地区或所选渠道的后备链降级；自定义源和 Release API 错误不会独立切换官方来源，也可在“数据来源”中直接选择内置。
 
-管理器自带一份官方源的离线快照，只在**确实拿不到在线内容**时使用。三个条件必须同时满足才会回退，缺一不可：
+每个域的全部 TOML 完成后才进入 Release/更新检测队列，先处理已安装绑定，再处理未安装项；结果逐条显示。`release-tags` 地图源也在 TOML 完成后读取共享仓库列表。只有右下角全量刷新绕过五分钟缓存，单卡、分组与检查更新继续使用缓存。
 
-1. 本次源文档阶段有失败；
-2. 失败覆盖到了官方根源（错误文案以官方源昵称开头）；
-3. 当前官方源树下**一个仓库都没有**。
+本地 DLL 扫描完成、每份 MOD 源 TOML 到达后，都会重新关联当前本地 MOD 与线上仓库；两路数据独立展示，重新匹配使用已有 GUID、产品信息和安装身份，不重复扫描 DLL。有效安装身份仍优先于 GUID 回退，渠道、RAW/Release 和地区规则保持一致。
 
-只要有任何官方子源成功带回仓库，就说明在线可用，这时不会用旧快照覆盖真实数据。自定义源失败不触发回退。
-
-内置快照同样是「索引 + 子源文件」结构：`repositories.toml` 只声明 `[[repository_sources]]`，仓库内容在各子源文件里。回退时会连同这些子源一起加载，所以回退成功后仓库列表是完整的。回退只做一次，并保留远程根地址 —— 下次刷新仍先请求在线入口。
+`release-tags` 地图在源阶段已从 Release API 同时生成声明和版本，后续不再为每张地图重复刷新。单独刷新其中一张地图时，也读取对应 bundle 仓库的同一份五分钟缓存，并从对应 Release 重新生成版本表、依赖和说明；普通 TOML 地图继续使用自己的声明与刷新流程。
 
 ## 地图源（DIYLevel 关卡集）
 
@@ -643,7 +766,7 @@ Gitee 通常使用单线程下载，GitHub 可以使用多线程下载。仓库�
 
 - 索引文件是 `maps.toml`，整个文件只放 `[[map_sources]]` 源声明；`mode` 决定这个源怎么取条目：
   - `mode = "repository"`：一个仓库一张图，条目内联在 `[map_sources.map]`，字段与老的 `[[maps]]` 完全一致，离线可用；
-  - `mode = "release-tags"`：一个 Release = 一张地图，地图元数据写在该 Release note 的隐藏 `<!-- oc2-map -->` 块里（身份、五语 name/note、`asset` 模板、`latest_mapset_version`（旧名 `latest_version` 仍认）与 `latest_info_version`、`requires`/`compatible`/`conflicts`）；管理器按页（默认 50 条）读完整个仓库的 Release，整份组合成一个地图源；
+  - `mode = "release-tags"`：一个 Release = 一张地图，地图元数据写在该 Release note 的隐藏 `<!-- oc2-map -->` 块里（身份、12 语 `name_i18n` / `note_i18n`、`asset` 模板、`latest_mapset_version`（旧名 `latest_version` 仍认）与 `latest_info_version`、逐关中英文名 `level_names`、`requires`/`compatible`/`conflicts`）；管理器按页（默认 50 条）读完整个仓库的 Release，整份组合成一个地图源；
   - `mode = "document"`（缺省，老形态）：`url` 指向一份 `[[maps]]` 子源文档；子源 `url` 既可以是相对路径、内置资源名，也可以是 **Release 资产地址**（第三方源把自己的 `map-sources.toml` 发布在 Release 里时用这种写法：先向 API 取 size/sha256，再竞速下载并校验）；
 - 绑定身份是 `author` + `level_set_name`（与 ZIP 里 `info` 的值一致，忽略大小写）；
 - 卡片说明取元数据块里的 `note_i18n`（按界面语言选，缺失退回单语言 `note`，两者都没有才显示「此地图暂无说明」；`repository` / `document` 形态的条目走同一套回退）；块外面的正文是这个版本的更新日志，显示在版本详情的「提交日志」里；
@@ -652,9 +775,50 @@ Gitee 通常使用单线程下载，GitHub 可以使用多线程下载。仓库�
 - 地图条目同样支持 `relations` 与 `release_relations`（`[[maps.release_relations]]`，按地图版本覆盖依赖，规则与 MOD 仓库一致）；
 - 安装后会先回收同名的旧关卡集（进回收站），再写入新版本。
 
-完整的制作说明、ZIP 目录结构、必填字段、依赖声明与常见失败原因见 **[docs/map-sources.md](docs/map-sources.md)**。
+地图可以按目录限制冲突 GUID，也可按路径和可选 SHA-256 声明普通文件冲突。 [地图源制作说明](docs/map-sources.md) · [Release 正文示例](examples/map-release-note.md)
 
-设置页的「仅使用内置地图源」与「仅使用内置仓库源」是两个**相互独立**的开关：地图索引和仓库索引是两个文件，一个连不上不代表另一个也连不上。
+### 地图源的地区与多语言说明
+
+每个 `[[map_sources]]` 都可声明 `region` 与 `note_i18n`，三种 `mode` 使用同一规则。`region = "cn"` 只在中国大陆显示，`region = "global"` 只在国际地区显示，省略或留空则两地区显示。嵌套源与其地图条目还需满足全部父源限制；地区筛选独立于界面语言。
+
+```toml
+[[map_sources]]
+id = "maps-oc2-map-bundle"
+mode = "release-tags"
+provider = "gitcode"
+username = "CH3NGY2"
+repository = "OC2-Map-Bundle"
+region = "cn"
+[map_sources.nickname_i18n]
+zh-CN = "社区地图源 (由清雨青雪维护)"
+zh-TW = "社群地圖源 (由清雨青雪維護)"
+en = "Community Map Source (Maintained by QingyuQingxue)"
+ko = "커뮤니티 지도 소스 (QingyuQingxue 관리)"
+ja = "コミュニティマップソース (QingyuQingxue 管理)"
+[map_sources.note_i18n]
+zh-CN = "此为国内公益渠道, 切勿短时间下载很多张图, 很容易被封禁"
+zh-TW = "此為中國大陸公益渠道，切勿短時間下載大量地圖，很容易被封禁"
+en = "This is a free community-supported download channel in mainland China. Do not download many maps in a short time, as this can easily lead to a ban."
+ko = "중국 본토의 무료 공익 다운로드 채널입니다. 짧은 시간에 많은 지도를 다운로드하면 쉽게 차단될 수 있으니 삼가 주세요."
+ja = "中国本土の有志による無料ダウンロードチャネルです。短時間に大量のマップをダウンロードすると、簡単にアクセスを禁止される恐れがあります。"
+```
+
+MOD 的 `[[repository_sources]]` 同样支持这两个字段，例如：
+
+```toml
+[[repository_sources]]
+id = "my-source"
+url = "mods/child.toml"
+region = "global"
+[repository_sources.nickname_i18n]
+zh-CN = "示例 MOD 源"
+[repository_sources.note_i18n]
+zh-CN = "仅在需要时下载或更新。"
+```
+
+两个安装页只展示当前源的 `note_i18n`；它与地图/MOD 卡片自己的简介互相独立。没有该字段就不显示附属说明，切换界面语言会同步选择翻译。
+
+设置页使用统一的「数据来源」选择 GitCode、Gitee、GitHub、Cloudflare、EdgeOne 或内置。MOD、地图、代理和请求计划从实际来源的同一官方源码包读取，地区由单独的设置项决定。
 
 ## 发布前检查清单
 
@@ -665,6 +829,7 @@ Gitee 通常使用单线程下载，GitHub 可以使用多线程下载。仓库�
 - [ ] Release 模式仓库至少有一条有效的 `asset_rules`；仓库文件模式已填写有效的 `branch` 和 `file_path`。
 - [ ] Release 模式的资产规则能匹配 Release 中真实存在的文件名；仓库文件模式的 `file_path` 指向分支中真实存在的文件。
 - [ ] `plugin_guid`、`local_product_name`、`local_original_filename` 与 DLL 实际信息一致。
+- [ ] 如有 `bundled_plugin_guids`，逐个核对包内 DLL 的实际 GUID，不包含主插件或无 GUID 的依赖 DLL。
 - [ ] 用 tag 模式的地图条目：版本正则写成 `^…$` 整串锚定并带捕获组，同一 tag 内不出现两个相同版本号。
 - [ ] `install_target` 是相对路径，没有绝对路径和 `..`。
 - [ ] `[[repository_sources]]` 的 `id` 不重复，子源没有循环引用。
@@ -674,7 +839,7 @@ Gitee 通常使用单线程下载，GitHub 可以使用多线程下载。仓库�
 - [ ] 声明了 `relations` 时使用 `[[repositories.relations]]` 表数组写法，没有写成 `relations.guid = "..."` 的点号形式。
 - [ ] 指向自己 GUID 的 `conflicts` / `compatible` 关系都写了 `prerelease`。
 - [ ] 每条 `release_relations` 都写了非空的 `version` 区间；区间里带比较符（裸版本号会被拒绝），下限不高于上限，没有使用 `~=`。
-- [ ] 需要按地区显示时，为仓库源或仓库填写 `region = "chinese_mainland"` 或 `region = "international"`；省略表示所有地区，仓库和所属源的限制必须同时满足。
+- [ ] 需要按地区显示时，为仓库源或仓库填写 `region = "cn"` 或 `region = "global"`；省略表示所有地区，仓库和所属源的限制必须同时满足。
 - [ ] 相对路径对应当前仓库和分支中的实际文件，完整直链返回 TOML 原文。
 - [ ] Release 模式的 `channel` 符合预期，省略时为 `all`；填写了 `version_regex` 时，正则能匹配预期的本地版本。
 - [ ] 仓库文件模式已填写准确的本地识别字段，并知晓该模式不支持 Release 更新检测。

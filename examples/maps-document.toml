@@ -1,0 +1,43 @@
+# 固定 tag 地图的子源示例。请替换仓库坐标、地图身份、资产和冲突规则。
+type = "map"
+
+[bundle]
+provider = "github"
+username = "example"
+repository = "OC2-Document-Maps"
+
+[[maps]]
+tag = "example-breakfast"
+level_set_name = "ExampleBreakfast"
+level_set_name_zh = "示例早餐铺"
+author = "ExampleAuthor"
+level_names = [
+  { name = "Choose Your Staple", name_zh = "请选择你的主食" },
+  { name = "Morning Feast", name_zh = "晨间盛宴" },
+]
+name_i18n.zh-CN = "示例早餐铺"
+name_i18n.en = "Example Breakfast"
+group_i18n.zh-CN = "示例作者"
+group_i18n.en = "Example Author"
+note_i18n.zh-CN = "两张主题关卡。"
+note_i18n.en = "Two themed levels."
+
+# 同一个 Release 中可放 example-breakfast_v1.0.0.zip、example-breakfast_v1.1.0.zip 等版本。
+asset_rules = [{ type = "regex", value = '^example-breakfast_v(?P<version>[0-9]+(?:\.[0-9]+)*)\.zip$' }]
+
+[[maps.relations]]
+kind = "requires"
+guid = "dev.gua.overcooked.diylevel"
+version = ">=0.11.1"
+
+# 只匹配该目录及其子目录中已启用的对应 GUID 插件。
+[[maps.relations]]
+kind = "conflicts"
+guid = "com.example.legacyloader"
+version = "<2.0"
+location = "BepInEx/plugins/Legacy"
+
+# filename 和 filepath 为必填。filepath 相对于游戏根目录，hash 可按需填写。
+[[maps.file_conflicts]]
+filename = "common-legacy"
+filepath = "BepInEx/plugins/Legacy/common-legacy"
