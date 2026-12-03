@@ -10,6 +10,7 @@
 | --- | --- |
 | MOD 父源引用子源 | [MOD 源入口](examples/mods-example.toml) · [MOD 子源](examples/mods-skiploading.toml) |
 | 地图索引、单仓单图和共享发布仓 | [地图源入口](examples/maps-example.toml) · [固定 tag 地图子源](examples/maps-document.toml) |
+| 依赖、兼容、插件目录冲突和普通文件冲突 | [关系写法一览](#声明依赖冲突和兼容) · [按路径声明普通文件冲突](#按路径声明普通文件冲突) |
 | 地图 Release 正文 | [逐关中英文名、依赖和冲突](examples/map-release-note.md) · [地图制作指南](docs/map-sources.md) |
 | 官方 MOD 永久换仓 | [跳过启动片头](mods/mods-azhe-others.toml#L710) |
 | 官方 MOD 地区切换 | [GitHub 国际条目](mods/mods-guojia99.toml#L3) · [Gitee 中国大陆条目](mods/mods-guojia99.toml#L625) · [附件摘要](mods/mods-guojia99.toml#L1247) |
@@ -583,8 +584,8 @@ Mermaid 也可用于 README 和 Release 日志中的流程图、时序图、饼�
 | `asset_rules` | Release 模式必填 | 一个或多个 Release 资产规则，至少一条。多个规则满足任意一条即可。 |
 | `install_target` | 是 | 游戏目录下的相对安装目录；空字符串表示按压缩包内部结构安装。 |
 | `note_i18n` | 是 | 多语言 Markdown 简介表，必须存在；`note_i18n.zh-CN` 可为空字符串。 |
-| `relations` | 否 | 与其它插件的关系表（依赖 / 冲突 / 兼容），见下一节。 |
-| `release_relations` | 否 | 按 Release 版本区间覆盖 `relations` 的规则，见下一节。 |
+| `relations` | 否 | 与其它插件的[依赖、冲突和兼容关系](#声明依赖冲突和兼容)。 |
+| `release_relations` | 否 | [按 Release 版本覆盖](#按-release-版本覆盖) `relations`。 |
 | `plugin_guid` | 声明随包插件时必填 | 主插件的 BepInPlugin GUID。未声明随包插件且 GUID 未知时，可以使用产品名称或原始文件名识别。 |
 | `bundled_plugin_guids` | 否 | 随包插件的 BepInPlugin GUID 字符串数组；仅用于归组，不改变安装清单归属，缺省为空。 |
 | `local_product_name` | 否 | DLL 的 ProductName，用于本地绑定。 |
@@ -631,74 +632,203 @@ Gitee 条目使用 `[repositories.release_asset_digests."<tag>"]` 记录 Release
 
 ## 声明依赖、冲突和兼容
 
-三种关系本质上是同一个问题 ——「对某个 GUID 的版本区间有什么要求」—— 所以共用一张 `relations` 表，用 `kind` 区分：
+先区分冲突目标：**插件用 BepInPlugin GUID**，只限制某个目录就加 `location`；**普通文件用 `filename` 和 `filepath`**，例如某个旧 `common` 资源。普通文件冲突目前只支持地图，不写进 MOD 的 `relations`。
 
-| `kind` | 含义 | 不满足时 |
+| 场景 | 写法 | 判定 |
 | --- | --- | --- |
-| `requires` | 目标**必须存在**，且版本落在区间内 | 线上有满足区间的版本时显示「可更新 / 可安装」并给「去安装」；一个来源都没有才显示「缺依赖」 |
-| `conflicts` | 目标**不能**落在区间内 | 可点「处理冲突」，先查看整套变更再确认 |
-| `compatible` | 目标**若存在**，版本必须落在区间内 | 显示「冲突」；线上有区间内版本时优先升级/降级 |
+| 缺少某插件就不能运行 | `requires` | 必须有已启用的目标，且满足版本要求；管理器可查找可用的依赖版本。 |
+| 某插件只是可选增强 | `requires` + `optional = true` | 不强制安装；缺失、停用或版本不符都不会因此阻断。 |
+| 禁止某插件或某段版本共存 | `conflicts` | 已启用目标满足版本、发布线和目录条件时才冲突；不写版本就是不限版本。 |
+| 可以不装，但安装并启用后只支持某些版本 | `compatible` | 目标未装或已停用时通过；已启用目标不符合条件时冲突。它不会要求安装该插件。 |
+| 某处有旧资源文件就会出错 | 地图 `file_conflicts`，或地图 Release 的 `[conflicts]` 文件条目 | 按具体路径、文件名和可选 SHA-256 查找，不依赖插件 GUID。 |
+
+关系放置位置取决于正在编辑哪种文件。以下路径中的 `[[…]]` 是 TOML 表数组；也可在对应条目内用 `relations = [{ kind = "…", guid = "…" }]` 等内联数组。两种写法选一种，不要重复声明同一字段。
+
+| 文件 | 默认插件关系 | 默认普通文件冲突 | 逐版本覆盖 |
+| --- | --- | --- | --- |
+| MOD 子源中的 `[[repositories]]` | `[[repositories.relations]]` | 不支持 | `[[repositories.release_relations]]` |
+| 地图子源中的 `[[maps]]`（`document`） | `[[maps.relations]]` | `[[maps.file_conflicts]]` | `[[maps.release_relations]]` |
+| 地图索引中的 `[map_sources.map]`（`repository`） | `[[map_sources.map.relations]]` | `[[map_sources.map.file_conflicts]]` | `[[map_sources.map.release_relations]]` |
+| 地图 Release 正文（`release-tags`） | `<!-- oc2-map … -->` 块内的 `[requires]`、`[conflicts]`、`[compatible]` | 同一个 `[conflicts]` 表里的文件名条目 | 块内的 `[[release_relations]]` |
+
+### 插件关系示例
+
+以下片段放在已有 `[[repositories]]` 条目的字段之后；地图源改用上表的关系表名即可。先写完 `install_target`、`asset_rules`、`level_set_name` 等所属条目的字段，再写关系子表；子表后面的键不会自动回到父表。
 
 ```toml
+# 必须启用此插件；不限制版本。
+[[repositories.relations]]
+kind = "requires"
+guid = "com.example.core"
+
+# 必须启用指定版本范围内的插件。
 [[repositories.relations]]
 kind = "requires"
 guid = "com.bepis.bepinex.configurationmanager"
-version = ">=19.0"
+version = ">=19.0,<21.0"
 
+# 可选增强；不装也能用。
+[[repositories.relations]]
+kind = "requires"
+guid = "com.example.overlay"
+version = ">=1.0"
+optional = true
+
+# 插件目录内任何版本都不能共存，默认包含 BepInEx/plugins 的子目录。
 [[repositories.relations]]
 kind = "conflicts"
-guid = "com.example.old-thing"
-version = "<1.9"
+guid = "com.example.replacement"
+
+# 仅当该 GUID 的 DLL 位于 Legacy 或其子目录，并且是低于 2.0 的正式版时冲突。
+[[repositories.relations]]
+kind = "conflicts"
+guid = "com.example.legacyloader"
+location = "BepInEx/plugins/Legacy"
+version = "<2.0"
+prerelease = false
+
+# 不要求安装此插件；已启用时只允许这个范围，排除有问题的 2.4.1。
+[[repositories.relations]]
+kind = "compatible"
+guid = "com.example.integration"
+version = ">=2.0,<3.0,!=2.4.1"
+
+# 不要求安装此插件；已启用时只允许正式版，不限版本号。
+[[repositories.relations]]
+kind = "compatible"
+guid = "com.example.widget"
+prerelease = false
 ```
 
-字段说明：
+| 字段 | 规则 |
+| --- | --- |
+| `guid` | 必填。填 BepInPlugin GUID，不填 DLL 文件名、仓库名或显示名；忽略大小写。 |
+| `kind` | 建议明确写 `requires`、`conflicts` 或 `compatible`；源 TOML 省略时按 `requires` 处理。 |
+| `version` | 省略、`""` 或 `"*"` 表示不限版本。可用 `>=`、`>`、`<=`、`<`、`==`（`=` 同义）、`!=`；逗号隔开的条件必须同时满足。恰好某版用 `"==1.8.7"`，不要写裸版本 `"1.8.7"`、`~=` 或 `1.x`。 |
+| `optional` | 只给 `requires` 使用；省略或 `false` 是必需依赖。 |
+| `prerelease` | 用于 `conflicts` 或 `compatible`；省略时正式版和测试版都纳入版本判断，`true` 匹配测试版，`false` 匹配正式版。`conflicts` 把匹配的版本列为禁止项；`compatible` 把匹配的版本列为允许项。要表达「允许两条发布线」，就省略它。 |
+| `location` | 只用于 GUID 的 `conflicts`。填相对游戏根目录的**目录**，检查该目录及其子目录；省略时是 `BepInEx/plugins`。不要填 DLL 路径、绝对路径、`..` 或通配符。 |
 
-- `guid`（必填）：被约束插件的 BepInPlugin GUID，比较时忽略大小写。
-- `kind`：`requires`（默认）、`conflicts`、`compatible`。**省略 `kind` 时按 `requires` 处理**，兼容早期的纯依赖写法。
-- `version`：版本区间，写法与 pip 的 requirement specifier 一致 —— 逗号分隔的多个条件取**同时满足**（AND）：`""` 或 `"*"` 不限版本、`>=1.8.0`、`>1.8.0`、`<=2.0.0`、`<2.0.0`、`==1.8.7`（`=1.8.7` 同义）、`!=1.8.8`；组合写 `">=1.8.0,<2.0.0"`。**比较符必须写出来**：裸版本号（`version = "1.8.0"`）会被拒绝 —— 老写法里 `min_version = "1.8.0"` 是「至少 1.8.0」，若把裸值按「恰好等于」解释会把要求静默收窄。`~=`（兼容某段）**不支持**：本项目的版本号有 4 段写法（`1.9.8.1` ≡ `1.9.8-beta.1`），`~=1.9.8` 锁到哪一段有歧义，请写 `">=1.9.8,<1.10"`。
-- 版本比较沿用四段与 beta 语义：`1.9.8.1` ≡ `1.9.8-beta.1`，`v` 前缀忽略。
-- `prerelease`：只在 `conflicts` / `compatible` 上使用。不写 = 正式版和测试版都算；`true` = 只匹配测试版；`false` = 只匹配正式版。
-- `requires` 的本地判定与在线安装来源都按版本区间匹配，满足区间的预发布也可用于补齐依赖。例如 tag 为 `v0.11.0`、平台标记为预发布时仍满足 `>=0.11.0`；`v0.11.0-beta.1` 按版本顺序低于 `0.11.0`，不满足该下限。草稿不能作为安装来源。
-- `optional`：只在 `requires` 上使用，缺失时不提示。
-- `location` 用于 `conflicts`，填写相对游戏根目录的插件目录。省略时检查 `BepInEx/plugins` 及其子目录。
+版本号可带 `v`；`1.9.8.1` 按 `1.9.8-beta.1` 比较。`requires` 通过版本区间限制版本，不写 `prerelease`。例如平台标记为预发布的 `v0.11.0` 仍满足 `>=0.11.0`，但 `v0.11.0-beta.1` 不满足；草稿不会作为安装来源。关系数组不是单表，不能写 `relations.guid = "…"`。
 
-`relations` 是**表数组**，必须用 `[[repositories.relations]]` 逐条声明。写成 `relations.guid = "..."` 会创建一个单表，导致整个源文件解析失败。未知的 `kind` 会被跳过（而不是让整份文档不可读），这是为了让旧版管理器仍能读取新版源文件。
+同一 GUID 的多条 `compatible` 规则不是「任选其一」，已启用的目标必须同时满足。要允许一个区间但排除个别版本，把 `!=` 写在同一条规则里。信息不足时可能显示「未确认」，不等于已经通过或确定冲突。
+
+### 按路径声明普通文件冲突
+
+此功能**仅支持地图**。假设地图不能与旧的 `BepInEx/plugins/Legacy/common-old` 共存。地图子源 `[[maps]]` 中可以写：
+
+```toml
+[[maps.file_conflicts]]
+filename = "common-old"
+filepath = "BepInEx/plugins/Legacy/common-old"
+
+[[maps.file_conflicts]]
+filename = "old-layout.json"
+filepath = "BepInEx/plugins/Legacy/old-layout.json"
+# 这是演示摘要；使用前请替换成实际冲突文件的 SHA-256。
+hash = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+```
+
+如果地图是索引中 `[map_sources.map]` 的内联条目，将表头改成 `[[map_sources.map.file_conflicts]]`。如果元数据写在地图 Release 正文中，在 `<!-- oc2-map … -->` 块的 `[conflicts]` 表下加对应条目；已有此表就加键，不要重复写表头：
+
+```toml
+[conflicts]
+"common-old" = { filepath = "BepInEx/plugins/Legacy/common-old" }
+# 这是演示摘要；使用前请替换成实际冲突文件的 SHA-256。
+"old-layout.json" = { filepath = "BepInEx/plugins/Legacy/old-layout.json", hash = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef" }
+```
+
+`filename` 是单个文件名；`filepath` 必填，是相对游戏根目录的完整文件路径（包含文件名）。只检查 `BepInEx/plugins` 下的普通文件，不接受目录、地图目录内的文件、`.dll` 或 `.dll.disabled`。DLL 冲突用前面的 `guid` 和 `location`，不要把 `filepath` 和 `location` 写进同一条规则。
+
+- **不填 `hash`**：`filepath` 的文件名必须与 `filename` 一致。只检查声明路径，同名文件放在别处不会命中。
+- **填写 `hash`**：填真实的 64 个十六进制字符的 SHA-256。先比对声明路径，有匹配时只命中该路径；否则在 `BepInEx/plugins` 下查找摘要相同的文件，可命中多份普通文件，改名或移位了也能找到。可用 PowerShell 的 `Get-FileHash -Algorithm SHA256 -LiteralPath '文件路径'` 获取摘要。
+- **全目录核对完仍找不到该摘要**：才回退到 `filepath` 和 `filename` 共同匹配。即使声明路径上的文件摘要不同，也可能因路径和文件名一致而命中；扫描失败则显示未确认，不按名称回退。
+- **处理冲突**：整链方案列出实际要处理的插件或文件。确认后，能安全处理的普通文件才会移入管理器回收站；已有安装清单或地图登记保护的文件不会被直接回收。
 
 ### 按 Release 版本覆盖
 
-同一 MOD 的不同大版本常常依赖不同版本的基础库，用 `release_relations` 按本次 Release 版本区间指定：
+同一个 MOD 或地图的新版可能需要不同版本的前置。外层 `version` 匹配**正在安装或检查的 MOD/地图版本**；内层关系的 `version` 匹配**目标插件的版本**。对于 `release-tags` 地图，外层匹配 ZIP 对应的地图版本（如 `2.1.0`），不是仓库的 Release tag（如 `example-dinner`）。
 
 ```toml
 [[repositories.release_relations]]
 version = ">=1.8.0,<2.0.0"
 relations = [
   { kind = "requires", guid = "com.bepis.bepinex.configurationmanager", version = ">=19.0" },
+  { kind = "compatible", guid = "com.example.integration", version = ">=2.0,<3.0" },
 ]
 ```
 
-规则：所有 `version` 命中的条目里，取**区间下限最高**的那条（下限相同取先出现的），其 `relations` **整体替换**仓库级 `relations`（不是合并 —— 合并会让「新版降低要求」无法表达）。`version` 留空（或不写）会被拒绝，因为那等同于「匹配所有版本」，作者会以为自己限定了范围。
+地图源的覆盖还可以替换普通文件冲突。在 `[map_sources.map]` 内联的地图中，将以下表头换成 `[[map_sources.map.release_relations]]`：
 
-内层 `relations` 与仓库级的写法、字段完全一致（同样是 `[[…]]` 表数组，条目里也可以写 `prerelease` / `optional`）。
+```toml
+[[maps.release_relations]]
+version = ">=2.0,<3.0"
+relations = [
+  { kind = "requires", guid = "dev.gua.overcooked.diylevel", version = ">=0.11.1" },
+  { kind = "conflicts", guid = "com.example.legacyloader", location = "BepInEx/plugins/Legacy" },
+]
+file_conflicts = [
+  { filename = "common-old", filepath = "BepInEx/plugins/Legacy/common-old" },
+]
+```
+
+写明确的区间，例如 `">=2.0,<3.0"`；没有命中时用默认关系。多个命中时取**下限最高**的区间，下限相同取先出现的。命中的表**整体替换**默认关系，地图的默认 `file_conflicts` 也一并被替换。新版仍要沿用的依赖、冲突和文件规则，必须在覆盖表里重写。
+
+### 地图 Release 正文完整示例
+
+`release-tags` 模式把下面的隐藏块放在对应地图的 Release 正文里，只复制 `<!-- oc2-map` 到 `-->`，不要复制外层代码围栏。GUID 的值可以直接写版本区间，也可写含选项的表；普通文件只能写进 `conflicts`。顶层身份和资产字段放在关系表前。
+
+```markdown
+<!-- oc2-map
+level_set_name = "ExampleDinner"
+author = "ExampleAuthor"
+asset = "${tag}_v${version}.zip"
+
+[requires]
+"dev.gua.overcooked.diylevel" = ">=0.11.1"
+"com.example.overlay" = { version = ">=1.0", optional = true }
+
+[compatible]
+"com.example.integration" = ">=2.0,<3.0"
+
+[conflicts]
+"com.example.replacement" = "*"
+"com.example.legacyloader" = { version = "<2.0", location = "BepInEx/plugins/Legacy" }
+"common-old" = { filepath = "BepInEx/plugins/Legacy/common-old" }
+
+[[release_relations]]
+version = ">=2.0,<3.0"
+requires = { "dev.gua.overcooked.diylevel" = ">=0.11.1", "oc2.oc2diylevelruntimewloader" = ">=4.2.0" }
+compatible = { "com.example.integration" = ">=3.0,<4.0" }
+conflicts = { "common-old" = { filepath = "BepInEx/plugins/Legacy/common-old" } }
+-->
+```
+
+这个例子中，2.x 使用覆盖表的整套规则，不再沿用默认的可选增强或两个 GUID 冲突。Release 正文中的覆盖表要写明确区间且至少有一条关系或文件冲突，空表不会清除默认关系。要为同一个 GUID 写多条不同条件，源 TOML 可使用多条 `relations` 表；在 Release 正文的逐版本覆盖内也可用 `relations = [{ kind = "conflicts", guid = "com.example.legacyloader", location = "BepInEx/plugins/Legacy" }]`。同一张 TOML 表不能重复写同一个键。
 
 ### 正式版与测试版互斥
 
-同一 GUID 的两个发布线（stable / beta 两个仓库条目）互相排斥时，用 `prerelease` 而不是版本区间 —— 预发布版按 semver 排在**同号正式版之下**，`[1.9.8, 1.9.9)` 会命中 `1.9.8` 却漏掉 `1.9.8.1`，任何区间都分不开两条发布线：
+同一 GUID 由正式版和测试版两个仓库条目发布时，用 `prerelease` 表达两条发布线互斥，不要用版本区间代替。平台可把同号 tag 标记为预发布，单靠版本号分不出发布线。下面两段分别加在各自的 `[[repositories]]` 条目下，不要放在同一个条目里。
+
+正式版条目排斥测试版：
 
 ```toml
-# 正式版条目
 [[repositories.relations]]
 kind = "conflicts"
 guid = "com.ch3ngyz.plugin.HostUtilities"
-prerelease = true      # 排斥测试版
-
-# 测试版条目
-[[repositories.relations]]
-kind = "conflicts"
-guid = "com.ch3ngyz.plugin.HostUtilities"
-prerelease = false     # 排斥正式版
+prerelease = true
 ```
 
-指向自己 GUID 的 `conflicts` / `compatible` **必须**写 `prerelease`：不写等于「我不能和自己共存」，永远为真，导入时会直接报错。发布线互斥只给「卸载」，不给「换版本」—— 换同一 GUID 的版本清不掉另一条发布线的文件。
+测试版条目排斥正式版：
+
+```toml
+[[repositories.relations]]
+kind = "conflicts"
+guid = "com.ch3ngyz.plugin.HostUtilities"
+prerelease = false
+```
+
+MOD 源里，指向自身 GUID 的 `conflicts` / `compatible` **必须**写 `prerelease`，否则导入时会报错。正式版和测试版需要互斥时，按上例在各自对应的仓库条目中声明；实际执行以管理器的整链确认方案为准。
 
 ## 官方数据来源与整包格式
 
@@ -778,7 +908,7 @@ Cloudflare、EdgeOne 与其他官方来源使用同一源码包格式。官方�
 - 地图条目同样支持 `relations` 与 `release_relations`（`[[maps.release_relations]]`，按地图版本覆盖依赖，规则与 MOD 仓库一致）；
 - 安装后会先回收同名的旧关卡集（进回收站），再写入新版本。
 
-地图可以按目录限制冲突 GUID，也可按路径和可选 SHA-256 声明普通文件冲突。 [地图源制作说明](docs/map-sources.md) · [Release 正文示例](examples/map-release-note.md)
+地图可以[按目录限制冲突 GUID](#插件关系示例)，也可[按路径和可选 SHA-256 声明普通文件冲突](#按路径声明普通文件冲突)。[地图源制作说明](docs/map-sources.md) · [Release 正文示例](examples/map-release-note.md)
 
 ### 地图源的地区与多语言说明
 
@@ -839,9 +969,10 @@ zh-CN = "仅在需要时下载或更新。"
 - [ ] 每个 `[[repository_sources]]` 都有只含多语言表的 `nickname_i18n`，且 `zh-CN` 非空；没有残留单语 `nickname`。
 - [ ] 每个 `[[repositories]]` 都有 `name_i18n`（含非空 `zh-CN`）与 `group_i18n`、`note_i18n`；没有残留单语 `name` / `group` / `note`。
 - [ ] 多语言源昵称、MOD 名称、分组和简介使用固定语言键，且对应的表放在正确的条目下。
-- [ ] 声明了 `relations` 时使用 `[[repositories.relations]]` 表数组写法，没有写成 `relations.guid = "..."` 的点号形式。
+- [ ] `relations` 放在所属 MOD 或地图条目下，使用表数组或内联数组；地图 Release 正文按对应关系表填写。
 - [ ] 指向自己 GUID 的 `conflicts` / `compatible` 关系都写了 `prerelease`。
-- [ ] 每条 `release_relations` 都写了非空的 `version` 区间；区间里带比较符（裸版本号会被拒绝），下限不高于上限，没有使用 `~=`。
+- [ ] 每条 `release_relations` 都写了明确的 `version` 区间；核对覆盖后要保留的插件关系和普通文件冲突都写齐了。
+- [ ] 插件冲突的 `location` 指向游戏内目录；普通文件冲突只写在地图上，`filepath` 含完整文件名，填了 `hash` 就用实际冲突文件的 SHA-256。
 - [ ] 需要按地区显示时，为仓库源或仓库填写 `region = "cn"` 或 `region = "global"`；省略表示所有地区，仓库和所属源的限制必须同时满足。
 - [ ] 相对路径对应当前仓库和分支中的实际文件，完整直链返回 TOML 原文。
 - [ ] Release 模式的 `channel` 符合预期，省略时为 `all`；填写了 `version_regex` 时，正则能匹配预期的本地版本。
