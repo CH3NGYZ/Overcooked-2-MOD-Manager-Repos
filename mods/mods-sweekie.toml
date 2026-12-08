@@ -29,6 +29,7 @@ group_i18n.ja = "ボット"
 provider = "github"
 username = "Sweekie"
 repository = "OC2-Bots-Release"
+platform = ""
 download_mode = "release"
 channel = "all"
 max_release_count = 10
