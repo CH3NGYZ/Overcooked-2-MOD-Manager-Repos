@@ -37,7 +37,6 @@ plugin_guid = "com.sk.oc2.bots"
 bundled_plugin_guids = ["dev.gua.overcooked.carnival57"]
 local_product_name = "OC2 COC3-4 Bots"
 local_original_filename = "OC2.Bots.dll"
-enabled = true
 
 note_i18n.zh-CN = """
 为 Carnival 3-4（马戏团 3-4）提供 2、3 号位机器人。1、4 号位需要真人玩家配合。
