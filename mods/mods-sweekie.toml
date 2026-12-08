@@ -1,0 +1,153 @@
+type = "mod"
+
+[[repositories]]
+enabled = true
+name_i18n.zh-CN = "马戏团 3-4 机器人"
+name_i18n.zh-TW = "馬戲團 3-4 機器人"
+name_i18n.en = "Carnival 3-4 Bots"
+name_i18n.de = "Carnival 3-4-Bots"
+name_i18n.fr = "Bots de Carnival 3-4"
+name_i18n.it = "Bot di Carnival 3-4"
+name_i18n.es-ES = "Bots de Carnival 3-4"
+name_i18n.ru = "Боты для Carnival 3-4"
+name_i18n.pl = "Boty do Carnival 3-4"
+name_i18n.pt-BR = "Bots de Carnival 3-4"
+name_i18n.ko = "Carnival 3-4 봇"
+name_i18n.ja = "Carnival 3-4 ボット"
+group_i18n.zh-CN = "机器人"
+group_i18n.zh-TW = "機器人"
+group_i18n.en = "Bots"
+group_i18n.de = "Bots"
+group_i18n.fr = "Bots"
+group_i18n.it = "Bot"
+group_i18n.es-ES = "Bots"
+group_i18n.ru = "Боты"
+group_i18n.pl = "Boty"
+group_i18n.pt-BR = "Bots"
+group_i18n.ko = "봇"
+group_i18n.ja = "ボット"
+provider = "github"
+username = "Sweekie"
+repository = "OC2-Bots-Release"
+download_mode = "release"
+channel = "all"
+max_release_count = 10
+install_target = "BepInEx/plugins"
+plugin_guid = "com.sk.oc2.bots"
+bundled_plugin_guids = ["dev.gua.overcooked.carnival57"]
+local_product_name = "OC2 COC3-4 Bots"
+local_original_filename = "OC2.Bots.dll"
+enabled = true
+
+note_i18n.zh-CN = """
+为 Carnival 3-4（马戏团 3-4）提供 2、3 号位机器人。1、4 号位需要真人玩家配合。
+
+- `Shift + F4`：添加一名机器人厨师
+- `Shift + F9`：移除一名机器人厨师
+
+更多操作说明请查看安装包内的 `README.html`。随包的 Carnival57 插件是由 GUA 制作、用于马戏团 3-4 的 57 菜单 MOD，并非机器人运行的必需项。
+
+"""
+note_i18n.zh-TW = """
+為 Carnival 3-4（馬戲團 3-4）提供 2、3 號位機器人。1、4 號位需要真人玩家配合。
+
+- `Shift + F4`：新增一名機器人廚師
+- `Shift + F9`：移除一名機器人廚師
+
+更多操作說明請查看安裝包內的 `README.html`。隨包的 Carnival57 外掛是由 GUA 製作、用於馬戲團 3-4 的 57 選單 MOD，並非機器人運作的必要項目。
+
+"""
+note_i18n.en = """
+Adds bots to slots 2 and 3 in Carnival 3-4. Slots 1 and 4 require human players to coordinate.
+
+- `Shift + F4`: Add a bot chef
+- `Shift + F9`: Remove a bot chef
+
+See the included `README.html` for details. The bundled Carnival57 plugin is GUA's 57 menu mod for Carnival 3-4 and is not required for the bots to work.
+
+"""
+note_i18n.de = """
+Fügt in Carnival 3-4 Bots für die Plätze 2 und 3 hinzu. Die Plätze 1 und 4 müssen von menschlichen Spielern übernommen werden.
+
+- `Shift + F4`: Einen Koch-Bot hinzufügen
+- `Shift + F9`: Einen Koch-Bot entfernen
+
+Weitere Informationen finden Sie in der enthaltenen `README.html`. Das mitgelieferte Carnival57-Plugin ist das von GUA erstellte 57-Menü-Mod für Carnival 3-4 und für die Bots selbst nicht erforderlich.
+
+"""
+note_i18n.fr = """
+Ajoute des bots aux postes 2 et 3 dans Carnival 3-4. Les postes 1 et 4 doivent être occupés par des joueurs humains.
+
+- `Shift + F4` : ajouter un chef robot
+- `Shift + F9` : retirer un chef robot
+
+Consultez le fichier `README.html` inclus pour plus de détails. Le plugin Carnival57 fourni est le mod du menu 57 de Carnival 3-4, créé par GUA, et n'est pas nécessaire au fonctionnement des bots.
+
+"""
+note_i18n.it = """
+Aggiunge bot alle postazioni 2 e 3 in Carnival 3-4. Le postazioni 1 e 4 devono essere occupate da giocatori umani.
+
+- `Shift + F4`: aggiungi uno chef robot
+- `Shift + F9`: rimuovi uno chef robot
+
+Per maggiori dettagli, consulta il file `README.html` incluso. Il plugin Carnival57 incluso è la mod del menu 57 di Carnival 3-4, creata da GUA, e non è necessario per il funzionamento dei bot.
+
+"""
+note_i18n.es-ES = """
+Añade bots a los puestos 2 y 3 en Carnival 3-4. Los puestos 1 y 4 deben estar ocupados por jugadores humanos.
+
+- `Shift + F4`: añadir un chef robot
+- `Shift + F9`: quitar un chef robot
+
+Consulta el archivo `README.html` incluido para más detalles. El complemento Carnival57 incluido es el mod del menú 57 de Carnival 3-4, creado por GUA, y no es necesario para que funcionen los bots.
+
+"""
+note_i18n.ru = """
+Добавляет ботов на места 2 и 3 в Carnival 3-4. На местах 1 и 4 должны играть люди.
+
+- `Shift + F4`: добавить повара-бота
+- `Shift + F9`: убрать повара-бота
+
+Подробности см. в файле `README.html` из архива. Плагин Carnival57 — это мод меню 57 для Carnival 3-4, созданный GUA; для работы ботов он не требуется.
+
+"""
+note_i18n.pl = """
+Dodaje boty na miejsca 2 i 3 w Carnival 3-4. Miejsca 1 i 4 muszą zajmować gracze.
+
+- `Shift + F4`: dodaj kucharza-bota
+- `Shift + F9`: usuń kucharza-bota
+
+Szczegóły znajdują się w dołączonym pliku `README.html`. Dołączony plugin Carnival57 to mod menu 57 dla Carnival 3-4 stworzony przez GUA i nie jest wymagany do działania botów.
+
+"""
+note_i18n.pt-BR = """
+Adiciona bots às posições 2 e 3 em Carnival 3-4. As posições 1 e 4 precisam ser ocupadas por jogadores humanos.
+
+- `Shift + F4`: adicionar um chef robô
+- `Shift + F9`: remover um chef robô
+
+Consulte o `README.html` incluído para mais detalhes. O plugin Carnival57 incluído é o mod do menu 57 de Carnival 3-4, criado por GUA, e não é necessário para os bots funcionarem.
+
+"""
+note_i18n.ko = """
+Carnival 3-4의 2번과 3번 자리에 봇을 추가합니다. 1번과 4번 자리는 사람 플레이어가 협력해야 합니다.
+
+- `Shift + F4`: 봇 셰프 추가
+- `Shift + F9`: 봇 셰프 제거
+
+자세한 내용은 포함된 `README.html`을 참고하세요. 함께 제공되는 Carnival57 플러그인은 GUA가 만든 Carnival 3-4용 57 메뉴 모드이며, 봇 실행에 필수는 아닙니다.
+
+"""
+note_i18n.ja = """
+Carnival 3-4 の 2・3 番スロットにボットを追加します。1・4 番スロットは人間のプレイヤー同士の連携が必要です。
+
+- `Shift + F4`：ボットシェフを追加
+- `Shift + F9`：ボットシェフを削除
+
+詳しくは同梱の `README.html` をご覧ください。同梱の Carnival57 プラグインは GUA 制作の Carnival 3-4 用 57 メニューモッドで、ボットの動作には必須ではありません。
+
+"""
+
+[[repositories.asset_rules]]
+type = "regex"
+value = '^OC2\.Bots_v\d+\.\d+\.\d+(-beta\.\d+)?\.zip$'
