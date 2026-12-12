@@ -52,6 +52,8 @@ network_plan.mainland = "github-mainland"
 network_plan.international = { id = "github-public", release = { race = false, max_parallelism = 1, download_threads = 4 } }
 ```
 
+API 计划可在 `[request_plans.api]` 中设置 `cache_seconds`，单位为秒；来源计划的局部 `api.cache_seconds` 覆盖按同一层级继承。该值只控制客户端缓存，不修改代理或 CDN 配置。成功响应若提供 `Age` 与有效缓存时长，客户端以计划 TTL 和 CDN 剩余 TTL 中较长的截止时间缓存；分页列表采用所有页面中最早的截止时间。未声明时兼容旧行为，默认 300 秒。当前内置 API 计划显式使用 120 秒。
+
 也可以写 `network_plan.international.release = { race = false, max_parallelism = 1, download_threads = 4 }`，继承当前计划的候选路由并覆盖这三项。原计划已经顺序下载时，可只覆盖 `download_threads`。未写的地区、策略和字段继续继承；显式写 `id` 则从该计划重新开始，不继承父源的局部覆盖。`route` 数组整体替换。代理只能引用受信清单中的 ID，源不能定义全局代理。
 
 源条目不再声明顶层 `download_threads`。计划的 `release.download_threads`、`raw.download_threads` 控制单个候选的分片数（1–32）；`max_parallelism` 控制完整文件候选并发（1–3）。`race = true` 时每候选必须单线程；顺序模式要求 `max_parallelism = 1`，按 route 顺序尝试并在成功后停止。当前所有内置计划默认单线程。未知 ID、provider/type 不匹配、错误代理职责及非法并发组合会被拒绝。旧配置的顶层线程字段只兼容读取，不决定下载行为，也不再导出。

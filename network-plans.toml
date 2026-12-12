@@ -27,6 +27,7 @@ access = "public"
 [request_plans.api]
 route = [{ kind = "official" }, { kind = "proxy", id = "oc2ghapi-cloudflare" }, { kind = "proxy", id = "oc2ghapi-edgeone" }]
 max_parallelism = 1
+cache_seconds = 120
 [request_plans.release]
 download_threads = 1
 route = [{ kind = "direct" }, { kind = "proxy", id = "oc2gh-release-cloudflare" }, { kind = "proxy", id = "oc2gh-release-edgeone" }]
@@ -51,6 +52,7 @@ access = "public"
 [request_plans.api]
 route = [{ kind = "official" }, { kind = "proxy", id = "oc2ghapi-cloudflare" }, { kind = "proxy", id = "oc2ghapi-edgeone" }]
 max_parallelism = 1
+cache_seconds = 120
 [request_plans.release]
 download_threads = 1
 route = [
@@ -104,6 +106,7 @@ access = "public"
 [request_plans.api]
 route = [{ kind = "official" }, { kind = "proxy", id = "oc2gtapi-cloudflare" }, { kind = "proxy", id = "oc2gtapi-edgeone" }]
 max_parallelism = 1
+cache_seconds = 120
 [request_plans.release]
 download_threads = 1
 route = [{ kind = "direct" }]
@@ -126,6 +129,7 @@ access = "public"
 [request_plans.api]
 route = [{ kind = "official" }, { kind = "proxy", id = "oc2gcapi-cloudflare" }, { kind = "proxy", id = "oc2gcapi-edgeone" }]
 max_parallelism = 1
+cache_seconds = 120
 [request_plans.release]
 download_threads = 1
 route = [{ kind = "direct" }]
@@ -147,6 +151,7 @@ access = "public"
 [request_plans.api]
 route = [{ kind = "proxy", id = "oc2ghapi-cloudflare" }, { kind = "proxy", id = "oc2ghapi-edgeone" }]
 max_parallelism = 1
+cache_seconds = 120
 [request_plans.release]
 download_threads = 1
 route = [{ kind = "proxy", id = "oc2gh-release-cloudflare" }, { kind = "proxy", id = "oc2gh-release-edgeone" }]
