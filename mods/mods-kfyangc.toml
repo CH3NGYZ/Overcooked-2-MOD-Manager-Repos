@@ -203,3 +203,95 @@ note_i18n.ko = """`DIYChef` 리소스 로딩을 가속하여 푸드 트럭 진�
 **주의사항: 설치 후 `OC2DIYChef` 디렉터리의 `Resources` 폴더와 `prefer.txt`를 `OC2DIYChef-FastInit`으로 직접 옮기고 `DIYChefFastInit.dll`과 같은 폴더에 두세요. 중복 파일이 있으면 바꾸기를 선택하세요.**"""
 note_i18n.ja = """`DIYChef` のリソース読み込みを高速化し、フードトラックに入る際の待ち時間を短縮します。
 **注意事項：インストール後、`OC2DIYChef` ディレクトリ内の `Resources` フォルダーと `prefer.txt` を手動で `OC2DIYChef-FastInit` へ移動し、`DIYChefFastInit.dll` と同じフォルダーに配置してください。重複ファイルがある場合は「置き換え」を選択してください。**"""
+
+[[repositories]]
+enabled = true
+# 仓库基本信息
+name_i18n.zh-CN = "自动切换音频输出设备"
+name_i18n.zh-TW = "自動切換音訊輸出裝置"
+name_i18n.en = "Auto Audio Output Device Switching"
+name_i18n.de = "Automatisches Wechseln des Audioausgabegeräts"
+name_i18n.fr = "Changement automatique de périphérique audio"
+name_i18n.it = "Cambio automatico del dispositivo di uscita audio"
+name_i18n.es-ES = "Cambio automático de dispositivo de salida de audio"
+name_i18n.ru = "Автопереключение устройства вывода звука"
+name_i18n.pl = "Automatyczne przełączanie urządzenia wyjściowego audio"
+name_i18n.pt-BR = "Troca automática de dispositivo de saída de áudio"
+name_i18n.ko = "오디오 출력 장치 자동 전환"
+name_i18n.ja = "オーディオ出力デバイス自動切替"
+group_i18n.zh-CN = "游戏修复"
+group_i18n.zh-TW = "遊戲修復"
+group_i18n.en = "Game Fixes"
+group_i18n.de = "Spielkorrekturen"
+group_i18n.fr = "Correctifs du jeu"
+group_i18n.it = "Correzioni del gioco"
+group_i18n.es-ES = "Correcciones del juego"
+group_i18n.ru = "Исправления игры"
+group_i18n.pl = "Poprawki gry"
+group_i18n.pt-BR = "Correções do jogo"
+group_i18n.ko = "게임 수정"
+group_i18n.ja = "ゲーム修正"
+provider = "github"
+username = "kfyangc"
+repository = "Overcooked2-AutoAudioDevice"
+region = ""
+platform = "windows"
+
+# 下载方式
+download_mode = "release"
+
+# Release 参数
+channel = "all"
+max_release_count = 10
+
+# 版本资产规则
+asset_rules = [{ type = "exact", value = "OC2AutoAudioDevice.dll" }]
+
+# 本地 MOD 识别绑定
+plugin_guid = "oc2.autoaudiodevice"
+local_product_name = "OC2AutoAudioDevice"
+local_original_filename = "OC2AutoAudioDevice.dll"
+version_regex = ""
+
+# 安装目录
+install_target = "BepInEx/plugins"
+
+# 仓库备注
+note_i18n.zh-CN = """解决游戏启动后锁定初始播放设备、在 Windows 11/10 任务栏、声音设置或 Win11 音量合成器（单应用输出）中切换播放设备不生效的问题，并无缝续播背景音乐与循环音效。
+**仅适用于 Windows，零配置即装即用。**"""
+note_i18n.zh-TW = """解決遊戲啟動後鎖定初始播放裝置、在 Windows 11/10 工作列、音效設定或 Win11 音量混音程式（單一應用程式輸出）切換播放裝置無效的問題，並無縫續播背景音樂與循環音效。
+**僅適用於 Windows，零設定即裝即用。**"""
+note_i18n.en = """Fixes *Overcooked! 2* staying locked to its startup playback device on Windows so switching the default output device in the taskbar, Sound Settings, or Windows 11 Volume Mixer (per-app output) takes effect automatically with seamless BGM and looping SFX resume.
+**Windows only; zero-configuration drop-in plugin.**"""
+note_i18n.de = '''
+Behebt das Problem, dass *Overcooked! 2* unter Windows am beim Start aktiven Wiedergabegerät gebunden bleibt. Wechsel des Ausgabegeräts über Taskleiste, Soundeinstellungen oder den Windows-11-Lautstärkemixer (App-Zuweisung) greifen automatisch mit nahtloser Fortsetzung von Hintergrundmusik und Effekten.
+**Nur für Windows; ohne Konfiguration sofort einsatzbereit.**
+'''
+note_i18n.fr = '''
+Corrige le verrouillage d’*Overcooked! 2* sur le périphérique audio détecté au démarrage sous Windows : changer de sortie via la barre des tâches, les paramètres audio ou le mélangeur de volume Windows 11 (par application) prend effet automatiquement avec reprise fluide de la musique et des effets.
+**Windows uniquement ; prêt à l’emploi sans configuration.**
+'''
+note_i18n.it = '''
+Risolve il blocco di *Overcooked! 2* sul dispositivo audio iniziale su Windows: cambiare l’uscita dalla barra delle applicazioni, dalle impostazioni audio o dal mixer volume per app di Windows 11 ha effetto automaticamente, riprendendo senza interruzioni musica ed effetti.
+**Solo Windows; plugin pronto all’uso senza configurazione.**
+'''
+note_i18n.es-ES = '''
+Soluciona el bloqueo de *Overcooked! 2* en el dispositivo de salida inicial en Windows: cambiar la salida desde la barra de tareas, la configuración de sonido o el mezclador de volumen por aplicación de Windows 11 surte efecto automáticamente y reanuda la música y los efectos sin cortes.
+**Solo para Windows; listo para usar sin configuración.**
+'''
+note_i18n.ru = '''
+Исправляет привязку *Overcooked! 2* к устройству вывода, выбранному при запуске Windows: смена устройства через панель задач, параметры звука или микшер громкости Windows 11 (для отдельного приложения) применяется автоматически с бесшовным продолжением музыки и эффектов.
+**Только для Windows; не требует настройки.**
+'''
+note_i18n.pl = '''
+Naprawia blokowanie się *Overcooked! 2* na urządzeniu audio wykrytym przy starcie w systemie Windows: zmiana wyjścia z paska zadań, ustawień dźwięku lub miksera głośności Windows 11 (dla konkretnej aplikacji) działa automatycznie z płynnym wznowieniem muzyki i efektów.
+**Tylko dla systemu Windows; działa od razu bez konfiguracji.**
+'''
+note_i18n.pt-BR = '''
+Corrige o problema de *Overcooked! 2* ficar preso ao dispositivo de saída detectado ao iniciar no Windows: trocar a saída na barra de tarefas, nas configurações de som ou no Mixer de Volume do Windows 11 (por aplicativo) passa a funcionar automaticamente, retomando música e efeitos sem cortes.
+**Apenas para Windows; funciona imediatamente sem configuração.**
+'''
+note_i18n.ko = """Windows에서 게임 시작 시 감지된 재생 장치에 고정되어 작업 표시줄, 소리 설정 또는 Windows 11 볼륨 믹서(앱별 출력)에서 출력 장치를 바꿔도 적용되지 않는 문제를 해결하며, BGM과 반복 효과음을 끊김 없이 이어서 재생합니다.
+**Windows 전용이며 별도 설정 없이 바로 사용할 수 있습니다.**"""
+note_i18n.ja = """Windows 環境でゲーム起動時の再生デバイスに固定され、タスクバー・サウンド設定・Windows 11 音量ミキサー（アプリ別出力）で出力先を変更しても反映されない問題を修正し、BGM やループ効果音を途切れなく再開します。
+**Windows 専用・設定不要で導入するだけで動作します。**"""
