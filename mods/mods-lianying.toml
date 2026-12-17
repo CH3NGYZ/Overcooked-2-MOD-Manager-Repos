@@ -1,0 +1,267 @@
+type = "mod"
+
+[[mods]]
+enabled = true
+# 仓库基本信息
+name_i18n.zh-CN = "记菜器"
+name_i18n.zh-TW = "記菜器"
+name_i18n.en = "Recipe Tracker"
+name_i18n.de = "Rezeptübersicht"
+name_i18n.fr = "Suivi des recettes"
+name_i18n.it = "Monitoraggio ricette"
+name_i18n.es-ES = "Seguimiento de recetas"
+name_i18n.ru = "Отслеживание рецептов"
+name_i18n.pl = "Śledzenie przepisów"
+name_i18n.pt-BR = "Acompanhador de receitas"
+name_i18n.ko = "레시피 추적기"
+name_i18n.ja = "レシピトラッカー"
+group_i18n.zh-CN = "实用工具"
+group_i18n.zh-TW = "實用工具"
+group_i18n.en = "Utility Tools"
+group_i18n.de = "Hilfswerkzeuge"
+group_i18n.fr = "Outils pratiques"
+group_i18n.it = "Strumenti utili"
+group_i18n.es-ES = "Herramientas útiles"
+group_i18n.ru = "Вспомогательные инструменты"
+group_i18n.pl = "Przydatne narzędzia"
+group_i18n.pt-BR = "Ferramentas úteis"
+group_i18n.ko = "유틸리티 도구"
+group_i18n.ja = "便利ツール"
+provider = "github"
+username = "1017692616"
+repository = "F6AssistMod-Releases"
+region = ""
+platform = ""
+
+# 下载方式
+download_mode = "release"
+
+# Release 参数
+channel = "stable"
+max_release_count = 10
+
+# 仅匹配 1.0.3 及以上使用新 GUID 的 DLL。
+asset_rules = [{ type = "regex", value = '^f6assistmod-(1\.0\.([3-9]|[1-9][0-9]+)|1\.[1-9][0-9]*\.[0-9]+|([2-9]|[1-9][0-9]+)\.[0-9]+\.[0-9]+)\.dll$' }]
+
+# 本地 MOD 识别绑定
+plugin_guid = "com.lianying.f6assistmod"
+local_product_name = ""
+local_original_filename = "OC2F6AssistMod.dll"
+version_regex = ""
+
+# 安装目录
+install_target = "BepInEx/plugins/OC2F6AssistMod"
+
+# 仓库备注
+note_i18n.zh-CN = """
+进入关卡后按 **F6** 打开记菜器和菜单设置。每个关卡的设置会单独保存。
+
+### 记菜器
+- 用图片查看本关菜谱。待上订单会置顶高亮，本轮已上过的菜会从列表中移除。
+- 可以按分类或 1–4 号位分组，只看自己负责的菜。支持调整显示位置、缩放和不透明度。
+
+### 主机菜单与镜头
+- **仅主机**可按号位选择本关会出的菜，并指定前 N 道订单要排除哪些菜。
+- 默认用方向键移动镜头，滚轮缩放，按 **L** 切换镜头锁定，按 **左 Ctrl + L** 恢复默认视角。
+
+### 升级提示
+- 从 1.0.2 或更早版本升级时，请先移除旧版记菜器或合并版 DLL。
+"""
+note_i18n.zh-TW = """
+進入關卡後按 **F6** 開啟記菜器和菜單設定。每個關卡的設定會分開儲存。
+
+- **記菜器**：以圖片顯示本關食譜，將待出的訂單置頂標示，移除本輪已上過的菜。可依類別或 1–4 號位分組，也可調整顯示位置、縮放比例和不透明度。
+- **主機菜單與鏡頭**：只有主機能依號位選擇本關會出的菜，並指定前 N 筆訂單不會出現的菜。預設用方向鍵移動鏡頭、滾輪縮放、**L** 切換鎖定、**左 Ctrl + L** 恢復預設視角。
+- 從 1.0.2 或更早版本升級時，請先移除舊版記菜器或合併版 DLL。
+"""
+note_i18n.en = """
+Press **F6** during a level to open the recipe tracker and menu settings. Settings are saved per level.
+
+- **Recipe tracker:** See illustrated recipes for the current level. Pending orders are highlighted at the top, and dishes already served this round are removed from the list. Group recipes by category or player slot (1–4), and adjust the display position, scale, and opacity.
+- **Host menu and camera:** Only the host can choose available dishes by player slot and exclude dishes from the first N orders. By default, use the arrow keys to pan, the mouse wheel to zoom, **L** to toggle camera lock, and **Left Ctrl + L** to reset the camera.
+- When upgrading from 1.0.2 or earlier, remove the old recipe tracker or combined DLL first.
+"""
+note_i18n.de = """
+Mit **F6** öffnest du im Level die Rezeptübersicht und die Menüeinstellungen. Die Einstellungen werden pro Level gespeichert.
+
+- **Rezepte:** Bilder zeigen die Rezepte des aktuellen Levels. Offene Bestellungen stehen hervorgehoben oben; bereits servierte Gerichte verschwinden aus der Liste. Gruppiere die Rezepte nach Kategorie oder Spielerplatz (1–4) und passe Position, Größe und Deckkraft an.
+- **Host-Menü und Kamera:** Nur der Host kann Gerichte nach Spielerplatz auswählen und Gerichte von den ersten N Bestellungen ausschließen. Standardmäßig bewegst du die Kamera mit den Pfeiltasten, zoomst mit dem Mausrad, schaltest die Kamerasperre mit **L** um und setzt die Ansicht mit **linker Strg + L** zurück.
+- Entferne beim Update von 1.0.2 oder älter zuerst die alte DLL der Rezeptübersicht oder der kombinierten Version.
+"""
+note_i18n.fr = """
+Appuyez sur **F6** pendant un niveau pour ouvrir le suivi des recettes et les réglages du menu. Les réglages sont enregistrés par niveau.
+
+- **Recettes :** Consultez les recettes illustrées du niveau. Les commandes en attente sont mises en évidence en haut ; les plats déjà servis durant la manche disparaissent de la liste. Regroupez les recettes par catégorie ou par place (1 à 4), puis ajustez la position, la taille et l’opacité.
+- **Menu de l’hôte et caméra :** Seul l’hôte peut choisir les plats proposés par place et en exclure des N premières commandes. Par défaut, utilisez les flèches pour déplacer la caméra, la molette pour zoomer, **L** pour verrouiller ou déverrouiller la caméra et **Ctrl gauche + L** pour rétablir la vue.
+- Pour mettre à jour la version 1.0.2 ou une version antérieure, supprimez d’abord l’ancienne DLL du suivi des recettes ou de la version combinée.
+"""
+note_i18n.it = """
+Premi **F6** durante il livello per aprire il pannello delle ricette e le impostazioni del menu. Le impostazioni vengono salvate per ogni livello.
+
+- **Ricette:** Consulta le ricette illustrate del livello. Gli ordini in attesa sono in evidenza in alto, mentre i piatti già serviti nel turno vengono rimossi dall’elenco. Raggruppa le ricette per categoria o posizione del giocatore (1–4) e regola posizione, scala e opacità del pannello.
+- **Menu dell’host e telecamera:** Solo l’host può scegliere i piatti disponibili per posizione ed escluderne alcuni dai primi N ordini. Per impostazione predefinita, usa le frecce per spostare la telecamera, la rotellina per lo zoom, **L** per attivare o disattivare il blocco e **Ctrl sinistro + L** per ripristinare la visuale.
+- Se aggiorni dalla versione 1.0.2 o precedente, rimuovi prima la vecchia DLL del monitoraggio ricette o della versione combinata.
+"""
+note_i18n.es-ES = """
+Pulsa **F6** durante el nivel para abrir el panel de recetas y los ajustes del menú. Los ajustes se guardan por nivel.
+
+- **Recetas:** Consulta las recetas ilustradas del nivel. Los pedidos pendientes se destacan arriba y los platos ya servidos en la ronda se quitan de la lista. Agrupa las recetas por categoría o puesto de jugador (1–4) y ajusta la posición, la escala y la opacidad.
+- **Menú del anfitrión y cámara:** Solo el anfitrión puede seleccionar los platos disponibles por puesto y excluir platos de los primeros N pedidos. Por defecto, usa las flechas para mover la cámara, la rueda del ratón para hacer zoom, **L** para bloquear o desbloquear la cámara y **Ctrl izquierdo + L** para restaurar la vista.
+- Si actualizas desde la versión 1.0.2 o anterior, elimina primero la DLL antigua del seguimiento de recetas o de la versión combinada.
+"""
+note_i18n.ru = """
+Нажмите **F6** на уровне, чтобы открыть список рецептов и настройки меню. Настройки сохраняются отдельно для каждого уровня.
+
+- **Рецепты:** Просматривайте рецепты текущего уровня с картинками. Невыполненные заказы выделяются вверху, а уже поданные в этом раунде блюда исчезают из списка. Рецепты можно группировать по категориям или местам игроков (1–4), а также менять положение, масштаб и прозрачность панели.
+- **Меню хоста и камера:** Только хост может выбрать доступные блюда для каждого места и исключить блюда из первых N заказов. По умолчанию стрелки перемещают камеру, колёсико меняет масштаб, **L** включает или отключает блокировку, а **левый Ctrl + L** восстанавливает исходный вид.
+- При обновлении с версии 1.0.2 или более ранней сначала удалите старую DLL отслеживания рецептов или объединённой версии.
+"""
+note_i18n.pl = """
+Naciśnij **F6** w trakcie poziomu, aby otworzyć panel przepisów i ustawienia menu. Ustawienia są zapisywane osobno dla każdego poziomu.
+
+- **Przepisy:** Wyświetl ilustrowane przepisy na danym poziomie. Oczekujące zamówienia są wyróżnione na górze, a dania podane w tej rundzie znikają z listy. Przepisy można grupować według kategorii lub miejsca gracza (1–4) i zmieniać położenie, skalę oraz krycie panelu.
+- **Menu gospodarza i kamera:** Tylko gospodarz może wybierać dania dla poszczególnych miejsc i wykluczać dania z pierwszych N zamówień. Domyślnie strzałki przesuwają kamerę, kółko myszy przybliża i oddala, **L** przełącza blokadę kamery, a **lewy Ctrl + L** przywraca domyślny widok.
+- Przy aktualizacji z wersji 1.0.2 lub starszej usuń najpierw stary plik DLL śledzenia przepisów lub wersji łączonej.
+"""
+note_i18n.pt-BR = """
+Pressione **F6** durante a fase para abrir o painel de receitas e as configurações do cardápio. As configurações são salvas por fase.
+
+- **Receitas:** Consulte as receitas da fase com imagens. Pedidos pendentes ficam destacados no topo, e pratos já servidos na rodada saem da lista. Agrupe as receitas por categoria ou posição de jogador (1–4) e ajuste a posição, a escala e a opacidade do painel.
+- **Cardápio do anfitrião e câmera:** Só o anfitrião pode escolher os pratos de cada posição e excluir pratos dos primeiros N pedidos. Por padrão, use as setas para mover a câmera, a roda do mouse para dar zoom, **L** para alternar o bloqueio e **Ctrl esquerdo + L** para restaurar a visão padrão.
+- Ao atualizar da versão 1.0.2 ou anterior, remova primeiro a DLL antiga do acompanhamento de receitas ou da versão combinada.
+"""
+note_i18n.ko = """
+스테이지에서 **F6**을 눌러 레시피 추적기와 메뉴 설정을 엽니다. 설정은 스테이지별로 저장됩니다.
+
+- **레시피 추적기:** 현재 스테이지의 레시피를 이미지로 확인할 수 있습니다. 대기 중인 주문은 상단에 강조되고, 이번 라운드에 이미 제공한 요리는 목록에서 빠집니다. 레시피를 종류나 플레이어 슬롯(1–4번)별로 묶고, 표시 위치, 크기, 불투명도를 조절할 수 있습니다.
+- **호스트 메뉴와 카메라:** 호스트만 슬롯별 등장 요리를 고르고 처음 N개의 주문에서 제외할 요리를 지정할 수 있습니다. 기본 조작은 방향키로 이동, 마우스 휠로 줌, **L**로 카메라 잠금 전환, **왼쪽 Ctrl + L**로 시점 초기화입니다.
+- 1.0.2 이하 버전에서 업데이트할 때는 기존 레시피 추적기 또는 통합 버전의 DLL을 먼저 삭제하세요.
+"""
+note_i18n.ja = """
+ステージ中に **F6** を押すと、レシピトラッカーとメニュー設定を開けます。設定はステージごとに保存されます。
+
+- **レシピトラッカー：** ステージのレシピを画像で確認できます。未提供の注文は上部に強調表示され、そのラウンドで提供済みの料理は一覧から外れます。カテゴリ別またはプレイヤー枠（1～4）別にまとめ、表示位置、サイズ、不透明度を調整できます。
+- **ホスト用メニューとカメラ：** ホストだけが枠ごとの出現料理と、最初の N 件の注文から除外する料理を指定できます。初期設定では、方向キーでカメラを移動、マウスホイールで拡大・縮小、**L** でロックを切り替え、**左 Ctrl + L** で視点を戻します。
+- 1.0.2 以前から更新する場合は、先に旧版のレシピトラッカーまたは統合版の DLL を削除してください。
+"""
+
+[[mods]]
+enabled = true
+# 仓库基本信息
+name_i18n.zh-CN = "削减回拽"
+name_i18n.zh-TW = "減少回拉"
+name_i18n.en = "Snap Reduction"
+name_i18n.de = "Weniger Zurückspringen"
+name_i18n.fr = "Réduction des retours en arrière"
+name_i18n.it = "Riduzione degli scatti all’indietro"
+name_i18n.es-ES = "Reducción de tirones hacia atrás"
+name_i18n.ru = "Уменьшение откатов позиции"
+name_i18n.pl = "Ograniczenie cofania postaci"
+name_i18n.pt-BR = "Redução dos puxões para trás"
+name_i18n.ko = "위치 되돌림 완화"
+name_i18n.ja = "位置の巻き戻り軽減"
+group_i18n.zh-CN = "实用工具"
+group_i18n.zh-TW = "實用工具"
+group_i18n.en = "Utility Tools"
+group_i18n.de = "Hilfswerkzeuge"
+group_i18n.fr = "Outils pratiques"
+group_i18n.it = "Strumenti utili"
+group_i18n.es-ES = "Herramientas útiles"
+group_i18n.ru = "Вспомогательные инструменты"
+group_i18n.pl = "Przydatne narzędzia"
+group_i18n.pt-BR = "Ferramentas úteis"
+group_i18n.ko = "유틸리티 도구"
+group_i18n.ja = "便利ツール"
+provider = "github"
+username = "1017692616"
+repository = "Preduction-Releases"
+region = ""
+platform = ""
+
+# 下载方式
+download_mode = "release"
+
+# Release 参数
+channel = "stable"
+max_release_count = 10
+
+# 版本资产规则
+asset_rules = [{ type = "regex", value = '^snapreduction-(1\.0\.([3-9]|[1-9][0-9]+)|1\.[1-9][0-9]*\.[0-9]+|([2-9]|[1-9][0-9]+)\.[0-9]+\.[0-9]+)\.dll$' }]
+
+# 本地 MOD 识别绑定
+plugin_guid = "com.lianying.snapreduction"
+local_product_name = ""
+local_original_filename = "OC2SnapReduction.unmerged.dll"
+version_regex = ""
+
+# 安装目录
+install_target = "BepInEx/plugins/OC2SnapReduction"
+
+# 仓库备注
+note_i18n.zh-CN = """
+### 客机移动回拽
+
+> **主机和需要使用此功能的客机必须同时安装「削减回拽」。只装一端无法生效。**
+
+安装后，可以让客机像主机移动一样丝滑，不会有回拽效果
+
+### 使用方法
+1. 主机与客机同时安装此mod
+2. 如果客机检测到主机支持开启无延迟功能，会在左上角弹出提示。
+
+"""
+note_i18n.zh-TW = """
+此 MOD 減少連線延遲造成的客機角色回拉，讓移動更流暢。
+
+**主機和想使用此功能的客機都必須安裝；只裝一端不會生效。** 客機偵測到主機支援此功能後，畫面左上角會顯示提示。
+"""
+note_i18n.en = """
+Reduces rubber-banding for clients in online play, making movement smoother on high-latency connections.
+
+**The host and any client who wants to use this feature must install the mod. Installing it on only one side does not work.** When a client detects host support, a notice appears in the upper-left corner.
+"""
+note_i18n.de = """
+Verringert das Zurückspringen der Spielfigur bei hoher Latenz. Dadurch bewegen sich Mitspieler flüssiger.
+
+**Der Host und jeder Mitspieler, der die Funktion nutzen möchte, müssen die Mod installieren. Eine Installation nur auf einer Seite reicht nicht aus.** Erkennt ein Client, dass der Host die Funktion unterstützt, erscheint oben links ein Hinweis.
+"""
+note_i18n.fr = """
+Réduit les retours en arrière du personnage dus à la latence, pour des déplacements plus fluides côté client.
+
+**L’hôte et chaque joueur souhaitant utiliser cette fonction doivent installer le mod. L’installation d’un seul côté ne suffit pas.** Quand le client détecte que l’hôte prend en charge la fonction, un message apparaît en haut à gauche.
+"""
+note_i18n.it = """
+Riduce gli scatti all’indietro dovuti alla latenza e rende più fluidi i movimenti dei giocatori collegati all’host.
+
+**L’host e ogni giocatore che vuole usare la funzione devono installare la mod. Installarla da un solo lato non basta.** Quando il client rileva il supporto dell’host, mostra un avviso in alto a sinistra.
+"""
+note_i18n.es-ES = """
+Reduce los tirones hacia atrás causados por la latencia para que los jugadores conectados al anfitrión se muevan con más fluidez.
+
+**Tanto el anfitrión como cada jugador que quiera usar la función deben instalar el mod. No funciona si solo lo instala una de las partes.** Cuando el cliente detecta que el anfitrión admite la función, aparece un aviso en la esquina superior izquierda.
+"""
+note_i18n.ru = """
+Уменьшает рывки назад из-за сетевой задержки, делая движение подключившихся игроков более плавным.
+
+**Мод нужно установить хосту и каждому подключившемуся игроку, который хочет использовать эту функцию. Установка только с одной стороны не сработает.** Когда клиент обнаружит поддержку со стороны хоста, в левом верхнем углу появится уведомление.
+"""
+note_i18n.pl = """
+Ogranicza cofanie postaci spowodowane opóźnieniem sieciowym, dzięki czemu ruch graczy dołączających do gospodarza jest płynniejszy.
+
+**Mod musi zainstalować gospodarz oraz każdy dołączający gracz, który chce korzystać z tej funkcji. Instalacja tylko po jednej stronie nie wystarczy.** Gdy klient wykryje, że gospodarz obsługuje funkcję, w lewym górnym rogu pojawi się komunikat.
+"""
+note_i18n.pt-BR = """
+Reduz os puxões para trás causados pela latência, deixando mais suave o movimento dos jogadores conectados ao anfitrião.
+
+**O anfitrião e cada jogador que quiser usar o recurso precisam instalar o mod. Instalar só de um lado não funciona.** Quando o cliente detecta que o anfitrião oferece suporte ao recurso, um aviso aparece no canto superior esquerdo.
+"""
+note_i18n.ko = """
+온라인 플레이에서 지연 때문에 게스트의 캐릭터가 뒤로 끌려가는 현상을 줄여 움직임을 더 부드럽게 만듭니다.
+
+**호스트와 이 기능을 사용하려는 게스트가 모두 모드를 설치해야 합니다. 한쪽만 설치하면 작동하지 않습니다.** 게스트가 호스트의 기능 지원을 감지하면 화면 왼쪽 위에 알림이 표시됩니다.
+"""
+note_i18n.ja = """
+通信遅延でゲスト側のキャラクターの位置が巻き戻る現象を抑え、移動を滑らかにします。
+
+**ホストと、この機能を使うゲストの両方に MOD の導入が必要です。片方だけでは動作しません。** ゲスト側でホストが対応していることを検出すると、画面左上に通知が表示されます。
+"""

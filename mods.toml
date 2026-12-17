@@ -356,6 +356,25 @@ pt-BR = "GitHub: conversun"
 
 
 [[mod_sources]]
+id = "repositories-lianying"
+region = ""
+url = "mods/mods-lianying.toml"
+[mod_sources.nickname_i18n]
+zh-CN = "连营"
+zh-TW = "連營"
+en = "Lianying"
+ko = "Lianying"
+ja = "連営"
+de = "Lianying"
+fr = "Lianying"
+it = "Lianying"
+es-ES = "Lianying"
+ru = "Lianying"
+pl = "Lianying"
+pt-BR = "Lianying"
+
+
+[[mod_sources]]
 id = "repositories-guojia99"
 region = ""
 url = "mods/mods-guojia99.toml"
