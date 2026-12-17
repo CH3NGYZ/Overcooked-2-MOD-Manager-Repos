@@ -283,6 +283,13 @@ install_target = "BepInEx/plugins/OC2SnapReduction"
 
 # 仓库备注
 note_i18n.zh-CN = """
+**注意事项:**
+
+此MOD安装后，每人每天有`一小时`可供体验，可在游戏内弹窗后加群增加使用时间。
+目前无需付费，后续调整以MOD弹窗和群内消息为准。
+
+安装后需要在设置里启用MOD总开关。
+
 ### 客机移动回拽
 
 > **主机和需要使用此功能的客机必须同时安装「削减回拽」。只装一端无法生效。**
@@ -295,56 +302,133 @@ note_i18n.zh-CN = """
 
 """
 note_i18n.zh-TW = """
+**注意事項：**
+
+安裝此 MOD 後，每人每天有`一小時`可供體驗。遊戲內顯示彈出提示後，可加入群組以延長使用時間。
+目前無需付費，後續調整以 MOD 彈出提示和群組內的訊息為準。
+
+安裝後，請在設定中開啟 MOD 的總開關。
+
 此 MOD 減少連線延遲造成的客機角色回拉，讓移動更流暢。
 
 **主機和想使用此功能的客機都必須安裝；只裝一端不會生效。** 客機偵測到主機支援此功能後，畫面左上角會顯示提示。
 """
 note_i18n.en = """
+**Important:**
+
+Once installed, each player can try this mod for `one hour` per day. When the in-game pop-up appears, you can join the group to extend your usage time.
+No payment is currently required. Check the mod’s pop-ups and group messages for any future changes.
+
+After installing, turn on the mod’s main toggle in Settings.
+
 Reduces rubber-banding for clients in online play, making movement smoother on high-latency connections.
 
 **The host and any client who wants to use this feature must install the mod. Installing it on only one side does not work.** When a client detects host support, a notice appears in the upper-left corner.
 """
 note_i18n.de = """
+**Wichtige Hinweise:**
+
+Nach der Installation kann jede Person die Mod täglich `eine Stunde` lang ausprobieren. Wenn der Hinweis im Spiel erscheint, kannst du der Gruppe beitreten, um die Nutzungszeit zu verlängern.
+Derzeit ist keine Zahlung erforderlich. Über spätere Änderungen informieren die Hinweise der Mod und die Nachrichten in der Gruppe.
+
+Aktiviere nach der Installation den Hauptschalter der Mod in den Einstellungen.
+
 Verringert das Zurückspringen der Spielfigur bei hoher Latenz. Dadurch bewegen sich Mitspieler flüssiger.
 
 **Der Host und jeder Mitspieler, der die Funktion nutzen möchte, müssen die Mod installieren. Eine Installation nur auf einer Seite reicht nicht aus.** Erkennt ein Client, dass der Host die Funktion unterstützt, erscheint oben links ein Hinweis.
 """
 note_i18n.fr = """
+**À savoir :**
+
+Une fois le mod installé, chaque joueur peut l’essayer `une heure` par jour. Lorsque la fenêtre s’affiche en jeu, vous pouvez rejoindre le groupe pour prolonger la durée d’utilisation.
+Aucun paiement n’est requis pour le moment. Pour les changements à venir, consultez les fenêtres d’information du mod et les messages du groupe.
+
+Après l’installation, activez l’interrupteur principal du mod dans les paramètres.
+
 Réduit les retours en arrière du personnage dus à la latence, pour des déplacements plus fluides côté client.
 
 **L’hôte et chaque joueur souhaitant utiliser cette fonction doivent installer le mod. L’installation d’un seul côté ne suffit pas.** Quand le client détecte que l’hôte prend en charge la fonction, un message apparaît en haut à gauche.
 """
 note_i18n.it = """
+**Avvertenze:**
+
+Dopo l’installazione, ogni giocatore può provare la mod per `un’ora` al giorno. Quando compare l’avviso in gioco, puoi unirti al gruppo per prolungare il tempo di utilizzo.
+Al momento non è richiesto alcun pagamento. Per eventuali modifiche, consulta gli avvisi della mod e i messaggi del gruppo.
+
+Dopo l’installazione, attiva l’interruttore principale della mod nelle impostazioni.
+
 Riduce gli scatti all’indietro dovuti alla latenza e rende più fluidi i movimenti dei giocatori collegati all’host.
 
 **L’host e ogni giocatore che vuole usare la funzione devono installare la mod. Installarla da un solo lato non basta.** Quando il client rileva il supporto dell’host, mostra un avviso in alto a sinistra.
 """
 note_i18n.es-ES = """
+**Aviso importante:**
+
+Una vez instalado el mod, cada jugador puede probarlo durante `una hora` al día. Cuando aparezca el aviso en el juego, puedes unirte al grupo para ampliar el tiempo de uso.
+Por ahora no se requiere ningún pago. Consulta los avisos del mod y los mensajes del grupo para conocer cualquier cambio futuro.
+
+Después de instalarlo, activa el interruptor principal del mod en los ajustes.
+
 Reduce los tirones hacia atrás causados por la latencia para que los jugadores conectados al anfitrión se muevan con más fluidez.
 
 **Tanto el anfitrión como cada jugador que quiera usar la función deben instalar el mod. No funciona si solo lo instala una de las partes.** Cuando el cliente detecta que el anfitrión admite la función, aparece un aviso en la esquina superior izquierda.
 """
 note_i18n.ru = """
+**Важно:**
+
+После установки каждый игрок может пользоваться модом `один час` в день в пробном режиме. Когда в игре появится всплывающее окно, можно вступить в группу, чтобы продлить время использования.
+Сейчас оплата не требуется. О дальнейших изменениях сообщат во всплывающих окнах мода и в сообщениях группы.
+
+После установки включите мод главным переключателем в настройках.
+
 Уменьшает рывки назад из-за сетевой задержки, делая движение подключившихся игроков более плавным.
 
 **Мод нужно установить хосту и каждому подключившемуся игроку, который хочет использовать эту функцию. Установка только с одной стороны не сработает.** Когда клиент обнаружит поддержку со стороны хоста, в левом верхнем углу появится уведомление.
 """
 note_i18n.pl = """
+**Ważne informacje:**
+
+Po instalacji każdy gracz może wypróbować mod przez `godzinę` dziennie. Gdy w grze pojawi się okno z komunikatem, możesz dołączyć do grupy, aby wydłużyć czas korzystania.
+Obecnie nie trzeba płacić. Informacje o przyszłych zmianach znajdziesz w komunikatach moda i wiadomościach grupy.
+
+Po instalacji włącz główny przełącznik moda w ustawieniach.
+
 Ogranicza cofanie postaci spowodowane opóźnieniem sieciowym, dzięki czemu ruch graczy dołączających do gospodarza jest płynniejszy.
 
 **Mod musi zainstalować gospodarz oraz każdy dołączający gracz, który chce korzystać z tej funkcji. Instalacja tylko po jednej stronie nie wystarczy.** Gdy klient wykryje, że gospodarz obsługuje funkcję, w lewym górnym rogu pojawi się komunikat.
 """
 note_i18n.pt-BR = """
+**Atenção:**
+
+Após a instalação, cada jogador pode experimentar o mod por `uma hora` por dia. Quando o aviso aparecer no jogo, você pode entrar no grupo para aumentar o tempo de uso.
+No momento, não é preciso pagar. Confira os avisos do mod e as mensagens do grupo para saber de eventuais mudanças.
+
+Depois de instalar, ative a chave principal do mod nas configurações.
+
 Reduz os puxões para trás causados pela latência, deixando mais suave o movimento dos jogadores conectados ao anfitrião.
 
 **O anfitrião e cada jogador que quiser usar o recurso precisam instalar o mod. Instalar só de um lado não funciona.** Quando o cliente detecta que o anfitrião oferece suporte ao recurso, um aviso aparece no canto superior esquerdo.
 """
 note_i18n.ko = """
+**주의 사항:**
+
+이 MOD를 설치하면 각 플레이어가 하루 `한 시간`씩 체험할 수 있습니다. 게임 내 팝업이 표시되면 그룹에 가입해 이용 시간을 늘릴 수 있습니다.
+현재는 결제가 필요하지 않습니다. 추후 변경 사항은 MOD 팝업과 그룹 메시지를 확인해 주세요.
+
+설치한 뒤 설정에서 MOD의 전체 활성화 스위치를 켜야 합니다.
+
 온라인 플레이에서 지연 때문에 게스트의 캐릭터가 뒤로 끌려가는 현상을 줄여 움직임을 더 부드럽게 만듭니다.
 
 **호스트와 이 기능을 사용하려는 게스트가 모두 모드를 설치해야 합니다. 한쪽만 설치하면 작동하지 않습니다.** 게스트가 호스트의 기능 지원을 감지하면 화면 왼쪽 위에 알림이 표시됩니다.
 """
 note_i18n.ja = """
+**注意事項：**
+
+この MOD をインストールすると、プレイヤー 1 人につき 1 日 `1 時間`お試しいただけます。ゲーム内にポップアップが表示されたら、グループに参加して利用時間を延長できます。
+現在は支払い不要です。今後の変更は、MOD のポップアップとグループ内のお知らせをご確認ください。
+
+インストール後は、設定で MOD のメインスイッチをオンにしてください。
+
 通信遅延でゲスト側のキャラクターの位置が巻き戻る現象を抑え、移動を滑らかにします。
 
 **ホストと、この機能を使うゲストの両方に MOD の導入が必要です。片方だけでは動作しません。** ゲスト側でホストが対応していることを検出すると、画面左上に通知が表示されます。
