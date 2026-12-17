@@ -56,6 +56,11 @@ install_target = "BepInEx/plugins/OC2F6AssistMod"
 note_i18n.zh-CN = """
 使用提示： 本 MOD 提供记菜辅助，可能降低部分关卡的记忆难度。参与刷分、比赛或成绩比较时，请遵守相应规则，并如实说明辅助工具的使用情况。
 
+**注意事项：**
+
+- 功能启用后，在线联机时会在`开局`时尝试`通过街机MOD的聊天功能通知本局队友`。
+- 没装街机MOD的，因缺少通知手段，会在`开局`时`强制性罚站5秒钟`。
+
 进入关卡后按 **F6** 打开记菜器和菜单设置。每个关卡的设置会单独保存。
 
 ### 记菜器
@@ -72,6 +77,11 @@ note_i18n.zh-CN = """
 note_i18n.zh-TW = """
 使用提示：本 MOD 提供記菜輔助，可能降低部分關卡的記憶難度。挑戰高分、參加比賽或比較成績時，請遵守相關規則，並如實說明輔助工具的使用情況。
 
+**注意事項：**
+
+- 啟用此功能後，線上遊玩時會在`開局`嘗試`透過街機 MOD 的聊天功能通知本局隊友`。
+- 若未安裝街機 MOD，因為無法發出通知，`開局`時會`被強制停在原地 5 秒`。
+
 進入關卡後按 **F6** 開啟記菜器和菜單設定。每個關卡的設定會分開儲存。
 
 - **記菜器**：以圖片顯示本關食譜，將待出的訂單置頂標示，移除本輪已上過的菜。可依類別或 1–4 號位分組，也可調整顯示位置、縮放比例和不透明度。
@@ -80,6 +90,11 @@ note_i18n.zh-TW = """
 """
 note_i18n.en = """
 Usage note: This mod helps you keep track of recipes and may reduce how much you need to remember in some levels. When going for high scores, competing, or comparing results, follow the applicable rules and honestly disclose any use of assistive tools.
+
+**Important:**
+
+- When the feature is enabled, the mod tries to `notify your teammates via Arcade MOD chat` at the `start of each online round`.
+- If Arcade MOD is not installed, the notification cannot be sent and you will be `forced to stand still for 5 seconds` at the `start of the round`.
 
 Press **F6** during a level to open the recipe tracker and menu settings. Settings are saved per level.
 
@@ -90,6 +105,11 @@ Press **F6** during a level to open the recipe tracker and menu settings. Settin
 note_i18n.de = """
 Hinweis zur Nutzung: Diese Mod hilft dir, den Überblick über die Rezepte zu behalten. Dadurch musst du dir in manchen Levels weniger merken. Halte dich bei Highscore-Versuchen, Wettbewerben oder beim Vergleichen von Ergebnissen an die geltenden Regeln und gib ehrlich an, welche Hilfsmittel du verwendet hast.
 
+**Wichtiger Hinweis:**
+
+- Ist die Funktion aktiviert, versucht die Mod `zu Beginn jeder Online-Runde`, `die Mitspieler über den Chat der Arcade-MOD zu benachrichtigen`.
+- Ohne installierte Arcade-MOD kann keine Nachricht gesendet werden. Du musst dann `zu Rundenbeginn` `5 Sekunden lang stehen bleiben`.
+
 Mit **F6** öffnest du im Level die Rezeptübersicht und die Menüeinstellungen. Die Einstellungen werden pro Level gespeichert.
 
 - **Rezepte:** Bilder zeigen die Rezepte des aktuellen Levels. Offene Bestellungen stehen hervorgehoben oben; bereits servierte Gerichte verschwinden aus der Liste. Gruppiere die Rezepte nach Kategorie oder Spielerplatz (1–4) und passe Position, Größe und Deckkraft an.
@@ -98,6 +118,11 @@ Mit **F6** öffnest du im Level die Rezeptübersicht und die Menüeinstellungen.
 """
 note_i18n.fr = """
 Conseil d’utilisation : Ce mod aide à suivre les recettes et peut réduire l’effort de mémorisation dans certains niveaux. Si vous visez un meilleur score, participez à une compétition ou comparez vos résultats, respectez les règles applicables et indiquez honnêtement les outils d’assistance que vous avez utilisés.
+
+**Important :**
+
+- Lorsque la fonction est activée, le mod essaie, `au début de chaque manche en ligne`, de `prévenir vos coéquipiers via le chat du MOD arcade`.
+- Sans le MOD arcade, la notification ne peut pas être envoyée et vous serez `immobilisé pendant 5 secondes` `au début de la manche`.
 
 Appuyez sur **F6** pendant un niveau pour ouvrir le suivi des recettes et les réglages du menu. Les réglages sont enregistrés par niveau.
 
@@ -108,6 +133,11 @@ Appuyez sur **F6** pendant un niveau pour ouvrir le suivi des recettes et les r�
 note_i18n.it = """
 Nota d’uso: Questa mod aiuta a tenere traccia delle ricette e può ridurre lo sforzo di memoria richiesto in alcuni livelli. Quando punti a un punteggio elevato, partecipi a una gara o confronti i risultati, rispetta le regole applicabili e dichiara con sincerità quali strumenti di assistenza hai usato.
 
+**Avvertenza:**
+
+- Quando la funzione è attiva, `all’inizio di ogni round online` la mod prova ad `avvisare i compagni di squadra tramite la chat della MOD arcade`.
+- Se la MOD arcade non è installata, non è possibile inviare l’avviso e dovrai `restare fermo per 5 secondi` `all’inizio del round`.
+
 Premi **F6** durante il livello per aprire il pannello delle ricette e le impostazioni del menu. Le impostazioni vengono salvate per ogni livello.
 
 - **Ricette:** Consulta le ricette illustrate del livello. Gli ordini in attesa sono in evidenza in alto, mentre i piatti già serviti nel turno vengono rimossi dall’elenco. Raggruppa le ricette per categoria o posizione del giocatore (1–4) e regola posizione, scala e opacità del pannello.
@@ -116,6 +146,11 @@ Premi **F6** durante il livello per aprire il pannello delle ricette e le impost
 """
 note_i18n.es-ES = """
 Aviso de uso: Este mod ayuda a llevar un seguimiento de las recetas y puede reducir el esfuerzo de memorización en algunos niveles. Si intentas conseguir una puntuación alta, compites o comparas resultados, respeta las reglas aplicables e indica con sinceridad qué herramientas de ayuda has usado.
+
+**Aviso importante:**
+
+- Con la función activada, el mod intenta `avisar a tus compañeros por el chat del MOD arcade` `al comienzo de cada ronda en línea`.
+- Si no tienes instalado el MOD arcade, no se podrá enviar el aviso y tendrás que `quedarte inmóvil durante 5 segundos` `al comienzo de la ronda`.
 
 Pulsa **F6** durante el nivel para abrir el panel de recetas y los ajustes del menú. Los ajustes se guardan por nivel.
 
@@ -126,6 +161,11 @@ Pulsa **F6** durante el nivel para abrir el panel de recetas y los ajustes del m
 note_i18n.ru = """
 Примечание об использовании: Этот мод помогает следить за рецептами и может упростить их запоминание на некоторых уровнях. При попытках набрать высокий результат, участии в соревнованиях или сравнении результатов соблюдайте соответствующие правила и честно сообщайте, какими вспомогательными инструментами пользовались.
 
+**Важно:**
+
+- Если функция включена, `в начале каждого сетевого раунда` мод пытается `уведомить товарищей по команде через чат аркадного мода`.
+- Если аркадный мод не установлен, отправить сообщение нельзя, поэтому `в начале раунда` вы `не сможете двигаться 5 секунд`.
+
 Нажмите **F6** на уровне, чтобы открыть список рецептов и настройки меню. Настройки сохраняются отдельно для каждого уровня.
 
 - **Рецепты:** Просматривайте рецепты текущего уровня с картинками. Невыполненные заказы выделяются вверху, а уже поданные в этом раунде блюда исчезают из списка. Рецепты можно группировать по категориям или местам игроков (1–4), а также менять положение, масштаб и прозрачность панели.
@@ -134,6 +174,11 @@ note_i18n.ru = """
 """
 note_i18n.pl = """
 Wskazówka: Ten mod pomaga śledzić przepisy i może zmniejszyć ilość informacji do zapamiętania na niektórych poziomach. Gdy grasz o wysoki wynik, bierzesz udział w zawodach lub porównujesz wyniki, przestrzegaj obowiązujących zasad i uczciwie informuj, z jakich narzędzi wspomagających korzystasz.
+
+**Ważne:**
+
+- Gdy funkcja jest włączona, mod próbuje `na początku każdej rundy online` `powiadomić członków drużyny przez czat moda zręcznościowego`.
+- Jeśli mod zręcznościowy nie jest zainstalowany, nie można wysłać powiadomienia, więc `na początku rundy` `nie będzie można się ruszać przez 5 sekund`.
 
 Naciśnij **F6** w trakcie poziomu, aby otworzyć panel przepisów i ustawienia menu. Ustawienia są zapisywane osobno dla każdego poziomu.
 
@@ -144,6 +189,11 @@ Naciśnij **F6** w trakcie poziomu, aby otworzyć panel przepisów i ustawienia 
 note_i18n.pt-BR = """
 Nota de uso: Este mod ajuda a acompanhar as receitas e pode reduzir o que você precisa memorizar em algumas fases. Ao tentar obter uma pontuação alta, participar de competições ou comparar resultados, siga as regras aplicáveis e informe com honestidade quais ferramentas de auxílio você usou.
 
+**Atenção:**
+
+- Quando o recurso está ativado, o mod tenta `avisar seus companheiros de equipe pelo chat do mod arcade` `no início de cada rodada online`.
+- Se o mod arcade não estiver instalado, o aviso não poderá ser enviado e você ficará `sem poder se mover por 5 segundos` `no início da rodada`.
+
 Pressione **F6** durante a fase para abrir o painel de receitas e as configurações do cardápio. As configurações são salvas por fase.
 
 - **Receitas:** Consulte as receitas da fase com imagens. Pedidos pendentes ficam destacados no topo, e pratos já servidos na rodada saem da lista. Agrupe as receitas por categoria ou posição de jogador (1–4) e ajuste a posição, a escala e a opacidade do painel.
@@ -153,6 +203,11 @@ Pressione **F6** durante a fase para abrir o painel de receitas e as configuraç
 note_i18n.ko = """
 사용 안내: 이 모드는 레시피를 기억하는 데 도움을 주며, 일부 스테이지에서 암기 부담을 줄일 수 있습니다. 고득점에 도전하거나 대회에 참가하거나 기록을 비교할 때는 해당 규칙을 준수하고, 보조 도구 사용 여부와 내용을 사실대로 밝혀 주세요.
 
+**주의 사항:**
+
+- 기능을 켜면 온라인 플레이에서 `라운드 시작 시` `아케이드 MOD의 채팅 기능으로 팀원에게 알림을 보내려고 시도합니다`.
+- 아케이드 MOD가 설치되어 있지 않으면 알림을 보낼 수 없으므로 `라운드 시작 시` `5초 동안 강제로 제자리에 머물게 됩니다`.
+
 스테이지에서 **F6**을 눌러 레시피 추적기와 메뉴 설정을 엽니다. 설정은 스테이지별로 저장됩니다.
 
 - **레시피 추적기:** 현재 스테이지의 레시피를 이미지로 확인할 수 있습니다. 대기 중인 주문은 상단에 강조되고, 이번 라운드에 이미 제공한 요리는 목록에서 빠집니다. 레시피를 종류나 플레이어 슬롯(1–4번)별로 묶고, 표시 위치, 크기, 불투명도를 조절할 수 있습니다.
@@ -161,6 +216,11 @@ note_i18n.ko = """
 """
 note_i18n.ja = """
 使用上の注意：この MOD はレシピの把握を補助するため、一部のステージでは覚える負担が軽くなることがあります。ハイスコアに挑戦する場合、大会に参加する場合、または記録を比較する場合は、該当するルールを守り、補助ツールの使用状況を正直に申告してください。
+
+**注意事項：**
+
+- 機能を有効にすると、オンラインプレイの`ラウンド開始時`に、`アーケード MOD のチャットでチームメイトに通知を試みます`。
+- アーケード MOD が未導入の場合は通知を送れないため、`ラウンド開始時`に`強制的に 5 秒間その場から動けなくなります`。
 
 ステージ中に **F6** を押すと、レシピトラッカーとメニュー設定を開けます。設定はステージごとに保存されます。
 
