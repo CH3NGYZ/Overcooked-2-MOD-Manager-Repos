@@ -405,6 +405,10 @@ guid = "dev.gua.overcooked.diylevel"
 kind = "conflicts"
 guid = "local.oc2.levelcompatibility"
 
+[[mods.relations.default.rules]]
+kind = "conflicts"
+guid = "oc2.levelbrowser"
+
 #---------------------------------------------------------------
 [[mods]]
 enabled = true

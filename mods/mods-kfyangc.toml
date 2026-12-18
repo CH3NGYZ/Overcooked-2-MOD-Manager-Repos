@@ -3,6 +3,76 @@ type = "mod"
 [[mods]]
 enabled = true
 # 仓库基本信息
+name_i18n.zh-CN = "LevelBrowser - 厨房速选"
+name_i18n.zh-TW = "LevelBrowser - 廚房速選"
+name_i18n.en = "LevelBrowser"
+name_i18n.de = "LevelBrowser - Levelauswahl"
+name_i18n.fr = "LevelBrowser - Choix du niveau"
+name_i18n.it = "LevelBrowser - Selezione livelli"
+name_i18n.es-ES = "LevelBrowser - Selector de niveles"
+name_i18n.ru = "LevelBrowser - Выбор уровней"
+name_i18n.pl = "LevelBrowser - Wybór poziomów"
+name_i18n.pt-BR = "LevelBrowser - Seleção de fases"
+name_i18n.ko = "LevelBrowser - 스테이지 선택"
+name_i18n.ja = "LevelBrowser - ステージ選択"
+group_i18n.zh-CN = "DIYLevel 优化"
+group_i18n.zh-TW = "DIYLevel 優化"
+group_i18n.en = "DIYLevel Optimization"
+group_i18n.de = "DIYLevel-Optimierungen"
+group_i18n.fr = "Optimisations de DIYLevel"
+group_i18n.it = "Ottimizzazioni di DIYLevel"
+group_i18n.es-ES = "Optimizaciones de DIYLevel"
+group_i18n.ru = "Оптимизация DIYLevel"
+group_i18n.pl = "Optymalizacja DIYLevel"
+group_i18n.pt-BR = "Otimizações do DIYLevel"
+group_i18n.ko = "DIYLevel 최적화"
+group_i18n.ja = "DIYLevel 最適化"
+provider = "github"
+username = "kfyangc"
+repository = "Overcooked2-LevelBrowser"
+region = ""
+platform = ""
+
+# 下载方式
+download_mode = "release"
+
+# Release 参数
+channel = "all"
+max_release_count = 10
+
+# 版本资产规则
+asset_rules = [{ type = "exact", value = "LevelBrowser.dll" }]
+
+# 本地 MOD 识别绑定
+plugin_guid = "oc2.levelbrowser"
+local_product_name = "LevelBrowser"
+local_original_filename = "LevelBrowser.dll"
+version_regex = ""
+
+# 安装目录
+install_target = "BepInEx/plugins"
+
+# 仓库备注
+note_i18n.zh-CN = "在故事模式中浏览官方和 DIY 关卡，查看存档成绩、收藏关卡并向房主推荐。与「体验优化」冲突，请勿同时启用。"
+note_i18n.zh-TW = "在故事模式中瀏覽官方與 DIY 關卡、查看存檔成績、收藏關卡並向房主推薦。與「體驗優化」衝突，請勿同時啟用。"
+note_i18n.en = "Browse official and DIY levels in Story Mode, view scores by save slot, save favorites and suggest levels to the host. Conflicts with Experience Optimization."
+note_i18n.de = "Offizielle und DIY-Level im Story-Modus durchsuchen, Punkte pro Spielstand ansehen, Favoriten speichern und dem Host Level vorschlagen. Inkompatibel mit Experience Optimization."
+note_i18n.fr = "Parcourez les niveaux officiels et DIY en mode Histoire, consultez les scores par sauvegarde, ajoutez des favoris et proposez des niveaux à l’hôte. Incompatible avec Experience Optimization."
+note_i18n.it = "Sfoglia i livelli ufficiali e DIY nella modalità Storia, consulta i punteggi per salvataggio, salva i preferiti e suggerisci livelli all’host. Incompatibile con Experience Optimization."
+note_i18n.es-ES = "Explora niveles oficiales y DIY en el modo Historia, consulta puntuaciones por partida, guarda favoritos y sugiere niveles al anfitrión. Incompatible con Experience Optimization."
+note_i18n.ru = "Выбирайте официальные и DIY-уровни в режиме истории, смотрите результаты по сохранениям, добавляйте уровни в избранное и предлагайте их хозяину лобби. Несовместимо с Experience Optimization."
+note_i18n.pl = "Przeglądaj oficjalne poziomy i poziomy DIY w trybie fabularnym, sprawdzaj wyniki zapisów, dodawaj ulubione i proponuj poziomy gospodarzowi. Konflikt z Experience Optimization."
+note_i18n.pt-BR = "Explore fases oficiais e DIY no modo História, consulte as pontuações de cada jogo salvo, marque favoritas e sugira fases ao anfitrião. Incompatível com Experience Optimization."
+note_i18n.ko = "스토리 모드에서 공식 및 DIY 스테이지를 탐색하고 저장 슬롯별 점수를 확인하거나 즐겨찾기를 등록하고 방장에게 추천할 수 있습니다. Experience Optimization과 함께 사용할 수 없습니다."
+note_i18n.ja = "ストーリーモードで公式・DIY ステージを探し、セーブ別のスコア確認、お気に入り登録、ホストへの提案ができます。Experience Optimization とは併用できません。"
+
+[[mods.relations.default.rules]]
+kind = "conflicts"
+guid = "com.ch3ngyz.plugin.diylevel.sorting"
+
+[[mods]]
+enabled = true
+# 仓库基本信息
 name_i18n.zh-CN = "自制地图 快速载入 (卡餐车加速)"
 name_i18n.zh-TW = "自製地圖 快速載入 (卡餐車加速)"
 name_i18n.en = "Custom Maps - Faster Resource Loading"

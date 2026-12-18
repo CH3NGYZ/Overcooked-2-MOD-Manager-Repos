@@ -852,11 +852,6 @@ flowchart TD
 # kind = "requires"
 # guid = "com.ch3ngyz.plugin.overcooked2.diylevel.multipartmessagefix"
 # version = ">=0.2.3"
-# # 依赖体验优化 1.14.2及以上
-# [[mods.relations.default.rules]]
-# kind = "requires"
-# guid = "com.ch3ngyz.plugin.diylevel.sorting"
-# version = ">=1.14.2"
 # # 依赖fastinit 1.9.6及以上
 # [[mods.relations.default.rules]]
 # kind = "requires"
@@ -879,8 +874,7 @@ version = ">=0.2.3"
 
 [[mods.relations.by_version.rules]]
 kind = "requires"
-guid = "com.ch3ngyz.plugin.diylevel.sorting"
-version = ">=1.15.1"
+guid = "oc2.levelbrowser"
 
 [[mods.relations.by_version.rules]]
 kind = "requires"
