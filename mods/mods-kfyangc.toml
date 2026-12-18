@@ -70,6 +70,10 @@ note_i18n.ja = "ストーリーモードで公式・DIY ステージを探し、
 kind = "conflicts"
 guid = "com.ch3ngyz.plugin.diylevel.sorting"
 
+[[mods.relations.default.rules]]
+kind = "conflicts"
+guid = "local.oc2.levelcompatibility"
+
 [[mods]]
 enabled = true
 # 仓库基本信息
