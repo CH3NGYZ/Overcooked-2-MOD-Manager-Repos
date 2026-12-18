@@ -153,3 +153,25 @@ es-ES = "Las descargas en este canal son lentas. Si hay otras fuentes de mapas d
 ru = "Загрузка по этому каналу медленная. Если есть другие источники карт, используйте их в первую очередь."
 pl = "Pobieranie z tego kanału jest powolne. Jeśli są inne źródła map, skorzystaj z nich w pierwszej kolejności."
 pt-BR = "Os downloads neste canal são lentos. Se houver outras fontes de mapas, dê preferência a elas."
+
+[[map_sources]]
+id = "maps-zhang-kx23-kx"
+mode = "repository"
+provider = "github"
+username = "zhang-kx23"
+repository = "OC2-kx"
+nickname_i18n.zh-CN = "kx 地图源"
+nickname_i18n.en = "kx Maps"
+
+[map_sources.map]
+enabled = true
+level_set_name = "kx"
+level_set_name_zh = "kx"
+author = "kx"
+name_i18n.zh-CN = "kx"
+name_i18n.en = "kx"
+group_i18n.zh-CN = "kx"
+group_i18n.en = "kx"
+note_i18n.zh-CN = "六关合集，包含 kx1 至 kx4、kx5-1 和 kx5-2。需安装 OC2DIYLevel，随包提供 Kx.dll 和配乐。"
+note_i18n.en = "Six levels including two variants of kx5. Requires OC2DIYLevel. Includes Kx.dll and music."
+asset_rules = [{ type = "glob", value = "kx-v*.zip" }]
