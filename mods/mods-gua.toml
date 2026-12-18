@@ -858,12 +858,6 @@ flowchart TD
 # guid = "oc2.diylevel.fastinit"
 # version = ">=1.9.6"
 
-# 排斥fastinit 1.3
-[[mods.relations.default.rules]]
-kind = "conflicts"
-guid = "yang.oc2.diylevel.fastinit"
-version = "==1.3.0"
-
 [[mods.relations.by_version]]
 version = ">=0.10.0,<=0.11.1"
 
