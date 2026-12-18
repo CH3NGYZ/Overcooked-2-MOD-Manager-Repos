@@ -85,6 +85,25 @@ pl = "Źródło map Rongrong"
 pt-BR = "Fonte de mapas de Rongrong"
 
 [[map_sources]]
+id = "maps-zhang-kx23-kx"
+mode = "document"
+url = "maps/maps-zhang-kx23.toml"
+region = ""
+[map_sources.nickname_i18n]
+zh-CN = "kx 地图源"
+zh-TW = "kx 地圖源"
+en = "kx Maps"
+ko = "kx 지도 소스"
+ja = "kxのマップソース"
+de = "Kartenquelle von kx"
+fr = "Source de cartes de kx"
+it = "Fonte delle mappe di kx"
+es-ES = "Fuente de mapas de kx"
+ru = "Источник карт kx"
+pl = "Źródło map kx"
+pt-BR = "Fonte de mapas de kx"
+
+[[map_sources]]
 id = "maps-oc2-map-bundle"
 mode = "release-tags"
 provider = "gitcode"
@@ -153,23 +172,3 @@ es-ES = "Las descargas en este canal son lentas. Si hay otras fuentes de mapas d
 ru = "Загрузка по этому каналу медленная. Если есть другие источники карт, используйте их в первую очередь."
 pl = "Pobieranie z tego kanału jest powolne. Jeśli są inne źródła map, skorzystaj z nich w pierwszej kolejności."
 pt-BR = "Os downloads neste canal são lentos. Se houver outras fontes de mapas, dê preferência a elas."
-
-[[map_sources]]
-id = "maps-zhang-kx23-kx"
-mode = "repository"
-provider = "github"
-username = "zhang-kx23"
-repository = "OC2-kx"
-nickname_i18n.zh-CN = "kx 地图源"
-nickname_i18n.en = "kx Maps"
-
-[map_sources.map]
-enabled = true
-level_set_name = "kx"
-level_set_name_zh = "kx"
-author = "kx"
-name_i18n.zh-CN = "kx"
-name_i18n.en = "kx"
-group_i18n.zh-CN = "kx"
-group_i18n.en = "kx"
-asset_rules = [{ type = "glob", value = "kx-v*.zip" }]
