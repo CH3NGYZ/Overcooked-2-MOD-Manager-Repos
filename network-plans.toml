@@ -28,13 +28,12 @@ access = "public"
 route = [{ kind = "official" }, { kind = "proxy", id = "oc2ghapi-edgeone" }, { kind = "proxy", id = "oc2ghapi-cloudflare" }]
 max_parallelism = 1
 cache_seconds = 60
+# 两地的 GitHub 竞速都省略 download_threads：新版每路最多 4 个分片，旧版每路 1 线程。
 [request_plans.release]
-download_threads = 1
 route = [{ kind = "proxy", id = "oc2gh-release-edgeone" }, { kind = "direct" }, { kind = "proxy", id = "oc2gh-release-cloudflare" }]
 race = true
 max_parallelism = 2
 [request_plans.raw]
-download_threads = 1
 route = [{ kind = "proxy", id = "oc2gh-raw-edgeone" }, { kind = "direct" }, { kind = "proxy", id = "oc2gh-raw-cloudflare" }]
 race = true
 max_parallelism = 2
@@ -54,7 +53,6 @@ route = [{ kind = "official" }, { kind = "proxy", id = "oc2ghapi-edgeone" }, { k
 max_parallelism = 1
 cache_seconds = 60
 [request_plans.release]
-download_threads = 1
 route = [
     { kind = "proxy", id = "oc2gh-release-public-edgeone" },
     { kind = "direct" },
@@ -75,9 +73,8 @@ route = [
     { kind = "proxy", id = "oc2gh-release-public-cloudflare" },
 ]
 race = true
-max_parallelism = 3
+max_parallelism = 2
 [request_plans.raw]
-download_threads = 1
 route = [
     { kind = "proxy", id = "oc2gh-raw-edgeone" },
     { kind = "direct" },
@@ -91,7 +88,7 @@ route = [
     { kind = "proxy", id = "oc2gh-raw-cloudflare" },
 ]
 race = true
-max_parallelism = 3
+max_parallelism = 2
 [request_plans.avatars]
 url_template = "https://github.com/{owner}.png"
 route = [{ kind = "direct" }, { kind = "proxy", id = "oc2gh-ch3ng-avatar" }, { kind = "proxy", id = "cors-isteed-avatar" }, { kind = "proxy", id = "ghp-keleyaa-avatar" }, { kind = "proxy", id = "cdn-crashmc-avatar" }, { kind = "proxy", id = "cdn-akaere-avatar" }]
