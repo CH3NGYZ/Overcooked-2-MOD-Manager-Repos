@@ -34,9 +34,4 @@ guid = "com.example.legacyloader"
 version = "<2.0"
 location = "BepInEx/plugins/Legacy"
 
-# 此 hash 仅用于演示格式。请删除 hash 字段或使用旧文件真实的 SHA-256。
-[[relations.default.file_conflicts]]
-filename = "common-legacy"
-filepath = "BepInEx/plugins/Legacy/common-legacy"
-hash = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
 -->

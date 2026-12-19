@@ -2,7 +2,7 @@ type = "mod"
 
 # 仓库源索引：具体 MOD 配置位于下方相对路径指向的子源文件。
 # 子源按基本信息、下载方式、对应参数与资产规则、安装目录、备注排列。
-# [[mod_sources]] 的顺序决定源在管理器中的展示顺序。
+# [[mod_sources]] 的顺序决定源在管理器中以名称排序的展示顺序。
 [[mod_sources]]
 id = "repositories-azhe-settings-manager"
 region = ""
@@ -296,8 +296,8 @@ id = "repositories-sweekie"
 region = ""
 url = "mods/mods-sweekie.toml"
 [mod_sources.nickname_i18n]
-zh-CN = "屿风"
-zh-TW = "屿风"
+zh-CN = "-小小星"
+zh-TW = "-小小星"
 en = "Sweekie"
 de = "Sweekie"
 fr = "Sweekie"
@@ -391,19 +391,6 @@ es-ES = "Jia Ya"
 ru = "Jia Ya"
 pl = "Jia Ya"
 pt-BR = "Jia Ya"
-[mod_sources.note_i18n]
-zh-CN = "DIYLevel Web前置"
-zh-TW = "DIYLevel Web前置"
-en = "DIYLevel Web Runtime"
-ko = "DIYLevel Web 런타임"
-ja = "DIYLevel Web ランタイム"
-de = "DIYLevel Web-Laufzeit"
-fr = "Environnement d’exécution Web de DIYLevel"
-it = "Runtime Web di DIYLevel"
-es-ES = "Entorno de ejecución web de DIYLevel"
-ru = "Веб-среда выполнения DIYLevel"
-pl = "Środowisko uruchomieniowe Web dla DIYLevel"
-pt-BR = "Ambiente de execução web do DIYLevel"
 
 
 [[mod_sources]]

@@ -69,7 +69,7 @@ mode = "release-tags"
 provider = "github"
 username = "yeru773"
 repository = "winter"
-region = ""
+region = "global"
 [map_sources.nickname_i18n]
 zh-CN = "绒绒的地图源"
 zh-TW = "絨絨的地圖源"
