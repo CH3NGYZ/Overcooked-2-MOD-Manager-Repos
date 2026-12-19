@@ -29,19 +29,19 @@ route = [{ kind = "official" }, { kind = "proxy", id = "oc2ghapi-edgeone" }, { k
 max_parallelism = 1
 cache_seconds = 60
 [request_plans.release]
-download_threads = 4
+download_threads = 1
 route = [{ kind = "proxy", id = "oc2gh-release-edgeone" }, { kind = "direct" }, { kind = "proxy", id = "oc2gh-release-cloudflare" }]
-# race = true
+race = true
 max_parallelism = 2
 [request_plans.raw]
-download_threads = 4
+download_threads = 1
 route = [{ kind = "proxy", id = "oc2gh-raw-edgeone" }, { kind = "direct" }, { kind = "proxy", id = "oc2gh-raw-cloudflare" }]
-# race = true
+race = true
 max_parallelism = 2
 [request_plans.avatars]
 url_template = "https://github.com/{owner}.png"
 route = [{ kind = "direct" }, { kind = "proxy", id = "oc2gh-ch3ng-avatar" }, { kind = "proxy", id = "cors-isteed-avatar" }, { kind = "proxy", id = "ghp-keleyaa-avatar" }, { kind = "proxy", id = "cdn-crashmc-avatar" }, { kind = "proxy", id = "cdn-akaere-avatar" }]
-max_parallelism = 3
+max_parallelism = 1
 
 [[request_plans]]
 id = "github-mainland"
@@ -54,7 +54,7 @@ route = [{ kind = "official" }, { kind = "proxy", id = "oc2ghapi-edgeone" }, { k
 max_parallelism = 1
 cache_seconds = 60
 [request_plans.release]
-download_threads = 4
+download_threads = 1
 route = [
     { kind = "proxy", id = "oc2gh-release-public-edgeone" },
     { kind = "direct" },
@@ -77,7 +77,7 @@ route = [
 race = true
 max_parallelism = 3
 [request_plans.raw]
-download_threads = 4
+download_threads = 1
 route = [
     { kind = "proxy", id = "oc2gh-raw-edgeone" },
     { kind = "direct" },
@@ -95,7 +95,7 @@ max_parallelism = 3
 [request_plans.avatars]
 url_template = "https://github.com/{owner}.png"
 route = [{ kind = "direct" }, { kind = "proxy", id = "oc2gh-ch3ng-avatar" }, { kind = "proxy", id = "cors-isteed-avatar" }, { kind = "proxy", id = "ghp-keleyaa-avatar" }, { kind = "proxy", id = "cdn-crashmc-avatar" }, { kind = "proxy", id = "cdn-akaere-avatar" }]
-max_parallelism = 3
+max_parallelism = 1
 
 [[request_plans]]
 id = "gitee-public"
@@ -163,4 +163,4 @@ max_parallelism = 1
 [request_plans.avatars]
 url_template = "https://github.com/{owner}.png"
 route = [{ kind = "direct" }, { kind = "proxy", id = "cors-isteed-avatar" }, { kind = "proxy", id = "ghp-keleyaa-avatar" }, { kind = "proxy", id = "cdn-crashmc-avatar" }, { kind = "proxy", id = "oc2gh-ch3ng-avatar" }, { kind = "proxy", id = "cdn-akaere-avatar" }]
-max_parallelism = 3
+max_parallelism = 1
