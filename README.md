@@ -653,6 +653,15 @@ MOD 和地图都使用 `relations`。默认规则逐条写在 `default.rules` �
 | 内联地图 `[map_sources.map]` | `[[map_sources.map.relations.default.rules]]` | `[[map_sources.map.relations.by_version]]` | `[[map_sources.map.relations.by_version.rules]]` |
 | 地图 Release 的 `<!-- oc2-map … -->` 块 | `[[relations.default.rules]]` | `[[relations.by_version]]` | `[[relations.by_version.rules]]` |
 
+### MOD 的可替代依赖与首装推荐
+
+在同一套 MOD 关系规则内，给多条 `requires` 插件 GUID 规则写相同的 `group`，代表任选其一。每个候选可以有自己的 `version`。同组的 `optional` 必须一致，最多一个候选可写 `install_by_default = true`。分组本身不禁止共存，互斥仍由两个插件各自的 `conflicts` 声明。默认规则和每个版本覆盖组各自独立。
+
+- `optional = true`：允许整组都不装。首次安装该 MOD（包括被地图带入）且组内都未安装时，才尝试推荐项。已装或已停用的选择予以保留。更新、原位重装、启停和检查不会给已安装的 MOD 补装推荐项。
+- `optional = false`（缺省）：至少一个候选必须启用且满足自己的版本要求。已满足时不因缺少其他候选而报错；需要安装时优先尝试默认项。
+
+[DIYLevel 的实际配置](mods/mods-gua.toml) 使用 `group = "level_browser"`，首装推荐厨房速选，用户可换用体验优化或两者都不使用。地图自身的关系声明不使用这两个字段。
+
 ### 插件关系示例
 
 以下片段放在已有 `[[mods]]` 条目的字段之后；地图源改用上表的关系表名即可。先写完 `install_target`、`asset_rules`、`level_set_name` 等所属条目的字段，再写关系子表；子表后面的键不会自动回到父表。

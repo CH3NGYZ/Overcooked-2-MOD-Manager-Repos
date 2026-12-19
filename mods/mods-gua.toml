@@ -869,6 +869,16 @@ version = ">=0.2.3"
 [[mods.relations.by_version.rules]]
 kind = "requires"
 guid = "oc2.levelbrowser"
+group = "level_browser"
+optional = true
+install_by_default = true
+
+[[mods.relations.by_version.rules]]
+kind = "requires"
+guid = "com.ch3ngyz.plugin.diylevel.sorting"
+version = ">=1.15.1"
+group = "level_browser"
+optional = true
 
 [[mods.relations.by_version.rules]]
 kind = "requires"
