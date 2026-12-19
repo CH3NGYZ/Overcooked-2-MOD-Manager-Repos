@@ -1,0 +1,241 @@
+type = "mod"
+
+
+[[mods]]
+enabled = true
+# 仓库基本信息
+name_i18n.zh-CN = "随机大小 MOD"
+name_i18n.zh-TW = "隨機大小 MOD"
+name_i18n.en = "Random Size MOD"
+name_i18n.de = "Mod für zufällige Größen"
+name_i18n.fr = "MOD de taille aléatoire"
+name_i18n.it = "MOD dimensioni casuali"
+name_i18n.es-ES = "MOD de tamaño aleatorio"
+name_i18n.ru = "Мод случайного размера"
+name_i18n.pl = "Mod losowego rozmiaru"
+name_i18n.pt-BR = "Mod de tamanho aleatório"
+name_i18n.ko = "무작위 크기 MOD"
+name_i18n.ja = "ランダムサイズ MOD"
+group_i18n.zh-CN = "玩法调整"
+group_i18n.zh-TW = "玩法調整"
+group_i18n.en = "Gameplay Tuning"
+group_i18n.de = "Gameplay-Anpassungen"
+group_i18n.fr = "Ajustements du gameplay"
+group_i18n.it = "Modifiche al gameplay"
+group_i18n.es-ES = "Ajustes de jugabilidad"
+group_i18n.ru = "Настройки игрового процесса"
+group_i18n.pl = "Dostosowanie rozgrywki"
+group_i18n.pt-BR = "Ajustes de jogabilidade"
+group_i18n.ko = "게임플레이 조정"
+group_i18n.ja = "ゲームプレイ調整"
+provider = "github"
+username = "CH3NGY2"
+repository = "Overcooked-2-RandomSize"
+region = ""
+platform = "windows"
+
+# 下载方式
+download_mode = "release"
+
+# 发布资产规则
+asset_rules = [{ type = "regex", value = '^OC2RandomSize-v[0-9]+\.[0-9]+\.[0-9]+\.zip$' }]
+
+# 本地 MOD 识别绑定
+plugin_guid = "dev.momo.overcooked.oc2randomsize"
+local_original_filename = "OC2RandomSize.dll"
+
+# 安装目录
+install_target = "BepInEx/plugins"
+
+# 多语言使用说明
+note_i18n.zh-CN = """
+作者: mo酱喏
+
+### 安装与联机
+
+安装到 Windows 版《胡闹厨房 2》的 BepInEx 后，在游戏菜单「MOD」内开启「随机大小」。这是唯一选项，默认关闭，倍率不可配置。单机和本地同屏只需本机安装并开启。在线由主机决定是否启用物品和物理效果；仅客机安装无效。要让客机同步显示尺寸和加工后的变化，主机和该客机都须安装并开启，建议全员进关前开启。混装联机未实测。
+
+### 生效关卡
+
+没有固定关卡名单。剧情、DLC、街机、对战、敌群和自制关卡中，只有用到原版拾取生成点的物品才会由主机随机化。自定义生成逻辑、已经摆在关卡里的物品不保证受到影响。
+
+### 玩法效果
+
+从生成点取出的物品尺寸随机为原来的 **0.2～5 倍**。放大的物品更重、阻力更大，质量最多为原来的 4 倍；搬运时移动速度最低为 45%，放下后恢复，缩小不加速。对本来就能投掷的物品，较小的投掷力度最高为 175%，较大的最低为 45%。原版加工台处理已随机化的物品时，如果加工后工位上有物品，MOD 会尝试继承原倍率。
+"""
+
+note_i18n.zh-TW = """
+作者: mo酱喏
+
+### 安裝與連線
+
+安裝至 Windows 版《胡鬧廚房 2》的 BepInEx 後，在遊戲選單「MOD」內開啟「隨機大小」。這是唯一選項，預設關閉，倍率無法設定。單機及本機同屏只需在本機安裝並開啟。線上由房主決定是否啟用物品和物理效果，只有客機安裝不會生效。若要讓客機同步看見尺寸及加工後的變化，房主與該客機都須安裝並開啟；建議全員進關前開啟。混裝連線未實測。
+
+### 適用關卡
+
+沒有固定關卡清單。劇情、DLC、街機、對戰、敵群與自製關卡都取決於關卡機制：房主會隨機改變從原版拾取生成點取出的物品，不保證影響自訂生成或預先放置的物品。
+
+### 玩法效果
+
+從生成點取出的物品大小隨機為原來的 **0.2～5 倍**。放大會增加重量與阻力，質量最多 4 倍；搬運速度最低 45%，放下後恢復，縮小不會提高搬運速度。原本可投擲的物品，較小時投擲力度最高 175%，較大時最低 45%。已隨機化的物品經原版工作台加工後，若工作台上還有物品，MOD 會嘗試讓它繼承原倍率。
+"""
+
+note_i18n.en = """
+Author: mo酱喏
+
+### Installation and multiplayer
+
+Install in BepInEx for the Windows version of Overcooked! 2, then turn on Random Size in the in-game MODs menu. This is the only setting, is off by default, and does not change the multiplier range. For solo or local co-op, only the computer running the game needs the mod. Online, the host must install and enable it to activate item and physics changes. Client-only installation has no effect. To see synchronized sizes and supported processing changes, the host and that client must both enable the mod. Turn it on before entering a level; mixed installations have not been play-tested.
+
+### Supported levels
+
+There is no fixed level list. Campaign, DLC, Arcade, Versus, Horde and custom levels can trigger the effect when items are taken from standard pickup spawners. Items already placed in the level or provided by custom spawners are not guaranteed to change.
+
+### Gameplay effects
+
+Items from standard spawners can be **0.2–5×** their original size. Larger items have more mass and drag, up to 4× the mass, and can reduce carrying speed to 45%. Putting them down restores speed; smaller items do not boost carrying speed. For items that can already be thrown, force ranges from 45% for the largest to 175% for the smallest. After standard workstation processing, the mod attempts to transfer the scale to the item left on the station.
+"""
+
+note_i18n.de = """
+Autor: mo酱喏
+
+### Installation und Mehrspieler
+
+Installiere die Mod in BepInEx für die Windows-Version von Overcooked! 2 und aktiviere Random Size im MODs-Menü. Der einzige Schalter ist standardmäßig aus; der Größenbereich ist fest. Solo und lokal genügt der Rechner, auf dem das Spiel läuft. Online muss der Host die Mod installieren und aktivieren, damit sich Gegenstände und ihre Physik ändern. Beim Client allein wirkt sie nicht. Damit Größen und unterstützte Verarbeitungsschritte beim Client sichtbar sind, müssen Host und Client die Mod vor dem Levelstart aktivieren. Gemischte Installationen sind nicht im Spiel getestet.
+
+### Unterstützte Level
+
+Es gibt keine feste Levelliste. Kampagne, DLC, Arcade, Versus, Horde und eigene Level können betroffen sein, wenn Gegenstände aus normalen Entnahmestellen stammen. Bereits platzierte oder benutzerdefiniert erzeugte Gegenstände werden nicht unbedingt verändert.
+
+### Auswirkungen
+
+Gegenstände aus normalen Entnahmestellen werden **0,2- bis 5-mal** so groß. Größere Gegenstände haben mehr Widerstand und bis zu vierfache Masse und können das Lauftempo beim Tragen auf 45 % senken. Ablegen stellt das Tempo wieder her; kleine Gegenstände beschleunigen nicht. Werfbare Gegenstände erhalten je nach Größe 45–175 % der Wurfkraft. Bleibt nach der Verarbeitung an einer Standardstation ein Gegenstand zurück, versucht die Mod, die Größe zu übernehmen.
+"""
+
+note_i18n.fr = """
+Auteur: mo酱喏
+
+### Installation et multijoueur
+
+Installez le mod dans BepInEx pour la version Windows d’Overcooked! 2 et activez Random Size dans le menu MODs du jeu. C’est le seul réglage, désactivé par défaut ; la plage des tailles est fixe. En solo ou en local, seul l’ordinateur qui lance le jeu en a besoin. En ligne, l’hôte doit installer et activer le mod pour modifier les objets et leur physique ; l’installation côté client seule ne suffit pas. Pour voir les tailles synchronisées et les changements après préparation, l’hôte et le client concerné doivent l’activer avant le niveau. Les installations mixtes n’ont pas été testées en jeu.
+
+### Niveaux concernés
+
+Il n’y a pas de liste fixe de niveaux. Campagne, DLC, arcade, versus, horde et niveaux personnalisés peuvent déclencher l’effet lorsque les objets proviennent des points de distribution standard. Les objets déjà posés ou générés par un mécanisme personnalisé ne sont pas forcément concernés.
+
+### Effets en jeu
+
+Les objets des distributeurs standard mesurent entre **0,2 et 5 fois** leur taille normale. Plus grands, ils ont davantage de masse (jusqu’à 4 fois) et de résistance, et la vitesse de déplacement en les portant peut tomber à 45 %. Les poser rétablit la vitesse ; les petits objets ne l’augmentent pas. La force de lancer varie de 45 à 175 % pour les objets déjà lançables. Après préparation sur un poste standard, le mod tente de transmettre la taille à l’objet restant.
+"""
+
+note_i18n.it = """
+Autore: mo酱喏
+
+### Installazione e multigiocatore
+
+Installa la mod in BepInEx per la versione Windows di Overcooked! 2 e attiva Random Size nel menu MODs. È l’unica impostazione, disattivata per impostazione predefinita; l’intervallo non si può cambiare. In solitaria e in locale basta installarla sul computer che esegue il gioco. Online l’host deve installarla e attivarla per cambiare gli oggetti e la loro fisica; il solo client non basta. Per vedere le dimensioni sincronizzate e le modifiche dopo la lavorazione, host e client devono attivarla prima di entrare nel livello. Le installazioni miste non sono state provate in gioco.
+
+### Livelli interessati
+
+Non c’è un elenco fisso di livelli. Campagna, DLC, arcade, versus, orda e livelli personalizzati possono attivare l’effetto quando gli oggetti vengono presi dai punti di prelievo standard. Gli oggetti già presenti o creati da sistemi personalizzati potrebbero non cambiare.
+
+### Effetti di gioco
+
+Gli oggetti dei punti di prelievo standard misurano da **0,2 a 5 volte** la dimensione originale. Quelli grandi hanno più resistenza e una massa fino a 4 volte maggiore; la velocità durante il trasporto può scendere al 45 %. Posandoli torna normale; gli oggetti piccoli non la aumentano. Per gli oggetti già lanciabili, la forza va dal 45 al 175 %. Dopo una lavorazione su una postazione standard, la mod prova a trasferire la dimensione all’oggetto rimasto.
+"""
+
+note_i18n.es-ES = """
+Autor: mo酱喏
+
+### Instalación y multijugador
+
+Instala el mod en BepInEx para la versión de Windows de Overcooked! 2 y activa Random Size en el menú MODs. Es el único ajuste, está desactivado por defecto y el rango de tamaños es fijo. En solitario o en local basta con el equipo que ejecuta el juego. En línea, el anfitrión debe instalarlo y activarlo para cambiar los objetos y su física; instalarlo solo en un cliente no basta. Para ver tamaños y cambios de preparación sincronizados, ambos deben activarlo antes de entrar en el nivel. No se han probado partidas con instalaciones mixtas.
+
+### Niveles compatibles
+
+No hay una lista fija de niveles. Campaña, DLC, arcade, versus, horda y niveles personalizados pueden activar el efecto al recoger objetos de los puntos de recogida estándar. Los objetos ya colocados o generados mediante mecanismos personalizados no se ven necesariamente afectados.
+
+### Efectos en la partida
+
+Los objetos de puntos de recogida estándar miden entre **0,2 y 5 veces** su tamaño original. Los grandes tienen más resistencia y hasta 4 veces la masa, y pueden reducir la velocidad de quien los lleva al 45 %. Al soltarlos se recupera la velocidad; los pequeños no la aumentan. Los objetos que ya se pueden lanzar reciben entre el 45 y el 175 % de fuerza. Tras procesar un objeto en un puesto estándar, el mod intenta conservar su tamaño en el objeto resultante.
+"""
+
+note_i18n.ru = """
+Автор: mo酱喏
+
+### Установка и сетевая игра
+
+Установите мод в BepInEx для версии Overcooked! 2 под Windows и включите Random Size в меню MODs. Это единственный переключатель; по умолчанию он выключен, диапазон размеров фиксирован. В одиночной и локальной игре достаточно установки на компьютере, где запущена игра. В сети изменения предметов и физики включает хост; установки только у клиента недостаточно. Для синхронного отображения размеров и поддерживаемых изменений после обработки хост и клиент должны включить мод до начала уровня. Игра с разными наборами модов не проверялась.
+
+### Подходящие уровни
+
+Фиксированного списка уровней нет. В кампании, DLC, аркаде, противостоянии, орде и на пользовательских уровнях эффект возможен при получении предметов из стандартных точек выдачи. Уже размещённые предметы и предметы из нестандартных источников могут не изменяться.
+
+### Изменения в игре
+
+Размер предметов из стандартной точки выдачи составляет **0,2–5** от обычного. Большие предметы имеют большее сопротивление и массу до 4 раз выше; скорость переноски может снизиться до 45 %. При освобождении рук скорость восстанавливается, а маленькие предметы не ускоряют персонажа. Для предметов, которые уже можно бросать, сила броска меняется в пределах 45–175 %. Если после обработки на стандартной станции остаётся предмет, мод пытается сохранить прежний масштаб.
+"""
+
+note_i18n.pl = """
+Autor: mo酱喏
+
+### Instalacja i gra wieloosobowa
+
+Zainstaluj mod w BepInEx dla wersji Overcooked! 2 na Windows i włącz Random Size w menu MODs. To jedyna opcja, domyślnie wyłączona; zakres rozmiarów jest stały. Solo lub lokalnie mod wystarczy na komputerze z uruchomioną grą. Online host musi go zainstalować i włączyć, aby zmienić przedmioty i ich fizykę; instalacja tylko u klienta nie wystarczy. Aby klient widział zsynchronizowane rozmiary i zmiany po obróbce, obie strony muszą włączyć mod przed wejściem na poziom. Nie testowano gry z różnymi instalacjami.
+
+### Obsługiwane poziomy
+
+Nie ma stałej listy poziomów. Kampania, DLC, tryby Arcade, Versus i Horde oraz poziomy własne mogą uruchamiać efekt po pobraniu przedmiotu ze standardowego punktu wydawania. Przedmioty rozmieszczone wcześniej lub wydawane niestandardowo nie zawsze się zmieniają.
+
+### Efekty w grze
+
+Przedmioty ze standardowych punktów wydawania mają od **0,2 do 5 razy** zwykły rozmiar. Większe mają większy opór i do 4 razy większą masę; prędkość noszenia może spaść do 45 %. Odłożenie przywraca prędkość, a mniejsze przedmioty jej nie zwiększają. Siła rzutu dla przedmiotów, którymi już można rzucać, wynosi 45–175 %. Po obróbce na standardowym stanowisku mod próbuje zachować rozmiar przedmiotu, który na nim pozostał.
+"""
+
+note_i18n.pt-BR = """
+Autor: mo酱喏
+
+### Instalação e multijogador
+
+Instale o mod no BepInEx da versão Windows de Overcooked! 2 e ative Random Size no menu MODs do jogo. É a única opção, desativada por padrão, e a faixa de tamanhos é fixa. No modo solo ou local, só o computador que roda o jogo precisa do mod. Online, o anfitrião precisa instalar e ativar o mod para alterar os itens e a física; a instalação só no cliente não funciona. Para ver tamanhos e mudanças de preparo sincronizados, anfitrião e cliente precisam ativá-lo antes de entrar na fase. Partidas com instalações diferentes não foram testadas.
+
+### Fases compatíveis
+
+Não há uma lista fixa de fases. Campanha, DLC, arcade, versus, horda e fases personalizadas podem acionar o efeito ao pegar itens de pontos de retirada padrão. Itens já posicionados ou fornecidos por mecanismos personalizados podem não mudar.
+
+### Efeitos na partida
+
+Os itens dos pontos de retirada padrão ficam entre **0,2 e 5 vezes** o tamanho original. Itens maiores têm mais resistência e até 4 vezes a massa; carregá-los pode reduzir a velocidade a 45 %. Soltar o item restaura a velocidade; itens pequenos não aceleram o jogador. Para itens que já podem ser arremessados, a força varia de 45 a 175 %. Após o preparo em uma bancada padrão, o mod tenta preservar o tamanho no item que ficar na bancada.
+"""
+
+note_i18n.ko = """
+제작자: mo酱喏
+
+### 설치 및 멀티플레이
+
+Windows판 Overcooked! 2의 BepInEx에 설치한 뒤 게임 내 MODs 메뉴에서 Random Size를 켜세요. 유일한 설정이며 기본값은 꺼짐이고 배율 범위는 고정입니다. 싱글과 로컬 멀티플레이는 게임을 실행하는 컴퓨터에만 설치하면 됩니다. 온라인에서 아이템과 물리를 바꾸려면 호스트가 설치하고 켜야 합니다. 게스트만 설치하면 작동하지 않습니다. 게스트가 크기와 가공 후 변화를 동기화해서 보려면 호스트와 해당 게스트가 스테이지 입장 전에 기능을 켜야 합니다. 설치 여부가 다른 환경은 실게임에서 테스트하지 않았습니다.
+
+### 적용 스테이지
+
+고정된 스테이지 목록은 없습니다. 캠페인, DLC, 아케이드, 대전, 호드, 커스텀 스테이지에서는 기본 아이템 공급 지점에서 아이템을 꺼낼 때 적용될 수 있습니다. 미리 배치되었거나 커스텀 방식으로 생성되는 아이템은 바뀌지 않을 수 있습니다.
+
+### 플레이 효과
+
+기본 공급 지점에서 꺼낸 아이템은 원래 크기의 **0.2~5배**가 됩니다. 큰 아이템의 저항과 질량이 늘어나며, 질량은 최대 4배이고 운반 속도는 최저 45%입니다. 내려놓으면 속도가 복구되고 작은 아이템을 들어도 빨라지지 않습니다. 원래 던질 수 있는 아이템의 투척 힘은 45~175%로 바뀝니다. 기본 작업대에서 가공한 뒤 아이템이 남아 있으면 기존 배율을 이어받도록 시도합니다.
+"""
+
+note_i18n.ja = """
+作者: mo酱喏
+
+### インストールとマルチプレイ
+
+Windows 版 Overcooked! 2 の BepInEx に導入し、ゲーム内の MODs メニューで Random Size をオンにしてください。設定はこのスイッチだけで、既定はオフ、倍率の範囲は固定です。ソロ・ローカルプレイではゲームを実行する PC にだけ必要です。オンラインで物や物理挙動を変えるにはホスト側の導入と有効化が必要で、ゲスト側だけでは動きません。ゲストにも大きさや加工後の変化を同期させるには、ステージに入る前にホストとそのゲストの両方が有効にしてください。導入状況が異なる環境での実機確認はしていません。
+
+### 対象ステージ
+
+対象ステージの固定リストはありません。キャンペーン、DLC、アーケード、対戦、ホード、カスタムステージで、標準の取り出し口からアイテムを取ると効果が出る場合があります。最初から置いてある物や独自の方法で出現する物は、必ずしも変化しません。
+
+### ゲーム内の効果
+
+標準の取り出し口から取った物は元の **0.2～5倍**の大きさになります。大きくなると抵抗が増し、質量は最大4倍、運搬速度は最低45%になります。置けば速度は戻り、小さい物を持っても速くなりません。元から投げられる物の投げる力は45～175%になります。標準の作業台で加工したあとに物が残っている場合、MOD は元の倍率を引き継ごうとします。
+"""

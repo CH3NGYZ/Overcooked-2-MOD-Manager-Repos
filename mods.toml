@@ -375,6 +375,24 @@ pt-BR = "Lianying"
 
 
 [[mod_sources]]
+id = "repositories-momo"
+region = ""
+url = "mods/mods-momo.toml"
+[mod_sources.nickname_i18n]
+zh-CN = "mo酱喏"
+zh-TW = "mo酱喏"
+en = "mo酱喏"
+de = "mo酱喏"
+fr = "mo酱喏"
+it = "mo酱喏"
+es-ES = "mo酱喏"
+ru = "mo酱喏"
+pl = "mo酱喏"
+pt-BR = "mo酱喏"
+ko = "mo酱喏"
+ja = "mo酱喏"
+
+[[mod_sources]]
 id = "repositories-guojia99"
 region = ""
 url = "mods/mods-guojia99.toml"
