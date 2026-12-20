@@ -285,7 +285,7 @@ install_target = "BepInEx/plugins/OC2SnapReduction"
 note_i18n.zh-CN = """
 **注意事项:**
 
-此MOD安装后，每人每天有`一小时`可供体验，可在游戏内弹窗后加群增加使用时间。
+安装此 MOD 后，每人每天有 `3 小时`体验额度。游戏内弹出提示后，可加群延长使用时间。
 目前无需付费，后续调整以MOD弹窗和群内消息为准。
 
 安装后需要在设置里启用MOD总开关。
@@ -304,7 +304,7 @@ note_i18n.zh-CN = """
 note_i18n.zh-TW = """
 **注意事項：**
 
-安裝此 MOD 後，每人每天有`一小時`可供體驗。遊戲內顯示彈出提示後，可加入群組以延長使用時間。
+安裝此 MOD 後，每人每天有 `3 小時`體驗額度。遊戲內顯示彈出提示後，可加入群組以延長使用時間。
 目前無需付費，後續調整以 MOD 彈出提示和群組內的訊息為準。
 
 安裝後，請在設定中開啟 MOD 的總開關。
@@ -316,7 +316,7 @@ note_i18n.zh-TW = """
 note_i18n.en = """
 **Important:**
 
-Once installed, each player can try this mod for `one hour` per day. When the in-game pop-up appears, you can join the group to extend your usage time.
+Once installed, each player can try this mod for `3 hours` per day. When the in-game pop-up appears, you can join the group to extend your usage time.
 No payment is currently required. Check the mod’s pop-ups and group messages for any future changes.
 
 After installing, turn on the mod’s main toggle in Settings.
@@ -328,7 +328,7 @@ Reduces rubber-banding for clients in online play, making movement smoother on h
 note_i18n.de = """
 **Wichtige Hinweise:**
 
-Nach der Installation kann jede Person die Mod täglich `eine Stunde` lang ausprobieren. Wenn der Hinweis im Spiel erscheint, kannst du der Gruppe beitreten, um die Nutzungszeit zu verlängern.
+Nach der Installation kann jede Person die Mod täglich `3 Stunden` lang ausprobieren. Wenn der Hinweis im Spiel erscheint, kannst du der Gruppe beitreten, um die Nutzungszeit zu verlängern.
 Derzeit ist keine Zahlung erforderlich. Über spätere Änderungen informieren die Hinweise der Mod und die Nachrichten in der Gruppe.
 
 Aktiviere nach der Installation den Hauptschalter der Mod in den Einstellungen.
@@ -340,7 +340,7 @@ Verringert das Zurückspringen der Spielfigur bei hoher Latenz. Dadurch bewegen 
 note_i18n.fr = """
 **À savoir :**
 
-Une fois le mod installé, chaque joueur peut l’essayer `une heure` par jour. Lorsque la fenêtre s’affiche en jeu, vous pouvez rejoindre le groupe pour prolonger la durée d’utilisation.
+Une fois le mod installé, chaque joueur peut l’essayer `3 heures` par jour. Lorsque la fenêtre s’affiche en jeu, vous pouvez rejoindre le groupe pour prolonger la durée d’utilisation.
 Aucun paiement n’est requis pour le moment. Pour les changements à venir, consultez les fenêtres d’information du mod et les messages du groupe.
 
 Après l’installation, activez l’interrupteur principal du mod dans les paramètres.
@@ -352,7 +352,7 @@ Réduit les retours en arrière du personnage dus à la latence, pour des dépla
 note_i18n.it = """
 **Avvertenze:**
 
-Dopo l’installazione, ogni giocatore può provare la mod per `un’ora` al giorno. Quando compare l’avviso in gioco, puoi unirti al gruppo per prolungare il tempo di utilizzo.
+Dopo l’installazione, ogni giocatore può provare la mod per `3 ore` al giorno. Quando compare l’avviso in gioco, puoi unirti al gruppo per prolungare il tempo di utilizzo.
 Al momento non è richiesto alcun pagamento. Per eventuali modifiche, consulta gli avvisi della mod e i messaggi del gruppo.
 
 Dopo l’installazione, attiva l’interruttore principale della mod nelle impostazioni.
@@ -364,7 +364,7 @@ Riduce gli scatti all’indietro dovuti alla latenza e rende più fluidi i movim
 note_i18n.es-ES = """
 **Aviso importante:**
 
-Una vez instalado el mod, cada jugador puede probarlo durante `una hora` al día. Cuando aparezca el aviso en el juego, puedes unirte al grupo para ampliar el tiempo de uso.
+Una vez instalado el mod, cada jugador puede probarlo durante `3 horas` al día. Cuando aparezca el aviso en el juego, puedes unirte al grupo para ampliar el tiempo de uso.
 Por ahora no se requiere ningún pago. Consulta los avisos del mod y los mensajes del grupo para conocer cualquier cambio futuro.
 
 Después de instalarlo, activa el interruptor principal del mod en los ajustes.
@@ -376,7 +376,7 @@ Reduce los tirones hacia atrás causados por la latencia para que los jugadores 
 note_i18n.ru = """
 **Важно:**
 
-После установки каждый игрок может пользоваться модом `один час` в день в пробном режиме. Когда в игре появится всплывающее окно, можно вступить в группу, чтобы продлить время использования.
+После установки каждый игрок может пользоваться модом `3 часа` в день в пробном режиме. Когда в игре появится всплывающее окно, можно вступить в группу, чтобы продлить время использования.
 Сейчас оплата не требуется. О дальнейших изменениях сообщат во всплывающих окнах мода и в сообщениях группы.
 
 После установки включите мод главным переключателем в настройках.
@@ -388,7 +388,7 @@ note_i18n.ru = """
 note_i18n.pl = """
 **Ważne informacje:**
 
-Po instalacji każdy gracz może wypróbować mod przez `godzinę` dziennie. Gdy w grze pojawi się okno z komunikatem, możesz dołączyć do grupy, aby wydłużyć czas korzystania.
+Po instalacji każdy gracz może wypróbować mod przez `3 godziny` dziennie. Gdy w grze pojawi się okno z komunikatem, możesz dołączyć do grupy, aby wydłużyć czas korzystania.
 Obecnie nie trzeba płacić. Informacje o przyszłych zmianach znajdziesz w komunikatach moda i wiadomościach grupy.
 
 Po instalacji włącz główny przełącznik moda w ustawieniach.
@@ -400,7 +400,7 @@ Ogranicza cofanie postaci spowodowane opóźnieniem sieciowym, dzięki czemu ruc
 note_i18n.pt-BR = """
 **Atenção:**
 
-Após a instalação, cada jogador pode experimentar o mod por `uma hora` por dia. Quando o aviso aparecer no jogo, você pode entrar no grupo para aumentar o tempo de uso.
+Após a instalação, cada jogador pode experimentar o mod por `3 horas` por dia. Quando o aviso aparecer no jogo, você pode entrar no grupo para aumentar o tempo de uso.
 No momento, não é preciso pagar. Confira os avisos do mod e as mensagens do grupo para saber de eventuais mudanças.
 
 Depois de instalar, ative a chave principal do mod nas configurações.
@@ -412,7 +412,7 @@ Reduz os puxões para trás causados pela latência, deixando mais suave o movim
 note_i18n.ko = """
 **주의 사항:**
 
-이 MOD를 설치하면 각 플레이어가 하루 `한 시간`씩 체험할 수 있습니다. 게임 내 팝업이 표시되면 그룹에 가입해 이용 시간을 늘릴 수 있습니다.
+이 MOD를 설치하면 각 플레이어가 하루 `3시간`씩 체험할 수 있습니다. 게임 내 팝업이 표시되면 그룹에 가입해 이용 시간을 늘릴 수 있습니다.
 현재는 결제가 필요하지 않습니다. 추후 변경 사항은 MOD 팝업과 그룹 메시지를 확인해 주세요.
 
 설치한 뒤 설정에서 MOD의 전체 활성화 스위치를 켜야 합니다.
@@ -424,7 +424,7 @@ note_i18n.ko = """
 note_i18n.ja = """
 **注意事項：**
 
-この MOD をインストールすると、プレイヤー 1 人につき 1 日 `1 時間`お試しいただけます。ゲーム内にポップアップが表示されたら、グループに参加して利用時間を延長できます。
+この MOD をインストールすると、プレイヤー 1 人につき 1 日 `3 時間`お試しいただけます。ゲーム内にポップアップが表示されたら、グループに参加して利用時間を延長できます。
 現在は支払い不要です。今後の変更は、MOD のポップアップとグループ内のお知らせをご確認ください。
 
 インストール後は、設定で MOD のメインスイッチをオンにしてください。
