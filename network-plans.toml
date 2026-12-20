@@ -27,24 +27,24 @@ access = "public"
 [request_plans.api]
 route = [
     { kind = "official" },
-    { kind = "proxy", id = "oc2ghapi-cf" },
     { kind = "proxy", id = "oc2ghapi-eo" },
+    { kind = "proxy", id = "oc2ghapi-cf" },
 ]
 max_parallelism = 1
 cache_seconds = 60
 [request_plans.release]
 route = [
     { kind = "direct" },
-    { kind = "proxy", id = "oc2gh-release-cf" },
     { kind = "proxy", id = "oc2gh-release-eo" },
+    { kind = "proxy", id = "oc2gh-release-cf" },
 ]
 download_threads = 4
 max_parallelism = 1
 [request_plans.raw]
 route = [
     { kind = "direct" },
-    { kind = "proxy", id = "oc2gh-raw-cf" },
     { kind = "proxy", id = "oc2gh-raw-eo" },
+    { kind = "proxy", id = "oc2gh-raw-cf" },
 ]
 download_threads = 4
 max_parallelism = 1
@@ -75,29 +75,32 @@ max_parallelism = 1
 cache_seconds = 60
 [request_plans.release]
 route = [
-    { kind = "proxy", id = "xget" },
-    { kind = "proxy", id = "git-yylx" },
-    { kind = "proxy", id = "cors-isteed" },
-    { kind = "proxy", id = "cdn-crashmc" },
-    { kind = "proxy", id = "github-ednovas" },
-    { kind = "proxy", id = "edgeone-gh-proxy-org" },
-    { kind = "proxy", id = "oc2gh-release-public-eo" },
-    { kind = "proxy", id = "oc2gh-release-public-cf" },
-    { kind = "direct" },
+    { kind = "proxy", id = "edgeone-gh-proxy-org" }, # 6.242 MiB/s
+    { kind = "proxy", id = "cdn-gh-proxy-org" }, # 3.953 MiB/s
+    { kind = "proxy", id = "gh-monlor" }, # 3.238 MiB/s
+    { kind = "proxy", id = "ghfast" }, # 3.213 MiB/s
+    { kind = "proxy", id = "gh-chjina" }, # 3.166 MiB/s
+    { kind = "proxy", id = "gh-proxy-org" }, # 2.880 MiB/s
+    { kind = "proxy", id = "cdn-crashmc" }, # 2.554 MiB/s
+    { kind = "proxy", id = "github-ednovas" }, # 1.758 MiB/s
+    { kind = "proxy", id = "xget" }, # 0.777 MiB/s
+    { kind = "proxy", id = "oc2gh-release-public-eo" }, # 2.047 MiB/s
+    { kind = "proxy", id = "oc2gh-release-public-cf" }, # 2.866 MiB/s
+    { kind = "direct" }
 ]
 download_threads = 4
 max_parallelism = 1
 [request_plans.raw]
 route = [
-    { kind = "proxy", id = "ghfast-raw" },
-    { kind = "proxy", id = "g-blfrp-raw" },
-    { kind = "proxy", id = "gh-catmak-raw" },
-    { kind = "proxy", id = "fastly-jsdelivr" },
-    { kind = "proxy", id = "hk-gh-proxy-raw" },
-    { kind = "proxy", id = "cdn-gh-proxy-raw" },
-    { kind = "proxy", id = "oc2gh-raw-eo" },
-    { kind = "proxy", id = "oc2gh-raw-cf" },
-    { kind = "direct" },
+    { kind = "proxy", id = "cdn-gh-proxy-raw" }, # 0.947 MiB/s
+    { kind = "proxy", id = "hk-gh-proxy-raw" }, # 0.458 MiB/s
+    { kind = "proxy", id = "gh-catmak-raw" }, # 0.333 MiB/s
+    { kind = "proxy", id = "ghfast-raw" }, # 0.314 MiB/s
+    { kind = "proxy", id = "fastly-jsdelivr" }, # 0.098 MiB/s
+    { kind = "proxy", id = "g-blfrp-raw" }, # 0.059 MiB/s
+    { kind = "proxy", id = "oc2gh-raw-eo" }, # 0.114 MiB/s
+    { kind = "proxy", id = "oc2gh-raw-cf" }, # 0.301 MiB/s
+    { kind = "direct" }
 ]
 download_threads = 4
 max_parallelism = 1
