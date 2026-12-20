@@ -27,10 +27,7 @@ group_i18n.pl = "DIYLevel"
 group_i18n.pt-BR = "DIYLevel"
 group_i18n.ko = "DIYLevel"
 group_i18n.ja = "DIYLevel"
-provider = "github"
-username = "gua248"
-repository = "Overcooked2-LevelEditor"
-region = ""
+cross_region_for = "cn"
 platform = ""
 
 # 下载方式
@@ -884,6 +881,23 @@ optional = true
 kind = "requires"
 guid = "oc2.diylevel.fastinit"
 version = ">=1.9.7"
+
+[[mods.repositories]]
+provider = "gitcode"
+username = "CH3NGYZ"
+repository = "Overcooked2-LevelEditor"
+region = "cn"
+
+[[mods.repositories]]
+provider = "gitee"
+username = "ch3ngyz"
+repository = "Overcooked2-LevelEditor"
+region = "cn"
+
+[[mods.repositories]]
+provider = "github"
+username = "gua248"
+repository = "Overcooked2-LevelEditor"
 
 
 [[mods]]

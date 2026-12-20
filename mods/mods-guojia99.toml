@@ -27,6 +27,7 @@ group_i18n.pl = "DIYLevel"
 group_i18n.pt-BR = "DIYLevel"
 group_i18n.ko = "DIYLevel"
 group_i18n.ja = "DIYLevel"
+cross_region_for = "cn"
 platform = ""
 
 # 下载方式
@@ -618,15 +619,11 @@ guid = "dev.gua.overcooked.diylevel"
 version = ">=0.11.0,<0.12.0"
 
 [[mods.repositories]]
-provider = "github"
-username = "guojia99"
-repository = "OC2DIYLevelRuntimeWLoader"
-region = "global"
-# 版本资产规则
-# 资产名形如 `v3.10.2_OC2DIYLevelRuntimeWLoader.zip`
-asset_rules = [
-  { type = "glob", value = "*.zip" },
-]
+provider = "gitcode"
+username = "CH3NGYZ"
+repository = "Overcooked-2-DIYLevel-Runtime-WLoader"
+region = "cn"
+asset_rules = [{ type = "glob", value = "*.zip" }]
 
 [[mods.repositories]]
 provider = "gitee"
@@ -651,3 +648,10 @@ asset_rules = [
 "OC2DIYLevelRuntimeWLoader_v4.2.0_20261203.z01" = "3ce94802e8adb4818f526ae14779a88f9b6f7a8fec8b573d2c00d8e21c61a042"
 "OC2DIYLevelRuntimeWLoader_v4.2.0_20261203.z02" = "5312c605774a0caba33ba3008d9c3756e2145f0f7a4037085337e92121207ae2"
 "OC2DIYLevelRuntimeWLoader_v4.2.0_20261203.zip" = "d913e0736ffeceb72c7a1640b474f6f8e91d8a30a97145a2c9f74e092b4af174"
+
+[[mods.repositories]]
+provider = "github"
+username = "guojia99"
+repository = "OC2DIYLevelRuntimeWLoader"
+region = "global"
+asset_rules = [{ type = "glob", value = "*.zip" }]
