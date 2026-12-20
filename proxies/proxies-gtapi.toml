@@ -1,9 +1,9 @@
 schema_version = 1
 
 [[proxies]]
-id = "oc2gtapi-cloudflare"
+id = "oc2gtapi-cf"
 description = "Gitee API Cloudflare"
-name = "oc2gtapi-cloudflare"
+name = "oc2gtapi-cf"
 provider = "gitee"
 intent = "api"
 access = "public"
@@ -11,9 +11,9 @@ template = "https://oc2gtapi.ch3ng.top/{url_path}"
 token_transport = "matching_platform_token"
 
 [[proxies]]
-id = "oc2gtapi-edgeone"
+id = "oc2gtapi-eo"
 description = "Gitee API EdgeOne"
-name = "oc2gtapi-edgeone"
+name = "oc2gtapi-eo"
 provider = "gitee"
 intent = "api"
 access = "public"

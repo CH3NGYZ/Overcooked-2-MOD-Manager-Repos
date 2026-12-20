@@ -1,9 +1,9 @@
 schema_version = 1
 
 [[proxies]]
-id = "oc2gh-release-cloudflare"
+id = "oc2gh-release-cf"
 description = "GitHub Release Cloudflare"
-name = "oc2gh-release-cloudflare"
+name = "oc2gh-release-cf"
 provider = "github"
 intent = "release"
 access = "private"
@@ -11,9 +11,9 @@ template = "https://oc2gh.ch3ng.top/{url_path}"
 token_transport = "none"
 
 [[proxies]]
-id = "oc2gh-release-edgeone"
+id = "oc2gh-release-eo"
 description = "GitHub Release EdgeOne"
-name = "oc2gh-release-edgeone"
+name = "oc2gh-release-eo"
 provider = "github"
 intent = "release"
 access = "private"

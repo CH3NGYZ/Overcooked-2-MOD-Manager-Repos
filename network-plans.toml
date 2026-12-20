@@ -25,21 +25,38 @@ type = ["mod", "map"]
 provider = "github"
 access = "public"
 [request_plans.api]
-route = [{ kind = "official" }, { kind = "proxy", id = "oc2ghapi-edgeone" }, { kind = "proxy", id = "oc2ghapi-cloudflare" }]
+route = [
+    { kind = "official" },
+    { kind = "proxy", id = "oc2ghapi-cf" },
+    { kind = "proxy", id = "oc2ghapi-eo" },
+]
 max_parallelism = 1
 cache_seconds = 60
-# 两地的 GitHub 竞速都省略 download_threads：新版每路最多 4 个分片，旧版每路 1 线程。
 [request_plans.release]
-route = [{ kind = "proxy", id = "oc2gh-release-edgeone" }, { kind = "direct" }, { kind = "proxy", id = "oc2gh-release-cloudflare" }]
-race = true
-max_parallelism = 2
+route = [
+    { kind = "direct" },
+    { kind = "proxy", id = "oc2gh-release-cf" },
+    { kind = "proxy", id = "oc2gh-release-eo" },
+]
+download_threads = 4
+max_parallelism = 1
 [request_plans.raw]
-route = [{ kind = "proxy", id = "oc2gh-raw-edgeone" }, { kind = "direct" }, { kind = "proxy", id = "oc2gh-raw-cloudflare" }]
-race = true
-max_parallelism = 2
+route = [
+    { kind = "direct" },
+    { kind = "proxy", id = "oc2gh-raw-cf" },
+    { kind = "proxy", id = "oc2gh-raw-eo" },
+]
+download_threads = 4
+max_parallelism = 1
 [request_plans.avatars]
 url_template = "https://github.com/{owner}.png"
-route = [{ kind = "direct" }, { kind = "proxy", id = "oc2gh-ch3ng-avatar" }, { kind = "proxy", id = "cors-isteed-avatar" }, { kind = "proxy", id = "ghp-keleyaa-avatar" }, { kind = "proxy", id = "cdn-crashmc-avatar" }, { kind = "proxy", id = "cdn-akaere-avatar" }]
+route = [
+    { kind = "direct" },
+    { kind = "proxy", id = "cdn-akaere-avatar" },
+    { kind = "proxy", id = "cors-isteed-avatar" },
+    { kind = "proxy", id = "ghp-keleyaa-avatar" },
+    { kind = "proxy", id = "cdn-crashmc-avatar" },
+]
 max_parallelism = 1
 
 [[request_plans]]
@@ -49,49 +66,50 @@ type = ["mod", "map"]
 provider = "github"
 access = "public"
 [request_plans.api]
-route = [{ kind = "official" }, { kind = "proxy", id = "oc2ghapi-edgeone" }, { kind = "proxy", id = "oc2ghapi-cloudflare" }]
+route = [
+    { kind = "official" },
+    { kind = "proxy", id = "oc2ghapi-eo" },
+    { kind = "proxy", id = "oc2ghapi-cf" },
+]
 max_parallelism = 1
 cache_seconds = 60
 [request_plans.release]
 route = [
-    { kind = "proxy", id = "oc2gh-release-public-edgeone" },
-    { kind = "direct" },
-    { kind = "proxy", id = "cdn-gh-proxy-org" },
-    { kind = "proxy", id = "edgeone-gh-proxy-org" },
-    { kind = "proxy", id = "gh-proxy-org" },
-    { kind = "proxy", id = "ghfast" },
-    { kind = "proxy", id = "gh-chjina" },
     { kind = "proxy", id = "xget" },
-    { kind = "proxy", id = "gh-monlor" },
-    { kind = "proxy", id = "github-ednovas" },
-    { kind = "proxy", id = "cdn-crashmc" },
-    { kind = "proxy", id = "ghfile-geekertao" },
-    { kind = "proxy", id = "ghp-keleyaa" },
     { kind = "proxy", id = "git-yylx" },
     { kind = "proxy", id = "cors-isteed" },
-    { kind = "proxy", id = "ghproxy-it" },
-    { kind = "proxy", id = "oc2gh-release-public-cloudflare" },
+    { kind = "proxy", id = "cdn-crashmc" },
+    { kind = "proxy", id = "github-ednovas" },
+    { kind = "proxy", id = "edgeone-gh-proxy-org" },
+    { kind = "proxy", id = "oc2gh-release-public-eo" },
+    { kind = "proxy", id = "oc2gh-release-public-cf" },
+    { kind = "direct" },
 ]
-race = true
-max_parallelism = 2
+download_threads = 4
+max_parallelism = 1
 [request_plans.raw]
 route = [
-    { kind = "proxy", id = "oc2gh-raw-edgeone" },
-    { kind = "direct" },
-    { kind = "proxy", id = "cdn-gh-proxy-raw" },
+    { kind = "proxy", id = "ghfast-raw" },
+    { kind = "proxy", id = "g-blfrp-raw" },
+    { kind = "proxy", id = "gh-catmak-raw" },
     { kind = "proxy", id = "fastly-jsdelivr" },
     { kind = "proxy", id = "hk-gh-proxy-raw" },
-    { kind = "proxy", id = "ghfast-raw" },
-    { kind = "proxy", id = "gh-catmak-raw" },
-    { kind = "proxy", id = "g-blfrp-raw" },
-    { kind = "proxy", id = "wget-la-raw" },
-    { kind = "proxy", id = "oc2gh-raw-cloudflare" },
+    { kind = "proxy", id = "cdn-gh-proxy-raw" },
+    { kind = "proxy", id = "oc2gh-raw-eo" },
+    { kind = "proxy", id = "oc2gh-raw-cf" },
+    { kind = "direct" },
 ]
-race = true
-max_parallelism = 2
+download_threads = 4
+max_parallelism = 1
 [request_plans.avatars]
 url_template = "https://github.com/{owner}.png"
-route = [{ kind = "direct" }, { kind = "proxy", id = "oc2gh-ch3ng-avatar" }, { kind = "proxy", id = "cors-isteed-avatar" }, { kind = "proxy", id = "ghp-keleyaa-avatar" }, { kind = "proxy", id = "cdn-crashmc-avatar" }, { kind = "proxy", id = "cdn-akaere-avatar" }]
+route = [
+    { kind = "direct" },
+    { kind = "proxy", id = "cdn-akaere-avatar" },
+    { kind = "proxy", id = "cors-isteed-avatar" },
+    { kind = "proxy", id = "ghp-keleyaa-avatar" },
+    { kind = "proxy", id = "cdn-crashmc-avatar" },
+]
 max_parallelism = 1
 
 [[request_plans]]
@@ -101,16 +119,20 @@ type = ["mod", "map"]
 provider = "gitee"
 access = "public"
 [request_plans.api]
-route = [{ kind = "official" }, { kind = "proxy", id = "oc2gtapi-edgeone" }, { kind = "proxy", id = "oc2gtapi-cloudflare" }]
+route = [
+    { kind = "official" },
+    { kind = "proxy", id = "oc2gtapi-eo" },
+    { kind = "proxy", id = "oc2gtapi-cf" },
+]
 max_parallelism = 1
 cache_seconds = 60
 [request_plans.release]
-download_threads = 4
 route = [{ kind = "direct" }]
+download_threads = 4
 max_parallelism = 1
 [request_plans.raw]
-download_threads = 4
 route = [{ kind = "direct" }]
+download_threads = 4
 max_parallelism = 1
 [request_plans.avatars]
 url_template = "https://gitee.com/{owner}.png"
@@ -124,16 +146,20 @@ type = ["mod", "map"]
 provider = "gitcode"
 access = "public"
 [request_plans.api]
-route = [{ kind = "official" }, { kind = "proxy", id = "oc2gcapi-edgeone" }, { kind = "proxy", id = "oc2gcapi-cloudflare" }]
+route = [
+    { kind = "official" },
+    { kind = "proxy", id = "oc2gcapi-eo" },
+    { kind = "proxy", id = "oc2gcapi-cf" },
+]
 max_parallelism = 1
 cache_seconds = 60
 [request_plans.release]
-download_threads = 4
 route = [{ kind = "direct" }]
+download_threads = 4
 max_parallelism = 1
 [request_plans.raw]
-download_threads = 4
 route = [{ kind = "direct" }]
+download_threads = 4
 max_parallelism = 1
 [request_plans.avatars]
 url_template = "https://gitcode.com/{owner}.png"
@@ -146,18 +172,33 @@ type = ["map"]
 provider = "github"
 access = "public"
 [request_plans.api]
-route = [{ kind = "proxy", id = "oc2ghapi-edgeone" }, { kind = "proxy", id = "oc2ghapi-cloudflare" }]
+route = [
+    { kind = "proxy", id = "oc2ghapi-eo" },
+    { kind = "proxy", id = "oc2ghapi-cf" },
+]
 max_parallelism = 1
 cache_seconds = 60
 [request_plans.release]
+route = [
+    { kind = "proxy", id = "oc2gh-release-eo" },
+    { kind = "proxy", id = "oc2gh-release-cf" },
+]
 download_threads = 4
-route = [{ kind = "proxy", id = "oc2gh-release-edgeone" }, { kind = "proxy", id = "oc2gh-release-cloudflare" }]
 max_parallelism = 1
 [request_plans.raw]
+route = [
+    { kind = "proxy", id = "oc2gh-raw-eo" },
+    { kind = "proxy", id = "oc2gh-raw-cf" },
+]
 download_threads = 4
-route = [{ kind = "proxy", id = "oc2gh-raw-edgeone" }, { kind = "proxy", id = "oc2gh-raw-cloudflare" }]
 max_parallelism = 1
 [request_plans.avatars]
 url_template = "https://github.com/{owner}.png"
-route = [{ kind = "direct" }, { kind = "proxy", id = "cors-isteed-avatar" }, { kind = "proxy", id = "ghp-keleyaa-avatar" }, { kind = "proxy", id = "cdn-crashmc-avatar" }, { kind = "proxy", id = "oc2gh-ch3ng-avatar" }, { kind = "proxy", id = "cdn-akaere-avatar" }]
+route = [
+    { kind = "direct" },
+    { kind = "proxy", id = "cdn-akaere-avatar" },
+    { kind = "proxy", id = "cors-isteed-avatar" },
+    { kind = "proxy", id = "ghp-keleyaa-avatar" },
+    { kind = "proxy", id = "cdn-crashmc-avatar" },
+]
 max_parallelism = 1

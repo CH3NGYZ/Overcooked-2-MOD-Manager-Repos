@@ -64,9 +64,9 @@ template = "https://g.blfrp.cn/{url}"
 token_transport = "none"
 
 [[proxies]]
-id = "oc2gh-raw-cloudflare"
+id = "oc2gh-raw-cf"
 description = "GitHub Raw Cloudflare"
-name = "oc2gh-raw-cloudflare"
+name = "oc2gh-raw-cf"
 provider = "github"
 intent = "raw"
 access = "public"
@@ -74,9 +74,9 @@ template = "https://oc2gh.ch3ng.top/{url_path}"
 token_transport = "none"
 
 [[proxies]]
-id = "oc2gh-raw-edgeone"
+id = "oc2gh-raw-eo"
 description = "GitHub Raw EdgeOne"
-name = "oc2gh-raw-edgeone"
+name = "oc2gh-raw-eo"
 provider = "github"
 intent = "raw"
 access = "public"

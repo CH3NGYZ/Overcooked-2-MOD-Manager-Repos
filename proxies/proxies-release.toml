@@ -127,9 +127,9 @@ template = "https://ghfast.top/{url}"
 token_transport = "none"
 
 [[proxies]]
-id = "oc2gh-release-public-cloudflare"
+id = "oc2gh-release-public-cf"
 description = "GitHub Release Cloudflare"
-name = "oc2gh-release-public-cloudflare"
+name = "oc2gh-release-public-cf"
 provider = "github"
 intent = "release"
 access = "public"
@@ -137,9 +137,9 @@ template = "https://oc2gh.ch3ng.top/{url_path}"
 token_transport = "none"
 
 [[proxies]]
-id = "oc2gh-release-public-edgeone"
+id = "oc2gh-release-public-eo"
 description = "GitHub Release EdgeOne"
-name = "oc2gh-release-public-edgeone"
+name = "oc2gh-release-public-eo"
 provider = "github"
 intent = "release"
 access = "public"

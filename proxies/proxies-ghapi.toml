@@ -1,9 +1,9 @@
 schema_version = 1
 
 [[proxies]]
-id = "oc2ghapi-cloudflare"
+id = "oc2ghapi-cf"
 description = "GitHub API Cloudflare"
-name = "oc2ghapi-cloudflare"
+name = "oc2ghapi-cf"
 provider = "github"
 intent = "api"
 access = "public"
@@ -11,9 +11,9 @@ template = "https://oc2ghapi.ch3ng.top/{url_path}"
 token_transport = "matching_platform_token"
 
 [[proxies]]
-id = "oc2ghapi-edgeone"
+id = "oc2ghapi-eo"
 description = "GitHub API EdgeOne"
-name = "oc2ghapi-edgeone"
+name = "oc2ghapi-eo"
 provider = "github"
 intent = "api"
 access = "public"

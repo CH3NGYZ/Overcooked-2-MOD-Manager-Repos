@@ -1,9 +1,9 @@
 schema_version = 1
 
 [[proxies]]
-id = "oc2gcapi-cloudflare"
+id = "oc2gcapi-cf"
 description = "GitCode API Cloudflare"
-name = "oc2gcapi-cloudflare"
+name = "oc2gcapi-cf"
 provider = "gitcode"
 intent = "api"
 access = "public"
@@ -11,9 +11,9 @@ template = "https://oc2gcapi.ch3ng.top/{url_path}"
 token_transport = "matching_platform_token"
 
 [[proxies]]
-id = "oc2gcapi-edgeone"
+id = "oc2gcapi-eo"
 description = "GitCode API EdgeOne"
-name = "oc2gcapi-edgeone"
+name = "oc2gcapi-eo"
 provider = "gitcode"
 intent = "api"
 access = "public"
