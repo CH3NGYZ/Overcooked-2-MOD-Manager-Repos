@@ -428,3 +428,22 @@ es-ES = "G_U_A"
 ru = "G_U_A"
 pl = "G_U_A"
 pt-BR = "G_U_A"
+
+
+[[mod_sources]]
+id = "repositories-emc"
+region = ""
+url = "mods/mods-emc.toml"
+[mod_sources.nickname_i18n]
+zh-CN = "EMC"
+zh-TW = "EMC"
+en = "EMC"
+ko = "EMC"
+ja = "EMC"
+de = "EMC"
+fr = "EMC"
+it = "EMC"
+es-ES = "EMC"
+ru = "EMC"
+pl = "EMC"
+pt-BR = "EMC"

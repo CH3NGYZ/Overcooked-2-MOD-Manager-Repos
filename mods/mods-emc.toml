@@ -1,0 +1,190 @@
+type = "mod"
+
+[[mods]]
+enabled = true
+# 仓库基本信息
+name_i18n.zh-CN = "DLC 页面优化"
+name_i18n.zh-TW = "DLC 頁面最佳化"
+name_i18n.en = "EMC DLC Grid"
+name_i18n.ko = "DLC 메뉴 그리드"
+name_i18n.ja = "DLC メニューのグリッド表示"
+name_i18n.de = "DLC-Rasteransicht"
+name_i18n.fr = "Vue en grille des DLC"
+name_i18n.it = "Griglia dei DLC"
+name_i18n.es-ES = "Vista en cuadrícula de DLC"
+name_i18n.ru = "Сетка в меню DLC"
+name_i18n.pl = "Siatka DLC"
+name_i18n.pt-BR = "Visualização de DLCs em grade"
+group_i18n.zh-CN = "实用工具"
+group_i18n.zh-TW = "實用工具"
+group_i18n.en = "Utility Tools"
+group_i18n.ko = "유틸리티 도구"
+group_i18n.ja = "便利ツール"
+group_i18n.de = "Hilfswerkzeuge"
+group_i18n.fr = "Outils pratiques"
+group_i18n.it = "Strumenti utili"
+group_i18n.es-ES = "Herramientas útiles"
+group_i18n.ru = "Вспомогательные инструменты"
+group_i18n.pl = "Przydatne narzędzia"
+group_i18n.pt-BR = "Ferramentas úteis"
+provider = "github"
+username = "emomc"
+repository = "Overcooked-2-MOD-DLC-Grid"
+platform = "windows"
+
+# 下载方式与发布资产规则
+download_mode = "release"
+channel = "stable"
+asset_rules = [{ type = "regex", value = '^EMC\.DlcGrid-[0-9]+\.[0-9]+\.[0-9]+\.zip$' }]
+
+# 本地 MOD 识别绑定
+plugin_guid = "emc.menu.dlcgrid"
+local_original_filename = "EMC.DlcGrid.dll"
+
+# ZIP 内已有 EMC.DlcGrid 目录
+install_target = "BepInEx/plugins"
+
+# 多语言使用说明
+note_i18n.zh-CN = """
+### 打开与搜索
+从主菜单进入「可下载内容」，用全屏卡片宫格浏览关卡、厨师、EMC 扩展和社区扩展。支持键鼠和手柄浏览，打开卡片仍进入原有详情。按 `Ctrl+F` 或 `/`，可在当前分类搜索中英文名称和别名；要跨分类搜索，先切到「全部」。
+
+### 整理卡片
+- 拖动卡片或顶部分类标签调整顺序。新建分组后，把卡片拖到组名上即可加入；也可以右键开启批量选择，一次拖入多张。搜索时不能拖拽排序。
+- `F` 收藏或取消收藏，`Delete` 隐藏卡片，按 `M` 打开菜单可以查看并恢复隐藏项；`Ctrl+Z` 撤销上一步整理。
+
+### 安装与保存
+退出游戏后安装，重新启动即可使用。仅支持 Windows 版《胡闹厨房 2》，需要 BepInEx 5；无需安装其他 MOD，也不会附带或解锁 DLC。分组、排序、收藏、隐藏和最近查看记录保存在 `BepInEx/config/EMC.DlcGrid.layout`，不改写游戏存档。
+"""
+
+note_i18n.zh-TW = """
+### 開啟與搜尋
+從主選單進入「可下載內容」，以全螢幕卡片格狀檢視瀏覽關卡、廚師、EMC 擴充與社群擴充。可用鍵盤滑鼠或控制器瀏覽，開啟卡片仍會進入原有詳細頁面。按 `Ctrl+F` 或 `/` 可在目前分類搜尋中英文名稱和別名；要跨分類搜尋，請先切到「全部」。
+
+### 整理卡片
+- 拖曳卡片或上方分類標籤來調整順序。新增群組後，把卡片拖到群組名稱上即可加入；也可按滑鼠右鍵啟用多選，一次拖入多張。搜尋時無法拖曳排序。
+- 按 `F` 加入或取消收藏，按 `Delete` 隱藏卡片，按 `M` 開啟選單可檢視並還原隱藏的卡片；`Ctrl+Z` 復原上一次整理操作。
+
+### 安裝與儲存
+結束遊戲後安裝，重新啟動即可使用。僅支援 Windows 版《胡鬧廚房 2》，需要 BepInEx 5；不需安裝其他 MOD，也不會附帶或解鎖 DLC。群組、排序、收藏、隱藏及最近瀏覽紀錄儲存在 `BepInEx/config/EMC.DlcGrid.layout`，不會改寫遊戲存檔。
+"""
+
+note_i18n.en = """
+### Open and search
+Open **Downloadable Content** from the main menu to browse levels, chefs, EMC add-ons, and community add-ons in a full-screen card grid. Use a keyboard and mouse or a controller to browse; cards still open their original details. Press `Ctrl+F` or `/` to search the current category for Chinese and English names and aliases. Select **All** to search across categories.
+
+### Organize cards
+- Drag cards or category tabs to reorder them. Create a group and drop cards onto its tab to add them. Use the right-click menu to select several cards and add them together. Drag reordering is unavailable while searching.
+- Press `F` to toggle a favorite, `Delete` to hide a card, and `M` to view and restore hidden cards from the menu. Use `Ctrl+Z` to undo the last change.
+
+### Installation and storage
+Quit the game before installing and restart it afterward. Requires the Windows version of Overcooked! 2 and BepInEx 5; no other mods are required. It neither includes nor unlocks DLC. Groups, order, favorites, hidden cards, and recently viewed cards are stored in `BepInEx/config/EMC.DlcGrid.layout` without changing game saves.
+"""
+
+note_i18n.ko = """
+### 열기 및 검색
+메인 메뉴의 DLC 항목을 열면 레벨, 셰프, EMC 추가 콘텐츠, 커뮤니티 추가 콘텐츠를 전체 화면 카드 그리드에서 볼 수 있습니다. 키보드와 마우스 또는 컨트롤러로 둘러볼 수 있으며, 카드를 열면 기존 상세 화면이 표시됩니다. `Ctrl+F` 또는 `/`를 눌러 현재 카테고리에서 중국어·영어 이름과 별칭을 검색하세요. 모든 카테고리를 검색하려면 **전체**로 전환하세요.
+
+### 카드 정리
+- 카드나 위쪽 카테고리 탭을 드래그해 순서를 바꿀 수 있습니다. 그룹을 만든 뒤 탭에 카드를 놓으면 그룹에 추가됩니다. 마우스 오른쪽 버튼으로 여러 카드를 선택해 한 번에 추가할 수도 있습니다. 검색 중에는 드래그로 순서를 바꿀 수 없습니다.
+- `F`로 즐겨찾기를 켜거나 끄고, `Delete`로 카드를 숨기고, `M` 메뉴에서 숨긴 카드를 보고 복원할 수 있습니다. `Ctrl+Z`는 마지막 정리 작업을 취소합니다.
+
+### 설치 및 저장
+게임을 종료한 다음 설치하고 다시 실행하세요. Windows용 Overcooked! 2와 BepInEx 5가 필요합니다. 다른 MOD는 필요하지 않으며 DLC를 포함하거나 해제하지 않습니다. 그룹, 순서, 즐겨찾기, 숨긴 카드, 최근에 본 카드는 `BepInEx/config/EMC.DlcGrid.layout`에 저장되며 게임 저장 파일은 변경하지 않습니다.
+"""
+
+note_i18n.ja = """
+### 開き方と検索
+メインメニューから DLC を開くと、ステージ、シェフ、EMC の追加コンテンツ、コミュニティの追加コンテンツを全画面のカードグリッドで閲覧できます。キーボードとマウス、またはコントローラーで操作でき、カードを開くと元の詳細画面が表示されます。`Ctrl+F` または `/` で、現在のカテゴリ内の中国語・英語の名前や別名を検索できます。カテゴリをまたいで検索するには「すべて」に切り替えます。
+
+### カードの整理
+- カードや上部のカテゴリタブをドラッグして並べ替えます。作成したグループのタブにカードをドロップすると追加できます。右クリックで複数のカードを選び、一度に追加することもできます。検索中はドラッグによる並べ替えができません。
+- `F` でお気に入りの追加・解除、`Delete` で非表示にできます。`M` のメニューから非表示カードを表示・復元し、`Ctrl+Z` で直前の整理操作を取り消せます。
+
+### インストールと保存
+ゲームを終了してからインストールし、再起動してください。Windows 版 Overcooked! 2 と BepInEx 5 が必要です。他の MOD は不要で、DLC の同梱やアンロックは行いません。グループ、並び順、お気に入り、非表示カード、最近見たカードは `BepInEx/config/EMC.DlcGrid.layout` に保存され、ゲームのセーブデータは変更されません。
+"""
+
+note_i18n.de = """
+### Öffnen und suchen
+Öffne das DLC-Menü im Hauptmenü, um Level, Köche, EMC-Erweiterungen und Community-Erweiterungen in einem bildschirmfüllenden Kartenraster zu durchsuchen. Das geht mit Maus und Tastatur oder Controller; Karten öffnen weiterhin ihre ursprüngliche Detailansicht. Mit `Strg+F` oder `/` suchst du in der aktuellen Kategorie nach chinesischen und englischen Namen und Aliasen. Wähle **Alle**, um kategorieübergreifend zu suchen.
+
+### Karten organisieren
+- Ziehe Karten oder Kategoriereiter, um sie neu anzuordnen. Lege eine Gruppe an und ziehe Karten auf ihren Reiter, um sie hinzuzufügen. Per Rechtsklick kannst du mehrere Karten auswählen und gemeinsam hinzufügen. Während einer Suche ist das Ziehen zum Sortieren deaktiviert.
+- Mit `F` änderst du den Favoritenstatus, mit `Entf` blendest du Karten aus. Im Menü (`M`) kannst du ausgeblendete Karten anzeigen und wiederherstellen. `Strg+Z` macht die letzte Änderung rückgängig.
+
+### Installation und Speicherung
+Beende das Spiel vor der Installation und starte es danach neu. Du brauchst Overcooked! 2 für Windows und BepInEx 5, aber keine anderen Mods. Dieser Mod enthält keine DLCs und schaltet keine frei. Gruppen, Reihenfolge, Favoriten, ausgeblendete und zuletzt angesehene Karten werden in `BepInEx/config/EMC.DlcGrid.layout` gespeichert. Spielstände bleiben unverändert.
+"""
+
+note_i18n.fr = """
+### Ouvrir le menu et rechercher
+Ouvrez le menu des DLC depuis le menu principal pour parcourir les niveaux, les chefs et les extensions d’EMC et de la communauté dans une grille de cartes en plein écran. Naviguez au clavier et à la souris ou à la manette ; les cartes ouvrent toujours leur écran de détails d’origine. `Ctrl+F` ou `/` permet de rechercher les noms et alias chinois et anglais de la catégorie active. Sélectionnez **Tout** pour rechercher dans toutes les catégories.
+
+### Organiser les cartes
+- Faites glisser les cartes ou les onglets de catégories pour changer leur ordre. Créez un groupe, puis déposez des cartes sur son onglet pour les ajouter. Un clic droit permet de sélectionner plusieurs cartes et de les ajouter ensemble. Le réordonnancement par glisser-déposer est désactivé pendant la recherche.
+- `F` ajoute ou retire un favori, `Suppr` masque une carte et le menu (`M`) permet d’afficher et de restaurer les cartes masquées. `Ctrl+Z` annule la dernière modification.
+
+### Installation et stockage
+Quittez le jeu avant l’installation, puis relancez-le. Nécessite Overcooked! 2 pour Windows et BepInEx 5, sans autre mod. Le mod ne contient ni ne débloque de DLC. Groupes, ordre, favoris, cartes masquées et récemment consultées sont stockés dans `BepInEx/config/EMC.DlcGrid.layout`, sans modifier les sauvegardes du jeu.
+"""
+
+note_i18n.it = """
+### Aprire il menu e cercare
+Apri il menu dei DLC dal menu principale per sfogliare livelli, chef, contenuti aggiuntivi EMC e della community in una griglia di schede a schermo intero. Puoi usare mouse e tastiera o un controller; ogni scheda apre ancora la schermata originale dei dettagli. Premi `Ctrl+F` o `/` per cercare nomi e alias in cinese e in inglese nella categoria attiva. Scegli **Tutti** per cercare in tutte le categorie.
+
+### Organizzare le schede
+- Trascina le schede o le linguette delle categorie per riordinarle. Crea un gruppo e rilascia le schede sulla sua linguetta per aggiungerle. Con il tasto destro puoi selezionare più schede da aggiungere insieme. Non puoi riordinare trascinando mentre cerchi.
+- Premi `F` per aggiungere o rimuovere un preferito, `Canc` per nascondere una scheda e `M` per vedere e ripristinare le schede nascoste dal menu. `Ctrl+Z` annulla l’ultima modifica.
+
+### Installazione e salvataggio
+Chiudi il gioco prima di installare e riavvialo dopo. Richiede Overcooked! 2 per Windows e BepInEx 5, senza altre mod. Non include né sblocca DLC. Gruppi, ordine, preferiti, schede nascoste e viste di recente sono memorizzati in `BepInEx/config/EMC.DlcGrid.layout`, senza modificare i salvataggi del gioco.
+"""
+
+note_i18n.es-ES = """
+### Abrir el menú y buscar
+Abre el menú de DLC desde el menú principal para explorar niveles, chefs, complementos de EMC y complementos de la comunidad en una cuadrícula de tarjetas a pantalla completa. Puedes usar teclado y ratón o un mando; las tarjetas siguen abriendo su pantalla de detalles original. Pulsa `Ctrl+F` o `/` para buscar nombres y alias en chino e inglés en la categoría actual. Selecciona **Todo** para buscar en todas las categorías.
+
+### Organizar tarjetas
+- Arrastra tarjetas o pestañas de categorías para cambiar su orden. Crea un grupo y suelta tarjetas sobre su pestaña para añadirlas. Haz clic con el botón derecho para seleccionar varias y añadirlas juntas. La reordenación por arrastre se desactiva al buscar.
+- Pulsa `F` para marcar o desmarcar un favorito y `Supr` para ocultar una tarjeta. En el menú (`M`) puedes ver y restaurar las tarjetas ocultas. Con `Ctrl+Z` deshaces el último cambio.
+
+### Instalación y almacenamiento
+Cierra el juego antes de instalarlo y vuelve a iniciarlo después. Requiere Overcooked! 2 para Windows y BepInEx 5, sin otros mods. No incluye ni desbloquea DLC. Los grupos, el orden, los favoritos, las tarjetas ocultas y las vistas recientemente se guardan en `BepInEx/config/EMC.DlcGrid.layout`, sin modificar las partidas guardadas.
+"""
+
+note_i18n.ru = """
+### Как открыть меню и пользоваться поиском
+Откройте раздел DLC в главном меню, чтобы просматривать уровни, поваров, дополнения EMC и сообщества в полноэкранной сетке карточек. Для навигации подходят клавиатура с мышью и контроллер; карточки по-прежнему открывают исходный экран с подробностями. Нажмите `Ctrl+F` или `/` для поиска по китайским и английским названиям и псевдонимам в текущей категории. Чтобы искать по всем категориям, выберите **Все**.
+
+### Как упорядочить карточки
+- Перетаскивайте карточки или вкладки категорий, чтобы менять порядок. Создайте группу и перетащите карточки на её вкладку. Через меню правой кнопки мыши можно выбрать несколько карточек и добавить их вместе. Во время поиска менять порядок перетаскиванием нельзя.
+- `F` добавляет карточку в избранное или убирает из него, `Delete` скрывает её. В меню (`M`) можно показать и восстановить скрытые карточки. `Ctrl+Z` отменяет последнее изменение.
+
+### Установка и хранение
+Перед установкой закройте игру, затем запустите её снова. Нужны Overcooked! 2 для Windows и BepInEx 5, другие моды не требуются. Мод не содержит и не разблокирует DLC. Группы, порядок, избранное, скрытые и недавно просмотренные карточки сохраняются в `BepInEx/config/EMC.DlcGrid.layout`; сохранения игры не меняются.
+"""
+
+note_i18n.pl = """
+### Otwieranie menu i wyszukiwanie
+Otwórz menu DLC z menu głównego, aby przeglądać poziomy, kucharzy, dodatki EMC i dodatki społeczności w pełnoekranowej siatce kart. Możesz korzystać z klawiatury i myszy lub z kontrolera. Karty nadal otwierają pierwotny ekran szczegółów. Użyj `Ctrl+F` lub `/`, aby wyszukiwać chińskie i angielskie nazwy i aliasy w bieżącej kategorii. Wybierz **Wszystkie**, aby przeszukać wszystkie kategorie.
+
+### Porządkowanie kart
+- Przeciągaj karty lub zakładki kategorii, by zmienić ich kolejność. Utwórz grupę i upuść karty na jej zakładce, aby je dodać. Kliknięcie prawym przyciskiem pozwala zaznaczyć kilka kart i dodać je razem. Zmiana kolejności przez przeciąganie nie działa podczas wyszukiwania.
+- Naciśnij `F`, aby dodać kartę do ulubionych lub ją z nich usunąć, `Delete`, aby ją ukryć, albo `M`, aby w menu wyświetlić i przywrócić ukryte karty. `Ctrl+Z` cofa ostatnią zmianę.
+
+### Instalacja i zapis
+Zamknij grę przed instalacją i uruchom ją ponownie po zakończeniu. Wymaga Overcooked! 2 na Windows i BepInEx 5, bez innych modów. Nie zawiera ani nie odblokowuje DLC. Grupy, kolejność, ulubione, ukryte i ostatnio oglądane karty są zapisywane w `BepInEx/config/EMC.DlcGrid.layout`, bez zmieniania zapisów gry.
+"""
+
+note_i18n.pt-BR = """
+### Abrir o menu e pesquisar
+Abra o menu de DLCs no menu principal para navegar por fases, chefs, complementos da EMC e complementos da comunidade em uma grade de cartões em tela cheia. Use teclado e mouse ou um controle; os cartões continuam abrindo seus detalhes originais. Pressione `Ctrl+F` ou `/` para pesquisar nomes e apelidos em chinês e inglês na categoria atual. Selecione **Tudo** para pesquisar em todas as categorias.
+
+### Organizar os cartões
+- Arraste cartões ou abas de categorias para mudar a ordem. Crie um grupo e solte cartões na aba dele para adicioná-los. Clique com o botão direito para selecionar vários e adicioná-los juntos. Não é possível reordenar arrastando durante uma pesquisa.
+- Pressione `F` para adicionar ou remover um favorito, `Delete` para ocultar um cartão e `M` para ver e restaurar cartões ocultos no menu. `Ctrl+Z` desfaz a última alteração.
+
+### Instalação e armazenamento
+Feche o jogo antes de instalar e abra-o novamente depois. Requer Overcooked! 2 para Windows e BepInEx 5, sem outros mods. Não inclui nem desbloqueia DLCs. Grupos, ordem, favoritos, cartões ocultos e vistos recentemente ficam em `BepInEx/config/EMC.DlcGrid.layout`, sem alterar os jogos salvos.
+"""
