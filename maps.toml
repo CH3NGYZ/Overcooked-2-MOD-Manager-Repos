@@ -186,12 +186,7 @@ mode = "release-tags"
 provider = "github"
 username = "QingyuQingxue"
 repository = "OC2-Map-Bundle"
-region = "global"
-[map_sources.network_plan.international]
-id = "qingyuqingxue-map-proxy-only"
-api = { route = [{ kind = "proxy", id = "oc2ghapi-cf" }, { kind = "proxy", id = "oc2ghapi-eo" }] }
-release = { route = [{ kind = "proxy", id = "oc2gh-release-cf" }, { kind = "proxy", id = "oc2gh-release-eo" }] }
-raw = { route = [{ kind = "proxy", id = "oc2gh-raw-cf" }, { kind = "proxy", id = "oc2gh-raw-eo" }] }
+network_plan.international = "qingyuqingxue-map-proxy-only"
 [map_sources.nickname_i18n]
 zh-CN = "社区地图源 (由清雨青雪维护) - Github"
 zh-TW = "社群地圖源 (由清雨青雪維護) - Github"

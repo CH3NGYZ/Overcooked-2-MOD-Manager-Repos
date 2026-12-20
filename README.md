@@ -58,7 +58,7 @@ API 计划可在 `[request_plans.api]` 中设置 `cache_seconds`，单位为秒�
 
 源条目不再声明顶层 `download_threads`。计划的 `release.download_threads`、`raw.download_threads` 指定每路同时下载的分片数上限（1–32），`max_parallelism` 指定同时下载同一文件的线路数上限（1–3）。顺序模式只允许 1 路；竞速模式下两者乘积不能超过 8。API 和头像不参与分片竞速。未知 ID、provider/type 不匹配、错误代理职责及非法并发组合会被拒绝。
 
-GitHub 公开 Release、Raw 默认不竞速：大陆按 EdgeOne → Cloudflare → GitHub 直连，国际按 GitHub 直连 → EdgeOne → Cloudflare；一条线路失败才尝试下一条。两地显式设 `download_threads = 8`。清雨青雪私有地图源不用官方直连；API、Release 和 Raw 在大陆按 EdgeOne → Cloudflare，国际按 Cloudflare → EdgeOne。小文件（不超过 1 MiB）或不支持 Range 的下载使用同一线路内的普通流式传输。
+GitHub 公开 Release、Raw 默认不竞速：大陆按 EdgeOne → Cloudflare → GitHub 直连，国际按 GitHub 直连 → EdgeOne → Cloudflare；一条线路失败才尝试下一条。两地显式设 `download_threads = 8`。清雨青雪的 GitHub 社区地图源在大陆和国际都使用 `qingyuqingxue-map-proxy-only`；API、Release 和 Raw 统一按 EdgeOne → Cloudflare 回退，不走官方直连。小文件（不超过 1 MiB）或不支持 Range 的下载使用同一线路内的普通流式传输。
 
 MOD 与地图 Release 支持经典分卷 ZIP：例如 `example_v1.z01`、`example_v1.z02`、`example_v1.zip` 必须上传在同一个 Release，安装规则仍匹配最后的 `.zip`。管理器按完整文件名去掉 `.zip` 后的名称精确查找分卷，要求从 `.z01` 连续编号（最多 `.z99`），拒绝缺号、重复和越界；没有匹配分卷时保持普通单文件下载。分卷 ZIP64 与 `.zip.001` 格式暂不支持。
 
