@@ -47,7 +47,7 @@ install_target = "BepInEx/plugins"
 # 多语言使用说明
 note_i18n.zh-CN = """
 ### 打开与搜索
-从主菜单进入「可下载内容」，用全屏卡片宫格浏览关卡、厨师、EMC 扩展和社区扩展。支持键鼠和手柄浏览，打开卡片仍进入原有详情。按 `Ctrl+F` 或 `/`，可在当前分类搜索中英文名称和别名；要跨分类搜索，先切到「全部」。
+从主菜单进入「附加物」，用全屏卡片宫格浏览关卡、厨师、EMC 扩展和社区扩展。支持键鼠和手柄浏览，打开卡片仍进入原有详情。按 `Ctrl+F` 或 `/`，可在当前分类搜索中英文名称和别名；要跨分类搜索，先切到「全部」。
 
 ### 整理卡片
 - 拖动卡片或顶部分类标签调整顺序。新建分组后，把卡片拖到组名上即可加入；也可以右键开启批量选择，一次拖入多张。搜索时不能拖拽排序。
@@ -59,7 +59,7 @@ note_i18n.zh-CN = """
 
 note_i18n.zh-TW = """
 ### 開啟與搜尋
-從主選單進入「可下載內容」，以全螢幕卡片格狀檢視瀏覽關卡、廚師、EMC 擴充與社群擴充。可用鍵盤滑鼠或控制器瀏覽，開啟卡片仍會進入原有詳細頁面。按 `Ctrl+F` 或 `/` 可在目前分類搜尋中英文名稱和別名；要跨分類搜尋，請先切到「全部」。
+從主選單進入「附加物」，以全螢幕卡片格狀檢視瀏覽關卡、廚師、EMC 擴充與社群擴充。可用鍵盤滑鼠或控制器瀏覽，開啟卡片仍會進入原有詳細頁面。按 `Ctrl+F` 或 `/` 可在目前分類搜尋中英文名稱和別名；要跨分類搜尋，請先切到「全部」。
 
 ### 整理卡片
 - 拖曳卡片或上方分類標籤來調整順序。新增群組後，把卡片拖到群組名稱上即可加入；也可按滑鼠右鍵啟用多選，一次拖入多張。搜尋時無法拖曳排序。
@@ -71,7 +71,7 @@ note_i18n.zh-TW = """
 
 note_i18n.en = """
 ### Open and search
-Open **Downloadable Content** from the main menu to browse levels, chefs, EMC add-ons, and community add-ons in a full-screen card grid. Use a keyboard and mouse or a controller to browse; cards still open their original details. Press `Ctrl+F` or `/` to search the current category for Chinese and English names and aliases. Select **All** to search across categories.
+Open **Extras** from the main menu to browse levels, chefs, EMC add-ons, and community add-ons in a full-screen card grid. Use a keyboard and mouse or a controller to browse; cards still open their original details. Press `Ctrl+F` or `/` to search the current category for Chinese and English names and aliases. Select **All** to search across categories.
 
 ### Organize cards
 - Drag cards or category tabs to reorder them. Create a group and drop cards onto its tab to add them. Use the right-click menu to select several cards and add them together. Drag reordering is unavailable while searching.
