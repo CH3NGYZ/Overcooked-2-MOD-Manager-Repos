@@ -12,7 +12,7 @@
 | 地图索引、单仓单图和共享发布仓 | [地图源入口](examples/maps-example.toml) · [固定 tag 地图子源](examples/maps-document.toml) |
 | 依赖、兼容、插件目录冲突和普通文件冲突 | [关系写法一览](#声明依赖冲突和兼容) · [按路径声明普通文件冲突](#按路径声明普通文件冲突) |
 | 地图 Release 正文 | [逐关中英文名、依赖和冲突](examples/map-release-note.md) · [地图制作指南](docs/map-sources.md) |
-| 官方 MOD 永久换仓 | [跳过启动片头](mods/mods-azhe-others.toml#L710) |
+| 官方 MOD 永久换仓 | [跳过启动片头](mods/mods-azhe-others.toml#L838) |
 | 官方 MOD 地区切换 | [GitHub 国际条目](mods/mods-guojia99.toml#L3) · [Gitee 中国大陆条目](mods/mods-guojia99.toml#L625) · [附件摘要](mods/mods-guojia99.toml#L1247) |
 
 使用示例时，按实际仓库、包名和插件身份填写字段。父源与相对路径引用的子源要一起发布。上面的示例文件独立于生产入口 [mods.toml](mods.toml) 和 [maps.toml](maps.toml)。
