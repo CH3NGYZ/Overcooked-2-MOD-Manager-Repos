@@ -124,6 +124,130 @@ version = ">=1.3.0"
 [[mods]]
 enabled = true
 # 仓库基本信息
+name_i18n.zh-CN = "单人切菜速度调节"
+name_i18n.zh-TW = "單人切菜速度調節"
+name_i18n.en = "Single-Player Chopping Speed"
+name_i18n.de = "Hackgeschwindigkeit im Einzelspielermodus"
+name_i18n.fr = "Vitesse de découpe en solo"
+name_i18n.it = "Velocità di taglio in solitaria"
+name_i18n.es-ES = "Velocidad de corte en solitario"
+name_i18n.ru = "Скорость нарезки в одиночной игре"
+name_i18n.pl = "Szybkość krojenia w trybie dla jednego gracza"
+name_i18n.pt-BR = "Velocidade de corte para um jogador"
+name_i18n.ko = "1인 플레이 썰기 속도"
+name_i18n.ja = "1人プレイの切る速さ"
+group_i18n.zh-CN = "玩法拓展"
+group_i18n.zh-TW = "玩法拓展"
+group_i18n.en = "Gameplay Expansion"
+group_i18n.de = "Gameplay-Erweiterung"
+group_i18n.fr = "Extensions du gameplay"
+group_i18n.it = "Espansioni del gameplay"
+group_i18n.es-ES = "Ampliaciones de jugabilidad"
+group_i18n.ru = "Расширения игрового процесса"
+group_i18n.pl = "Rozszerzenia rozgrywki"
+group_i18n.pt-BR = "Expansões de jogabilidade"
+group_i18n.ko = "플레이 방식 확장"
+group_i18n.ja = "ゲームプレイ拡張"
+provider = "github"
+username = "CH3NGY2"
+repository = "Overcooked-2-SinglePlayerChoppingSpeed-releases"
+region = ""
+platform = ""
+
+# 下载方式
+download_mode = "release"
+
+# Release 参数
+channel = "all"
+max_release_count = 10
+
+# 版本资产规则
+asset_rules = [
+  { type = "regex", value = '^OC2SinglePlayerChoppingSpeed-v\d+\.\d+\.\d+\.zip$' },
+]
+
+# 本地 MOD 识别绑定
+plugin_guid = "com.ch3ngyz.plugin.overcooked2.singleplayerchoppingspeed"
+local_product_name = ""
+local_original_filename = "OC2SinglePlayerChoppingSpeed.dll"
+version_regex = ""
+
+# 安装目录
+install_target = "BepInEx/plugins"
+
+# 仓库备注
+note_i18n.zh-CN = """
+离线本地单人合作模式中，切换控制的两名厨师都使用正常切菜速度。
+《MOD 设置》中只有一个「启用」开关，默认开启，调整后从当前关卡下一刀生效。
+切菜速度改变时，当前食材的切菜进度会重置。
+"""
+note_i18n.zh-TW = """
+離線本機單人合作模式中，切換控制的兩名廚師都使用正常切菜速度。
+《MOD 設定》中只有一個「啟用」開關，預設開啟，調整後從目前關卡的下一刀生效。
+切菜速度改變時，目前食材的切菜進度會重設。
+"""
+note_i18n.en = """
+In offline local co-op with one player, both chefs you switch between use normal chopping speed.
+MOD Settings provides a single Enabled switch, on by default. Changes apply on the next chop in the current kitchen.
+When chopping speed changes, the current ingredient's chopping progress resets.
+"""
+note_i18n.de = """
+Im lokalen Offline-Koop mit einem Spieler hacken beide abwechselnd gesteuerten Köche mit normaler Geschwindigkeit.
+MOD Settings bietet einen einzigen Schalter zum Aktivieren, der standardmäßig eingeschaltet ist. Änderungen gelten ab dem nächsten Hackschritt in der aktuellen Küche.
+Bei einer Änderung der Hackgeschwindigkeit wird der Hackfortschritt der aktuellen Zutat zurückgesetzt.
+"""
+note_i18n.fr = """
+En coopération locale hors ligne avec un seul joueur, les deux chefs contrôlés à tour de rôle découpent à la vitesse normale.
+MOD Settings propose un seul interrupteur Activé, activé par défaut. Les changements prennent effet au prochain coup de couteau dans la cuisine actuelle.
+Lorsque la vitesse de découpe change, la progression de découpe de l'ingrédient en cours est réinitialisée.
+"""
+note_i18n.it = """
+Nella modalità cooperativa locale offline con un solo giocatore, entrambi i cuochi controllati a turno tagliano alla velocità normale.
+MOD Settings offre un unico interruttore Attivato, attivo per impostazione predefinita. Le modifiche si applicano dal taglio successivo nella cucina attuale.
+Quando cambia la velocità di taglio, l'avanzamento del taglio dell'ingrediente attuale viene azzerato.
+"""
+note_i18n.es-ES = """
+En el modo cooperativo local sin conexión con un solo jugador, los dos chefs que controlas por turnos cortan a velocidad normal.
+MOD Settings ofrece un único interruptor Activado, activado por defecto. Los cambios se aplican en el siguiente corte de la cocina actual.
+Al cambiar la velocidad de corte, se reinicia el progreso de corte del ingrediente actual.
+"""
+note_i18n.ru = """
+В локальном кооперативном режиме без сети для одного игрока оба повара, между которыми вы переключаетесь, нарезают с обычной скоростью.
+В MOD Settings есть один переключатель «Включено», включённый по умолчанию. Изменения применяются со следующего взмаха ножа в текущей кухне.
+При изменении скорости нарезки прогресс нарезки текущего ингредиента сбрасывается.
+"""
+note_i18n.pl = """
+W lokalnym trybie współpracy offline dla jednego gracza obaj naprzemiennie sterowani kucharze kroją ze zwykłą szybkością.
+MOD Settings udostępnia jeden przełącznik Włączone, domyślnie aktywny. Zmiany obowiązują od następnego cięcia w bieżącej kuchni.
+Zmiana szybkości krojenia zeruje postęp krojenia bieżącego składnika.
+"""
+note_i18n.pt-BR = """
+No modo cooperativo local offline com um jogador, os dois chefs controlados alternadamente cortam na velocidade normal.
+O MOD Settings oferece um único botão Ativado, ligado por padrão. As alterações entram em vigor no próximo corte na cozinha atual.
+Quando a velocidade de corte muda, o progresso de corte do ingrediente atual é reiniciado.
+"""
+note_i18n.ko = """
+오프라인 로컬 협동 모드에서 혼자 플레이할 때 번갈아 조작하는 두 셰프 모두 일반 속도로 재료를 썹니다.
+MOD 설정에는 기본으로 켜져 있는 사용 스위치 하나만 있습니다. 변경 사항은 현재 주방의 다음 썰기 동작부터 적용됩니다.
+썰기 속도가 바뀌면 현재 재료의 썰기 진행도가 초기화됩니다.
+"""
+note_i18n.ja = """
+オフラインのローカル協力モードを1人で遊ぶとき、切り替えて操作する2人のシェフが通常の速さで食材を切ります。
+MOD設定には、初期状態でオンの「有効」スイッチが1つあります。変更は現在のキッチンで次に切る動作から反映されます。
+切る速さが変わると、現在の食材を切る進行状況がリセットされます。
+"""
+
+# 依赖 MOD 设置
+[[mods.relations.default.rules]]
+kind = "requires"
+guid = "com.ch3ngyz.plugin.overcooked2.modsettings"
+version = ">=1.3.0"
+
+
+#---------------------------------------------------------------
+[[mods]]
+enabled = true
+# 仓库基本信息
 name_i18n.zh-CN = "厨师与DLC内容启用"
 name_i18n.zh-TW = "廚師與DLC內容啟用"
 name_i18n.en = "Chef & DLC Content Support"
