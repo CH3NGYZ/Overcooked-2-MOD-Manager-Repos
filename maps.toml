@@ -146,6 +146,26 @@ pl = "Źródło map WaitWind"
 pt-BR = "Fonte de mapas de WaitWind"
 
 [[map_sources]]
+id = "dandan-maps"
+mode = "release-tags"
+provider = "github"
+username = "dandan0804"
+repository = "dandan"
+[map_sources.nickname_i18n]
+zh-CN = "蛋蛋的地图源"
+zh-TW = "蛋蛋的地圖源"
+en = "Dandan's map source"
+ko = "Dandan의 지도 소스"
+ja = "蛋蛋のマップソース"
+de = "Kartenquelle von Dandan"
+fr = "Source de cartes de Dandan"
+it = "Fonte delle mappe di Dandan"
+es-ES = "Fuente de mapas de Dandan"
+ru = "Источник карт Dandan"
+pl = "Źródło map Dandan"
+pt-BR = "Fonte de mapas de Dandan"
+
+[[map_sources]]
 id = "maps-oc2-map-bundle"
 mode = "release-tags"
 provider = "gitcode"
