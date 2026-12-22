@@ -13,7 +13,7 @@
 | 依赖、兼容、插件目录冲突和普通文件冲突 | [关系写法一览](#声明依赖冲突和兼容) · [按路径声明普通文件冲突](#按路径声明普通文件冲突) |
 | 地图 Release 正文 | [逐关中英文名、依赖和冲突](examples/map-release-note.md) · [地图制作指南](docs/map-sources.md) |
 | 官方 MOD 永久换仓 | [跳过启动片头](mods/mods-azhe-others.toml#L838) |
-| 官方 MOD 地区切换 | [GitHub 国际条目](mods/mods-guojia99.toml#L3) · [Gitee 中国大陆条目](mods/mods-guojia99.toml#L625) · [附件摘要](mods/mods-guojia99.toml#L1247) |
+| 官方 MOD 地区切换 | [街机 MOD 双仓](mods/mods-azhe-hostutilities.toml) · [DIYLevel Web 前置多仓及附件摘要](mods/mods-guojia99.toml#L621) |
 
 使用示例时，按实际仓库、包名和插件身份填写字段。父源与相对路径引用的子源要一起发布。上面的示例文件独立于生产入口 [mods.toml](mods.toml) 和 [maps.toml](maps.toml)。
 
@@ -420,12 +420,9 @@ type = "regex"
 value = '^BepInEx\.ConfigurationManager_BepInEx5_v\d+\.\d+\.zip$'
 
 [[mods]]
-provider = "gitee"
-username = "ch3ngyz"
-repository = "Overcooked-2-HostUtilities-Stable-Releases"
 download_mode = "release"
-region = "cn"
 channel = "all"
+cross_region_for = "cn"
 install_target = "BepInEx/plugins"
 plugin_guid = "com.ch3ngyz.plugin.HostUtilities"
 local_product_name = "主机实用MOD (街机MOD)"
@@ -434,33 +431,41 @@ max_release_count = 10
 enabled = true
 
 name_i18n.zh-CN = "主机实用 MOD（街机 MOD）稳定版"
-name_i18n.zh-TW = "主機實用 MOD（街機 MOD）穩定版 - Gitee 頻道"
-name_i18n.en = "HostUtilities (Arcade MOD) Stable - Gitee"
-name_i18n.ko = "HostUtilities (아케이드 MOD) 안정 버전 - Gitee"
+name_i18n.zh-TW = "主機實用 MOD（街機 MOD）穩定版"
+name_i18n.en = "HostUtilities (Arcade MOD) Stable"
+name_i18n.ko = "HostUtilities (아케이드 MOD) 안정 버전"
 group_i18n.zh-CN = "主机实用 MOD 稳定版"
 group_i18n.zh-TW = "主機實用 MOD 穩定版"
 group_i18n.en = "HostUtilities Stable"
 group_i18n.ko = "HostUtilities 안정 버전"
 note_i18n.zh-CN = """
 提供主机身份下的成员管理、语音聊天、文字聊天、黑名单管理、延迟查看、跳关、重开等提升《胡闹厨房2》游戏体验的辅助功能。
-如果下载速度较慢或下载失败，也可以尝试 GitHub 渠道。
 """
 note_i18n.zh-TW = """
 提供主機身分下的成員管理、語音聊天、文字聊天、黑名單管理、延遲查看、跳關、重開等提升《胡鬧廚房2》遊戲體驗的輔助功能。
-如果下載速度較慢或下載失敗，也可以嘗試 GitHub 頻道。
 """
 note_i18n.en = """
 Provides player management as the host, voice chat, text chat, blacklist management, latency display, level skipping, restarting, and other features that enhance the Overcooked! 2 gaming experience.
-If the download is slow or fails, the GitHub channel can also be used.
 """
 note_i18n.ko = """
 호스트 권한을 통한 멤버 관리, 음성 채팅, 문자 채팅, 블랙리스트 관리, 지연 시간 확인, 스테이지 건너뛰기, 재시작 등 《Overcooked! 2》의 게임 경험을 향상시키는 다양한 보조 기능을 제공합니다.
-다운로드 속도가 느리거나 실패하면 GitHub 채널을 이용할 수도 있습니다.
 """
 
 [[mods.asset_rules]]
 type = "exact"
 value = "HostUtilities.zip"
+
+[[mods.repositories]]
+provider = "gitee"
+username = "ch3ngyz"
+repository = "Overcooked-2-HostUtilities-Stable"
+region = "cn"
+
+[[mods.repositories]]
+provider = "github"
+username = "CH3NGY2"
+repository = "Overcooked-2-HostUtilities-Stable"
+region = "global"
 ```
 
 可以参考 [仓库源入口](examples/mods-example.toml)和[街机 MOD 官方配置](mods/mods-azhe-hostutilities.toml)。`[[mods]]` 不需要手动填写 `id` 或 `source_id`，管理器会维护仓库标识和来源绑定；也可以直接复制软件导出的仓库条目，已有的 `source_id` 会被当前源的 ID 替换。
@@ -608,7 +613,7 @@ Mermaid 也可用于 README 和 Release 日志中的流程图、时序图、饼�
 
 更新新条目的仓库坐标，保留原插件的主 GUID，并填写实际 DLL 的识别信息。填写了 `version_regex` 时，已装 DLL 或旧清单所记录的 DLL 版本须匹配。旧发布线从配置移除、当前地区只有一个满足条件的新仓时，管理器可在更新或重装确认后接管旧安装清单。只有旧的单 DLL 清单时，可用清单里的文件名与 `local_original_filename` 核对身份。
 
-官方源可在新仓的 `[[mods]]` 条目中用 `replaces` 明确声明旧坐标。以「跳过启动片头」从 Gitee 迁到 GitHub 为例。
+官方源可在新仓的 `[[mods]]` 条目中用 `replaces` 明确声明旧坐标；使用多仓时写在接替的 `[[mods.repositories]]` 下。以「跳过启动片头」从 Gitee 迁到 GitHub 为例。
 
 ```toml
 provider = "github"
@@ -623,16 +628,11 @@ replaces = [{ provider = "gitee", username = "ch3ngyz", repository = "Overcooked
 
 ### 按地区配置同一个 MOD 的仓库
 
-和街机 MOD 一样，为每个地区写一条普通的 `[[mods]]`。两条记录使用同一个主插件 GUID、发布渠道和安装目录，各自填写实际的仓库坐标和资产匹配规则。DIYLevel Web 前置的两条记录都使用 `plugin_guid = "oc2.oc2diylevelruntimewloader"`，对应的主 DLL 是 `Loader.dll`。[完整 TOML 示例](mods/mods-guojia99.toml)
+同一发行线使用一条 `[[mods]]` 和多条 `[[mods.repositories]]`。主插件 GUID、名称、说明、安装位置等共用字段写在外层；每个仓库分别填写平台、所有者、仓库名和地区，也可覆盖资产规则等参数。稳定版和测试版应分开声明，见[街机 MOD 双仓配置](mods/mods-azhe-hostutilities.toml)。
 
-| `region` | `provider` | `username` | `repository` |
-| --- | --- | --- | --- |
-| `cn` | `gitee` | `ch3ngyz` | `Overcooked-2-DIYLevel-Runtime-WLoader` |
-| `global` | `github` | `guojia99` | `OC2DIYLevelRuntimeWLoader` |
+`region = "cn"` 表示中国大陆，`region = "global"` 表示国际。街机 MOD 在外层使用 `cross_region_for = "cn"`，没有已安装来源时，中国大陆默认 Gitee，也可手动切到 GitHub；国际只提供 GitHub。切换选项不会直接修改安装清单，换仓仍须选择版本并确认。通过校验的同版本包与现有文件一致时，可以只更新清单归属，保留文件与启停状态。旧的独立 `[[mods]]` 条目仍可读取，但不会合成一张卡。
 
-管理器按设置中的地区显示对应记录。同一个 MOD 可以由不同的账号在不同平台发布。包含地区续接适配的构建会在同一官方源中，按主插件 GUID、Release 渠道和安装目录配对两区各自唯一的可用条目。旧清单保存的平台、账号和仓库名用于核对原安装来自哪条发布线。已安装的用户切换地区后，可在目标仓库选择同版本并确认换仓。目标包通过校验且与本地清单、实际安装文件一致时，管理器只更新清单归属，保留文件和启停状态。这项改动晚于公开版 2.5.8。
-
-Gitee 条目使用 `[mods.release_asset_digests."<tag>"]` 记录 Release 附件的 SHA-256。键为 API 返回的附件全名。分卷包需要为每一卷分别填写摘要，包括最终的 `.zip`。管理器按构建内置的官方 WLoader 配置核对这些摘要。[分卷摘要示例](mods/mods-guojia99.toml#L1250)
+[DIYLevel Web 前置](mods/mods-guojia99.toml#L621)同样使用多仓，其 Gitee 附件摘要写在 `[mods.repositories.release_asset_digests."<tag>"]`。键为 API 返回的附件全名；分卷包须分别填写每一卷（包括最后的 `.zip`）。
 
 ## 声明依赖、冲突和兼容
 
