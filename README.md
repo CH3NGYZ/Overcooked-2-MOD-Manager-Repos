@@ -49,16 +49,16 @@ international = "github-public"
 
 ```toml
 network_plan.mainland = "github-mainland"
-network_plan.international = { id = "github-public", release = { race = false, max_parallelism = 1, download_threads = 8 } }
+network_plan.international = { id = "github-public", release = { race = false, max_parallelism = 1, download_threads = 16 } }
 ```
 
 API 计划可在 `[request_plans.api]` 中设置 `cache_seconds`，单位为秒；来源计划的局部 `api.cache_seconds` 覆盖按同一层级继承。该值只控制客户端缓存，不修改代理或 CDN 配置。成功响应若提供 `Age` 与有效缓存时长，客户端以计划 TTL 和 CDN 剩余 TTL 中较长的截止时间缓存；分页列表采用所有页面中最早的截止时间。未声明时兼容旧行为，默认 300 秒。当前内置 API 计划显式使用 60 秒。
 
-也可以写 `network_plan.international.release = { race = false, max_parallelism = 1, download_threads = 8 }`，继承当前计划的候选路由并覆盖这三项。原计划已经顺序下载时，可只覆盖 `download_threads`。未写的地区、策略和字段继续继承；显式写 `id` 则从该计划重新开始，不继承父源的局部覆盖。`route` 数组整体替换。代理只能引用受信清单中的 ID，源不能定义全局代理。
+也可以写 `network_plan.international.release = { race = false, max_parallelism = 1, download_threads = 16 }`，继承当前计划的候选路由并覆盖这三项。原计划已经顺序下载时，可只覆盖 `download_threads`。未写的地区、策略和字段继续继承；显式写 `id` 则从该计划重新开始，不继承父源的局部覆盖。`route` 数组整体替换。代理只能引用受信清单中的 ID，源不能定义全局代理。
 
 源条目不再声明顶层 `download_threads`。计划的 `release.download_threads`、`raw.download_threads` 指定每路同时下载的分片数上限（1–32），`max_parallelism` 指定同时下载同一文件的线路数上限（1–3）。顺序模式只允许 1 路；竞速模式下两者乘积不能超过 8。API 和头像不参与分片竞速。未知 ID、provider/type 不匹配、错误代理职责及非法并发组合会被拒绝。
 
-GitHub 公开 Release、Raw 默认不竞速：大陆按 EdgeOne → Cloudflare → GitHub 直连，国际按 GitHub 直连 → EdgeOne → Cloudflare；一条线路失败才尝试下一条。两地显式设 `download_threads = 8`。清雨青雪的 GitHub 社区地图源在大陆和国际都使用 `qingyuqingxue-map-proxy-only`；API、Release 和 Raw 统一按 EdgeOne → Cloudflare 回退，不走官方直连。小文件（不超过 1 MiB）或不支持 Range 的下载使用同一线路内的普通流式传输。
+GitHub 公开 Release、Raw 默认不竞速：大陆按 EdgeOne → Cloudflare → GitHub 直连，国际按 GitHub 直连 → EdgeOne → Cloudflare；一条线路失败才尝试下一条。两地显式设 `download_threads = 16`。清雨青雪的 GitHub 社区地图源在大陆和国际都使用 `qingyuqingxue-map-proxy-only`；API、Release 和 Raw 统一按 EdgeOne → Cloudflare 回退，不走官方直连。小文件（不超过 1 MiB）或不支持 Range 的下载使用同一线路内的普通流式传输。
 
 MOD 与地图 Release 支持经典分卷 ZIP：例如 `example_v1.z01`、`example_v1.z02`、`example_v1.zip` 必须上传在同一个 Release，安装规则仍匹配最后的 `.zip`。管理器按完整文件名去掉 `.zip` 后的名称精确查找分卷，要求从 `.z01` 连续编号（最多 `.z99`），拒绝缺号、重复和越界；没有匹配分卷时保持普通单文件下载。分卷 ZIP64 与 `.zip.001` 格式暂不支持。
 
