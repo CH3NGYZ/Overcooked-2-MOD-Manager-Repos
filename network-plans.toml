@@ -75,16 +75,31 @@ max_parallelism = 1
 cache_seconds = 60
 [request_plans.release]
 route = [
-    { kind = "proxy", id = "oc2gh-release-public-eo" }, # EdgeOne
-    { kind = "proxy", id = "oc2gh-release-public-cf" }, # Cloudflare
+    { kind = "proxy", id = "edgeone-gh-proxy-org" }, # 公益代理
+    { kind = "proxy", id = "cdn-gh-proxy-org" }, # 公益代理
+    { kind = "proxy", id = "gh-monlor" }, # 公益代理
+    { kind = "proxy", id = "ghfast" }, # 公益代理
+    { kind = "proxy", id = "gh-chjina" }, # 公益代理
+    { kind = "proxy", id = "gh-proxy-org" }, # 公益代理
+    { kind = "proxy", id = "cdn-crashmc" }, # 公益代理
+    { kind = "proxy", id = "github-ednovas" }, # 公益代理
+    { kind = "proxy", id = "xget" }, # 公益代理
+    { kind = "proxy", id = "oc2gh-release-public-eo" }, # 自有 EdgeOne 保底
+    { kind = "proxy", id = "oc2gh-release-public-cf" }, # 自有 Cloudflare 保底
     { kind = "direct" }
 ]
 download_threads = 16
 max_parallelism = 1
 [request_plans.raw]
 route = [
-    { kind = "proxy", id = "oc2gh-raw-eo" }, # EdgeOne
-    { kind = "proxy", id = "oc2gh-raw-cf" }, # Cloudflare
+    { kind = "proxy", id = "cdn-gh-proxy-raw" }, # 公益代理
+    { kind = "proxy", id = "hk-gh-proxy-raw" }, # 公益代理
+    { kind = "proxy", id = "gh-catmak-raw" }, # 公益代理
+    { kind = "proxy", id = "ghfast-raw" }, # 公益代理
+    { kind = "proxy", id = "fastly-jsdelivr" }, # 公益代理
+    { kind = "proxy", id = "g-blfrp-raw" }, # 公益代理
+    { kind = "proxy", id = "oc2gh-raw-eo" }, # 自有 EdgeOne 保底
+    { kind = "proxy", id = "oc2gh-raw-cf" }, # 自有 Cloudflare 保底
     { kind = "direct" }
 ]
 download_threads = 16
@@ -135,9 +150,9 @@ provider = "gitcode"
 access = "public"
 [request_plans.api]
 route = [
-    { kind = "official" },
     { kind = "proxy", id = "oc2gcapi-eo" },
     { kind = "proxy", id = "oc2gcapi-cf" },
+    { kind = "official" },
 ]
 max_parallelism = 1
 cache_seconds = 60
