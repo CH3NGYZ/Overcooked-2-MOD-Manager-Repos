@@ -21,9 +21,9 @@ template = "https://oc2gcapi.5882778.xyz/{url_path}"
 token_transport = "matching_platform_token"
 
 [[proxies]]
-id = "gcapi-public-eo"
+id = "gc-api-public-eo"
 description = "GitCode API Public EdgeOne"
-name = "gcapi-public-eo"
+name = "gc-api-public-eo"
 provider = "gitcode"
 intent = "api"
 access = "public"

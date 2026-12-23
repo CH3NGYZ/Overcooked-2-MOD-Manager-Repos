@@ -21,9 +21,9 @@ template = "https://oc2gtapi.5882778.xyz/{url_path}"
 token_transport = "matching_platform_token"
 
 [[proxies]]
-id = "gtapi-public-eo"
+id = "gt-api-public-eo"
 description = "Gitee API Public EdgeOne"
-name = "gtapi-public-eo"
+name = "gt-api-public-eo"
 provider = "gitee"
 intent = "api"
 access = "public"

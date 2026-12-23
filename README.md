@@ -25,11 +25,11 @@
 type = "mod"
 
 [network_plan]
-mainland = "github-mainland"
-international = "github-public"
+mainland = "github-cn"
+international = "github-global"
 ```
 
-地区键使用 `mainland`、`international`；`github-public` 中的 public 是计划名的一部分。未写的地区自动取默认表：GitHub 中国大陆使用 `github-mainland`，国际地区使用 `github-public`；Gitee、GitCode 两地区分别使用各自的 `gitee-public`、`gitcode-public`。
+地区键使用 `mainland`、`international`；`github-global` 中的 public 是计划名的一部分。未写的地区自动取默认表：GitHub 中国大陆使用 `github-cn`，国际地区使用 `github-global`；Gitee、GitCode 两地区分别使用各自的 `gitee-public`、`gitcode-public`。
 
 `default_plans` 和 `request_plans` 的 `type` 支持列表：相同策略可写 `type = ["mod", "map"]`，同时适用于 MOD 和地图。旧的 `type = "mod"` / `"map"` 单字符串仍可读取。源文档和具体仓库自身的 `type` 继续表示单一职责。
 
@@ -37,8 +37,8 @@ international = "github-public"
 [[default_plans]]
 type = ["mod", "map"]
 provider = "github"
-mainland = "github-mainland"
-international = "github-public"
+mainland = "github-cn"
+international = "github-global"
 ```
 
 当前三平台的公开 MOD/地图合用四份计划（GitHub 分大陆和国际）；清雨青雪地图的代理专用计划保持 `type = ["map"]` 并独立引用。以后某类仓库需要不同策略时，再建立对应类型的计划，并调整默认映射或源级引用。同 provider 的默认映射类型不能重叠，所引用计划必须支持映射中的全部类型；空列表、重复类型和未知类型会被拒绝。
@@ -48,8 +48,8 @@ international = "github-public"
 源、子源和具体仓库均可设置 `network_plan`；优先级为具体仓库、最近源/父源、默认表。地区值既可为字符串计划 ID，也可为对象。例如在一个 `[[mods]]` 条目内：
 
 ```toml
-network_plan.mainland = "github-mainland"
-network_plan.international = { id = "github-public", release = { race = false, max_parallelism = 1, download_threads = 16 } }
+network_plan.mainland = "github-cn"
+network_plan.international = { id = "github-global", release = { race = false, max_parallelism = 1, download_threads = 16 } }
 ```
 
 API 计划可在 `[request_plans.api]` 中设置 `cache_seconds`，单位为秒；来源计划的局部 `api.cache_seconds` 覆盖按同一层级继承。该值只控制客户端缓存，不修改代理或 CDN 配置。成功响应若提供 `Age` 与有效缓存时长，客户端以计划 TTL 和 CDN 剩余 TTL 中较长的截止时间缓存；分页列表采用所有页面中最早的截止时间。未声明时兼容旧行为，默认 300 秒。当前内置 API 计划显式使用 60 秒。

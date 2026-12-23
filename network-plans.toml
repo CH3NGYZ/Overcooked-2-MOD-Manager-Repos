@@ -3,8 +3,8 @@ schema_version = 1
 [[default_plans]]
 type = ["mod", "map"]
 provider = "github"
-mainland = "github-mainland"
-international = "github-public"
+mainland = "github-cn"
+international = "github-global"
 
 [[default_plans]]
 type = ["mod", "map"]
@@ -19,33 +19,35 @@ mainland = "gitcode-public"
 international = "gitcode-public"
 
 [[request_plans]]
-id = "github-public"
-aliases = ["github-public-mod", "github-public-map"]
+id = "github-global"
+aliases = ["github-global-mod", "github-global-map"]
 type = ["mod", "map"]
 provider = "github"
 access = "public"
 [request_plans.api]
 route = [
     { kind = "official" },
-    { kind = "proxy", id = "ghapi-public-eo" },
-    # { kind = "proxy", id = "oc2ghapi-eo" },
-    # { kind = "proxy", id = "oc2ghapi-cf" },
+    { kind = "proxy", id = "gh-api-public-eo" }, # 自有
+    # { kind = "proxy", id = "oc2ghapi-cf" }, # 自有
+    # { kind = "proxy", id = "oc2ghapi-eo" }, # 自有
 ]
 max_parallelism = 1
 cache_seconds = 60
 [request_plans.release]
 route = [
     { kind = "direct" },
-    { kind = "proxy", id = "oc2gh-release-eo" },
-    # { kind = "proxy", id = "oc2gh-release-cf" },
+    { kind = "proxy", id = "gh-release-public-eo" }, # 自有
+    # { kind = "proxy", id = "oc2gh-release-eo" }, # 自有
+    # { kind = "proxy", id = "oc2gh-release-cf" }, # 自有
 ]
 download_threads = 8
 max_parallelism = 1
 [request_plans.raw]
 route = [
     { kind = "direct" },
-    { kind = "proxy", id = "oc2gh-raw-eo" },
-    # { kind = "proxy", id = "oc2gh-raw-cf" },
+    { kind = "proxy", id = "gh-raw-public-eo" }, # 自有
+    # { kind = "proxy", id = "oc2gh-raw-eo" }, # 自有
+    # { kind = "proxy", id = "oc2gh-raw-cf" }, # 自有
 ]
 download_threads = 8
 max_parallelism = 1
@@ -58,52 +60,52 @@ route = [
     { kind = "proxy", id = "ghp-keleyaa-avatar" },
     { kind = "proxy", id = "cdn-crashmc-avatar" },
 ]
-max_parallelism = 3
+max_parallelism = 5
 
 [[request_plans]]
-id = "github-mainland"
-aliases = ["github-mainland-mod", "github-mainland-map"]
+id = "github-cn"
+aliases = ["github-cn-mod", "github-cn-map"]
 type = ["mod", "map"]
 provider = "github"
 access = "public"
 [request_plans.api]
 route = [
     { kind = "official" },
-    { kind = "proxy", id = "ghapi-public-eo" },
-    # { kind = "proxy", id = "oc2ghapi-eo" },
-    # { kind = "proxy", id = "oc2ghapi-cf" },
+    { kind = "proxy", id = "gh-api-public-eo" }, # 自有
+    # { kind = "proxy", id = "oc2ghapi-eo" }, # 自有
+    # { kind = "proxy", id = "oc2ghapi-cf" }, # 自有
 ]
 max_parallelism = 1
 cache_seconds = 60
 [request_plans.release]
 route = [
-    { kind = "proxy", id = "edgeone-gh-proxy-org" }, # 公益代理
-    { kind = "proxy", id = "cdn-gh-proxy-org" }, # 公益代理
-    { kind = "proxy", id = "gh-monlor" }, # 公益代理
-    { kind = "proxy", id = "ghfast" }, # 公益代理
-    { kind = "proxy", id = "gh-chjina" }, # 公益代理
-    { kind = "proxy", id = "gh-proxy-org" }, # 公益代理
-    { kind = "proxy", id = "cdn-crashmc" }, # 公益代理
-    { kind = "proxy", id = "github-ednovas" }, # 公益代理
-    { kind = "proxy", id = "xget" }, # 公益代理
-    { kind = "proxy", id = "gh-release-public-eo" }, # 自有 EdgeOne 直连 Github 保底
-    # { kind = "proxy", id = "oc2gh-release-public-eo" }, # 自有 EdgeOne 保底
-    # { kind = "proxy", id = "oc2gh-release-public-cf" }, # 自有 Cloudflare 保底
+    { kind = "proxy", id = "edgeone-gh-proxy-org" },
+    { kind = "proxy", id = "cdn-gh-proxy-org" },
+    { kind = "proxy", id = "gh-monlor" },
+    { kind = "proxy", id = "ghfast" },
+    { kind = "proxy", id = "gh-chjina" },
+    { kind = "proxy", id = "gh-proxy-org" },
+    { kind = "proxy", id = "cdn-crashmc" },
+    { kind = "proxy", id = "github-ednovas" },
+    { kind = "proxy", id = "xget" },
+    { kind = "proxy", id = "gh-release-public-eo" }, # 自有
+    # { kind = "proxy", id = "oc2gh-release-public-eo" }, # 自有
+    # { kind = "proxy", id = "oc2gh-release-public-cf" }, # 自有
     { kind = "direct" }
 ]
 download_threads = 8
 max_parallelism = 1
 [request_plans.raw]
 route = [
-    { kind = "proxy", id = "cdn-gh-proxy-raw" }, # 公益代理
-    { kind = "proxy", id = "hk-gh-proxy-raw" }, # 公益代理
-    { kind = "proxy", id = "gh-catmak-raw" }, # 公益代理
-    { kind = "proxy", id = "ghfast-raw" }, # 公益代理
-    { kind = "proxy", id = "fastly-jsdelivr" }, # 公益代理
-    { kind = "proxy", id = "g-blfrp-raw" }, # 公益代理
-    { kind = "proxy", id = "gh-raw-public-eo" }, # 自有 EdgeOne 直连 Github 保底
-    # { kind = "proxy", id = "oc2gh-raw-eo" }, # 自有 EdgeOne 保底
-    # { kind = "proxy", id = "oc2gh-raw-cf" }, # 自有 Cloudflare 保底
+    { kind = "proxy", id = "cdn-gh-proxy-raw" },
+    { kind = "proxy", id = "hk-gh-proxy-raw" },
+    { kind = "proxy", id = "gh-catmak-raw" },
+    { kind = "proxy", id = "ghfast-raw" },
+    { kind = "proxy", id = "fastly-jsdelivr" },
+    { kind = "proxy", id = "g-blfrp-raw" },
+    { kind = "proxy", id = "gh-raw-public-eo" }, # 自有
+    # { kind = "proxy", id = "oc2gh-raw-eo" }, # 自有
+    # { kind = "proxy", id = "oc2gh-raw-cf" }, # 自有
     { kind = "direct" }
 ]
 download_threads = 8
@@ -117,7 +119,7 @@ route = [
     { kind = "proxy", id = "ghp-keleyaa-avatar" },
     { kind = "proxy", id = "cdn-crashmc-avatar" },
 ]
-max_parallelism = 3
+max_parallelism = 5
 
 [[request_plans]]
 id = "gitee-public"
@@ -128,9 +130,9 @@ access = "public"
 [request_plans.api]
 route = [
     { kind = "official" },
-    { kind = "proxy", id = "gtapi-public-eo" },
-    # { kind = "proxy", id = "oc2gtapi-eo" },
-    # { kind = "proxy", id = "oc2gtapi-cf" },
+    { kind = "proxy", id = "gt-api-public-eo" }, # 自有
+    # { kind = "proxy", id = "oc2gtapi-eo" }, # 自有
+    # { kind = "proxy", id = "oc2gtapi-cf" }, # 自有
 ]
 max_parallelism = 1
 cache_seconds = 60
@@ -157,9 +159,9 @@ access = "public"
 route = [
     { kind = "webapi" },
     { kind = "official" },
-    { kind = "proxy", id = "gcapi-public-eo" },
-    # { kind = "proxy", id = "oc2gcapi-eo" },
-    # { kind = "proxy", id = "oc2gcapi-cf" },
+    { kind = "proxy", id = "gc-api-public-eo" }, # 自有
+    # { kind = "proxy", id = "oc2gcapi-eo" }, # 自有
+    # { kind = "proxy", id = "oc2gcapi-cf" }, # 自有
 ]
 max_parallelism = 1
 cache_seconds = 60
@@ -184,23 +186,25 @@ access = "public"
 [request_plans.api]
 route = [
     { kind = "official" },
-    { kind = "proxy", id = "ghapi-public-eo" },
-    # { kind = "proxy", id = "oc2ghapi-cf" },
-    # { kind = "proxy", id = "oc2ghapi-eo" },
+    { kind = "proxy", id = "gh-api-public-eo" }, # 自有
+    # { kind = "proxy", id = "oc2ghapi-cf" }, # 自有
+    # { kind = "proxy", id = "oc2ghapi-eo" }, # 自有
 ]
 max_parallelism = 1
 cache_seconds = 60
 [request_plans.release]
 route = [
-    { kind = "proxy", id = "oc2gh-release-eo" },
-    # { kind = "proxy", id = "oc2gh-release-cf" },
+    { kind = "proxy", id = "gh-release-public-eo" }, # 自有
+    # { kind = "proxy", id = "oc2gh-release-eo" }, # 自有
+    # { kind = "proxy", id = "oc2gh-release-cf" }, # 自有
 ]
 download_threads = 8
 max_parallelism = 1
 [request_plans.raw]
 route = [
-    { kind = "proxy", id = "oc2gh-raw-eo" },
-    # { kind = "proxy", id = "oc2gh-raw-cf" },
+    { kind = "proxy", id = "gh-raw-public-eo" }, # 自有
+    # { kind = "proxy", id = "oc2gh-raw-eo" }, # 自有
+    # { kind = "proxy", id = "oc2gh-raw-cf" }, # 自有
 ]
 download_threads = 8
 max_parallelism = 1
@@ -213,4 +217,4 @@ route = [
     { kind = "proxy", id = "ghp-keleyaa-avatar" },
     { kind = "proxy", id = "cdn-crashmc-avatar" },
 ]
-max_parallelism = 3
+max_parallelism = 5
