@@ -19,3 +19,13 @@ intent = "api"
 access = "public"
 template = "https://oc2ghapi.5882778.xyz/{url_path}"
 token_transport = "matching_platform_token"
+
+[[proxies]]
+id = "ghapi-public-eo"
+description = "GitHub API Public EdgeOne"
+name = "ghapi-public-eo"
+provider = "github"
+intent = "api"
+access = "public"
+template = "https://ghapi.5882778.xyz/{url_path}"
+token_transport = "matching_platform_token"

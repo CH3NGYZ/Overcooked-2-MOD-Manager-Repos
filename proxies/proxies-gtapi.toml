@@ -19,3 +19,13 @@ intent = "api"
 access = "public"
 template = "https://oc2gtapi.5882778.xyz/{url_path}"
 token_transport = "matching_platform_token"
+
+[[proxies]]
+id = "gtapi-public-eo"
+description = "Gitee API Public EdgeOne"
+name = "gtapi-public-eo"
+provider = "gitee"
+intent = "api"
+access = "public"
+template = "https://gtapi.5882778.xyz/{url_path}"
+token_transport = "matching_platform_token"

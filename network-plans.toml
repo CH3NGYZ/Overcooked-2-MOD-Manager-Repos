@@ -27,6 +27,7 @@ access = "public"
 [request_plans.api]
 route = [
     { kind = "official" },
+    { kind = "proxy", id = "ghapi-public-eo" },
     { kind = "proxy", id = "oc2ghapi-eo" },
     { kind = "proxy", id = "oc2ghapi-cf" },
 ]
@@ -68,6 +69,7 @@ access = "public"
 [request_plans.api]
 route = [
     { kind = "official" },
+    { kind = "proxy", id = "ghapi-public-eo" },
     { kind = "proxy", id = "oc2ghapi-eo" },
     { kind = "proxy", id = "oc2ghapi-cf" },
 ]
@@ -124,6 +126,7 @@ access = "public"
 [request_plans.api]
 route = [
     { kind = "official" },
+    { kind = "proxy", id = "gtapi-public-eo" },
     { kind = "proxy", id = "oc2gtapi-eo" },
     { kind = "proxy", id = "oc2gtapi-cf" },
 ]
@@ -150,9 +153,10 @@ provider = "gitcode"
 access = "public"
 [request_plans.api]
 route = [
+    { kind = "official" },
+    { kind = "proxy", id = "gcapi-public-eo" },
     { kind = "proxy", id = "oc2gcapi-eo" },
     { kind = "proxy", id = "oc2gcapi-cf" },
-    { kind = "official" },
 ]
 max_parallelism = 1
 cache_seconds = 60
@@ -176,8 +180,8 @@ provider = "github"
 access = "public"
 [request_plans.api]
 route = [
-    { kind = "proxy", id = "oc2ghapi-eo" },
     { kind = "proxy", id = "oc2ghapi-cf" },
+    { kind = "proxy", id = "oc2ghapi-eo" },
 ]
 max_parallelism = 1
 cache_seconds = 60
