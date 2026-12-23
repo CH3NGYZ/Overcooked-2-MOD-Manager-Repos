@@ -39,7 +39,7 @@ route = [
     { kind = "proxy", id = "oc2gh-release-eo" },
     # { kind = "proxy", id = "oc2gh-release-cf" },
 ]
-download_threads = 16
+download_threads = 8
 max_parallelism = 1
 [request_plans.raw]
 route = [
@@ -47,7 +47,7 @@ route = [
     { kind = "proxy", id = "oc2gh-raw-eo" },
     # { kind = "proxy", id = "oc2gh-raw-cf" },
 ]
-download_threads = 16
+download_threads = 8
 max_parallelism = 1
 [request_plans.avatars]
 url_template = "https://github.com/{owner}.png"
@@ -91,7 +91,7 @@ route = [
     # { kind = "proxy", id = "oc2gh-release-public-cf" }, # 自有 Cloudflare 保底
     { kind = "direct" }
 ]
-download_threads = 16
+download_threads = 8
 max_parallelism = 1
 [request_plans.raw]
 route = [
@@ -106,7 +106,7 @@ route = [
     # { kind = "proxy", id = "oc2gh-raw-cf" }, # 自有 Cloudflare 保底
     { kind = "direct" }
 ]
-download_threads = 16
+download_threads = 8
 max_parallelism = 1
 [request_plans.avatars]
 url_template = "https://github.com/{owner}.png"
@@ -194,14 +194,14 @@ route = [
     { kind = "proxy", id = "oc2gh-release-eo" },
     # { kind = "proxy", id = "oc2gh-release-cf" },
 ]
-download_threads = 16
+download_threads = 8
 max_parallelism = 1
 [request_plans.raw]
 route = [
     { kind = "proxy", id = "oc2gh-raw-eo" },
     # { kind = "proxy", id = "oc2gh-raw-cf" },
 ]
-download_threads = 16
+download_threads = 8
 max_parallelism = 1
 [request_plans.avatars]
 url_template = "https://github.com/{owner}.png"
