@@ -82,3 +82,13 @@ intent = "raw"
 access = "public"
 template = "https://oc2gh.5882778.xyz/{url_path}"
 token_transport = "none"
+
+[[proxies]]
+id = "gh-raw-public-eo"
+description = "GitHub Raw Public EdgeOne"
+name = "gh-raw-public-eo"
+provider = "github"
+intent = "raw"
+access = "public"
+template = "https://gh.5882778.xyz/{url_path}"
+token_transport = "none"
