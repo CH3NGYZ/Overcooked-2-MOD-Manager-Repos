@@ -155,6 +155,7 @@ provider = "gitcode"
 access = "public"
 [request_plans.api]
 route = [
+    { kind = "webapi" },
     { kind = "official" },
     { kind = "proxy", id = "gcapi-public-eo" },
     # { kind = "proxy", id = "oc2gcapi-eo" },
