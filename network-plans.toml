@@ -27,27 +27,21 @@ access = "public"
 [request_plans.api]
 route = [
     { kind = "official" },
-    { kind = "proxy", id = "gh-api-public-eo" }, # 自有
-    # { kind = "proxy", id = "oc2ghapi-cf" }, # 自有
-    # { kind = "proxy", id = "oc2ghapi-eo" }, # 自有
+    { kind = "proxy", id = "gh-api-public-eo-cf" }, # 自有
 ]
 max_parallelism = 1
 cache_seconds = 60
 [request_plans.release]
 route = [
     { kind = "direct" },
-    { kind = "proxy", id = "gh-release-public-eo" }, # 自有
-    # { kind = "proxy", id = "oc2gh-release-eo" }, # 自有
-    # { kind = "proxy", id = "oc2gh-release-cf" }, # 自有
+    { kind = "proxy", id = "gh-release-public-eo-cf" }, # 自有
 ]
 download_threads = 16
 max_parallelism = 1
 [request_plans.raw]
 route = [
     { kind = "direct" },
-    { kind = "proxy", id = "gh-raw-public-eo" }, # 自有
-    # { kind = "proxy", id = "oc2gh-raw-eo" }, # 自有
-    # { kind = "proxy", id = "oc2gh-raw-cf" }, # 自有
+    { kind = "proxy", id = "gh-raw-public-eo-cf" }, # 自有
 ]
 download_threads = 16
 max_parallelism = 1
@@ -71,9 +65,7 @@ access = "public"
 [request_plans.api]
 route = [
     { kind = "official" },
-    { kind = "proxy", id = "gh-api-public-eo" }, # 自有
-    # { kind = "proxy", id = "oc2ghapi-eo" }, # 自有
-    # { kind = "proxy", id = "oc2ghapi-cf" }, # 自有
+    { kind = "proxy", id = "gh-api-public-eo-cf" }, # 自有
 ]
 max_parallelism = 1
 cache_seconds = 60
@@ -88,9 +80,7 @@ route = [
     { kind = "proxy", id = "cdn-crashmc" },
     { kind = "proxy", id = "github-ednovas" },
     { kind = "proxy", id = "xget" },
-    { kind = "proxy", id = "gh-release-public-eo" }, # 自有
-    # { kind = "proxy", id = "oc2gh-release-public-eo" }, # 自有
-    # { kind = "proxy", id = "oc2gh-release-public-cf" }, # 自有
+    { kind = "proxy", id = "gh-release-public-eo-cf" }, # 自有
     { kind = "direct" },
 ]
 download_threads = 16
@@ -103,9 +93,7 @@ route = [
     { kind = "proxy", id = "ghfast-raw" },
     { kind = "proxy", id = "fastly-jsdelivr" },
     { kind = "proxy", id = "g-blfrp-raw" },
-    { kind = "proxy", id = "gh-raw-public-eo" }, # 自有
-    # { kind = "proxy", id = "oc2gh-raw-eo" }, # 自有
-    # { kind = "proxy", id = "oc2gh-raw-cf" }, # 自有
+    { kind = "proxy", id = "gh-raw-public-eo-cf" }, # 自有
     { kind = "direct" },
 ]
 download_threads = 16
@@ -130,9 +118,7 @@ access = "public"
 [request_plans.api]
 route = [
     { kind = "official" },
-    { kind = "proxy", id = "gt-api-public-eo" }, # 自有
-    # { kind = "proxy", id = "oc2gtapi-eo" }, # 自有
-    # { kind = "proxy", id = "oc2gtapi-cf" }, # 自有
+    { kind = "proxy", id = "gt-api-public-eo-cf" }, # 自有
 ]
 max_parallelism = 1
 cache_seconds = 60
@@ -159,9 +145,7 @@ access = "public"
 route = [
     { kind = "webapi" },
     { kind = "official" },
-    { kind = "proxy", id = "gc-api-public-eo" }, # 自有
-    # { kind = "proxy", id = "oc2gcapi-eo" }, # 自有
-    # { kind = "proxy", id = "oc2gcapi-cf" }, # 自有
+    { kind = "proxy", id = "gc-api-public-eo-cf" }, # 自有
 ]
 max_parallelism = 1
 cache_seconds = 60
@@ -186,27 +170,21 @@ access = "public"
 [request_plans.api]
 route = [
     { kind = "official" },
-    { kind = "proxy", id = "gh-api-public-eo" }, # 自有
-    # { kind = "proxy", id = "oc2ghapi-cf" }, # 自有
-    # { kind = "proxy", id = "oc2ghapi-eo" }, # 自有
+    { kind = "proxy", id = "gh-api-public-eo-cf" }, # 自有
 ]
 max_parallelism = 1
 cache_seconds = 60
 [request_plans.release]
 route = [
-    { kind = "proxy", id = "v6-gh-proxy-org" },
-    { kind = "proxy", id = "gh-release-public-eo" }, # 自有
-    # { kind = "proxy", id = "oc2gh-release-eo" }, # 自有
-    # { kind = "proxy", id = "oc2gh-release-cf" }, # 自有
+    { kind = "direct" },
+    { kind = "proxy", id = "gh-release-public-eo-cf" }, # 自有
 ]
 download_threads = 16
 max_parallelism = 1
 [request_plans.raw]
 route = [
-    { kind = "proxy", id = "v6-gh-proxy-raw" },
-    { kind = "proxy", id = "gh-raw-public-eo" }, # 自有
-    # { kind = "proxy", id = "oc2gh-raw-eo" }, # 自有
-    # { kind = "proxy", id = "oc2gh-raw-cf" }, # 自有
+    { kind = "direct" },
+    { kind = "proxy", id = "gh-raw-public-eo-cf" }, # 自有
 ]
 download_threads = 16
 max_parallelism = 1

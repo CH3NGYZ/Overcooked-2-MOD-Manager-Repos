@@ -1,31 +1,11 @@
 schema_version = 1
 
 [[proxies]]
-id = "oc2gcapi-cf"
-description = "GitCode API Cloudflare"
-name = "oc2gcapi-cf"
+id = "gc-api-public-eo-cf"
+description = "GitCode API Public EdgeOne Cloufalre"
+name = "gc-api-public-eo-cf"
 provider = "gitcode"
 intent = "api"
 access = "public"
-template = "https://oc2gcapi.ch3ng.top/{url_path}"
-token_transport = "matching_platform_token"
-
-[[proxies]]
-id = "oc2gcapi-eo"
-description = "GitCode API EdgeOne"
-name = "oc2gcapi-eo"
-provider = "gitcode"
-intent = "api"
-access = "public"
-template = "https://oc2gcapi.5882778.xyz/{url_path}"
-token_transport = "matching_platform_token"
-
-[[proxies]]
-id = "gc-api-public-eo"
-description = "GitCode API Public EdgeOne"
-name = "gc-api-public-eo"
-provider = "gitcode"
-intent = "api"
-access = "public"
-template = "https://gcapi.5882778.xyz/{url_path}"
+template = "https://gcapi.ch3ng.top/{url_path}"
 token_transport = "matching_platform_token"

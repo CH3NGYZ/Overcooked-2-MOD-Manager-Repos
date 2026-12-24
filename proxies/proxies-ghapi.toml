@@ -1,31 +1,11 @@
 schema_version = 1
 
 [[proxies]]
-id = "oc2ghapi-cf"
-description = "GitHub API Cloudflare"
-name = "oc2ghapi-cf"
+id = "gh-api-public-eo-cf"
+description = "GitHub API Public EdgeOne Cloufalre"
+name = "gh-api-public-eo-cf"
 provider = "github"
 intent = "api"
 access = "public"
-template = "https://oc2ghapi.ch3ng.top/{url_path}"
-token_transport = "matching_platform_token"
-
-[[proxies]]
-id = "oc2ghapi-eo"
-description = "GitHub API EdgeOne"
-name = "oc2ghapi-eo"
-provider = "github"
-intent = "api"
-access = "public"
-template = "https://oc2ghapi.5882778.xyz/{url_path}"
-token_transport = "matching_platform_token"
-
-[[proxies]]
-id = "gh-api-public-eo"
-description = "GitHub API Public EdgeOne"
-name = "gh-api-public-eo"
-provider = "github"
-intent = "api"
-access = "public"
-template = "https://ghapi.5882778.xyz/{url_path}"
+template = "https://ghapi.ch3ng.top/{url_path}"
 token_transport = "matching_platform_token"
