@@ -2,7 +2,7 @@ schema_version = 1
 
 [cloudflare_preferred_ip]
 regions = ["cn"]
-download_url = "https://speed.cloudflare.com/__down?measId=2127181477513204&bytes=25000000"
+download_url = "https://gh-proxy.com/__speedtest/download?size=26214400"
 preferred_domains = [
     "azhe.cloudflare.182682.xyz",
     "bestcf.top",
