@@ -144,3 +144,10 @@ intent = "release"
 access = "public"
 template = "https://gh.ch3ng.top/{url_path}"
 token_transport = "none"
+preferred_domains = [
+    "cfip.xxxxxxxx.tk",
+    "bestcf.onecf.eu.org",
+    "cf.zhetengsha.eu.org",
+    "acjp2.cloudflarest.link",
+    "achk.cloudflarest.link",
+]

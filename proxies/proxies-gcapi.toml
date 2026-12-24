@@ -9,3 +9,10 @@ intent = "api"
 access = "public"
 template = "https://gcapi.ch3ng.top/{url_path}"
 token_transport = "matching_platform_token"
+preferred_domains = [
+    "cfip.xxxxxxxx.tk",
+    "bestcf.onecf.eu.org",
+    "cf.zhetengsha.eu.org",
+    "acjp2.cloudflarest.link",
+    "achk.cloudflarest.link",
+]
