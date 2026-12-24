@@ -1,6 +1,7 @@
 schema_version = 1
 
 [cloudflare_preferred_ip]
+regions = ["cn"]
 download_url = "https://speed.cloudflare.com/__down?bytes=20971520"
 preferred_domains = [
     "azhe.cloudflare.182682.xyz",

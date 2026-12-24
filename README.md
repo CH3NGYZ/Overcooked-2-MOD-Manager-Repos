@@ -899,6 +899,8 @@ Cloudflare、EdgeOne 与其他官方来源使用同一源码包格式。官方�
 
 `proxies.toml` 的 `[cloudflare_preferred_ip]` 为 API、Release 和 Raw 提供共享的 `download_url`（HTTPS 测速样本）和 `preferred_domains`（用于解析候选 IP）。只有代理条目显式设置 `use_cloudflare_preferred_ip = true` 才使用这份排名；不按域名或线路类型自动启用。
 
+`regions = ["cn"]` 只在中国大陆测速；国际地区（`global`）不测速、不等测速门禁，代理照常用普通 DNS。也可用 `["cn", "global"]` 启用两地，或用空数组 `[]` 全部关闭；旧配置省略该字段时不限制地区。
+
 测速请求使用 `download_url` 自己的主机名，业务请求使用各自代理的主机名；两者都只替换连接 IP，不改变 URL、主机名或 TLS 证书校验。测速结果仅用于估计 Cloudflare 边缘连接速度，不代表任何一条 API、Release 或 Raw 线路的实际速度。配置样本不代表已获得自动调用授权，也不保证样本持续可用。
 
 旧客户端无法解析这些新字段；在支持此格式的客户端完成部署前，不得将此配置发布到共享数据源。
