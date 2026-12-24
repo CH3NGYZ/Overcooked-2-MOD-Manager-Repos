@@ -10,9 +10,9 @@ access = "public"
 template = "https://gtapi.ch3ng.top/{url_path}"
 token_transport = "matching_platform_token"
 preferred_domains = [
-    "cfip.xxxxxxxx.tk",
-    "bestcf.onecf.eu.org",
-    "cf.zhetengsha.eu.org",
-    "acjp2.cloudflarest.link",
-    "achk.cloudflarest.link",
+    "azhe.cloudflare.182682.xyz",
+    "azhe.cf.licdn.top",
+    "cdn.2020111.xyz",
+    "115155.xyz",
+    "cfip.cfcdn.vip",
 ]
