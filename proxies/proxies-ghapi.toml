@@ -9,11 +9,4 @@ intent = "api"
 access = "public"
 template = "https://ghapi.ch3ng.top/{url_path}"
 token_transport = "matching_platform_token"
-preferred_domains = [
-    "azhe.cloudflare.182682.xyz",
-    "bestcf.top",
-    "cdn.2020111.xyz",
-    "115155.xyz",
-    "cfip.cfcdn.vip",
-    "speed.marisalnc.com",
-]
+use_cloudflare_preferred_ip = true

@@ -81,11 +81,4 @@ intent = "raw"
 access = "public"
 template = "https://gh.ch3ng.top/{url_path}"
 token_transport = "none"
-preferred_domains = [
-    "azhe.cloudflare.182682.xyz",
-    "bestcf.top",
-    "cdn.2020111.xyz",
-    "115155.xyz",
-    "cfip.cfcdn.vip",
-    "speed.marisalnc.com",
-]
+use_cloudflare_preferred_ip = true

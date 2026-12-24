@@ -1,8 +1,15 @@
 schema_version = 1
 
-release_benchmark_url = "https://github.com/guojia99/OC2DIYLevelRuntimeWLoader/releases/download/v4.2.0/Web._v4.2.0_20261203.zip"
-api_benchmark_url = "https://github.com/repos/CH3NGY2/Overcooked-2-ModSettings/releases?per_page=50&page=1&direction=desc&sort=created"
-raw_benchmark_url = "https://github.com/gua248/Overcooked2-LevelEditor/raw/refs/heads/main/Assets/Plugins/GalaxyCSharp.dll"
+[cloudflare_preferred_ip]
+download_url = "https://speed.cloudflare.com/__down?bytes=1048576"
+preferred_domains = [
+    "azhe.cloudflare.182682.xyz",
+    "bestcf.top",
+    "cdn.2020111.xyz",
+    "115155.xyz",
+    "cfip.cfcdn.vip",
+    "speed.marisalnc.com",
+]
 
 [[proxy_sources]]
 id = "release"

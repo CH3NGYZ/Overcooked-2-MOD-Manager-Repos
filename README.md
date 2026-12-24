@@ -895,6 +895,14 @@ Cloudflare、EdgeOne 与其他官方来源使用同一源码包格式。官方�
 
 社区自动发现目前暂停，GitHub/Gitee/GitCode 都只使用 TOML 声明的仓库；旧发现数据保留但不展示、不参与刷新。TOML 中明确声明的社区维护仓库仍然可用。
 
+### Cloudflare 代理优选 IP
+
+`proxies.toml` 的 `[cloudflare_preferred_ip]` 为 API、Release 和 Raw 提供共享的 `download_url`（HTTPS 测速样本）和 `preferred_domains`（用于解析候选 IP）。只有代理条目显式设置 `use_cloudflare_preferred_ip = true` 才使用这份排名；不按域名或线路类型自动启用。
+
+测速请求使用 `download_url` 自己的主机名，业务请求使用各自代理的主机名；两者都只替换连接 IP，不改变 URL、主机名或 TLS 证书校验。测速结果仅用于估计 Cloudflare 边缘连接速度，不代表任何一条 API、Release 或 Raw 线路的实际速度。配置样本不代表已获得自动调用授权，也不保证样本持续可用。
+
+旧客户端无法解析这些新字段；在支持此格式的客户端完成部署前，不得将此配置发布到共享数据源。
+
 ## 在管理器中添加仓库源
 
 1. 将 `.toml` 或 `.oc2repo.toml` 文件上传到一个稳定的公开地址。
