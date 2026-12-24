@@ -19,6 +19,15 @@ template = "https://hk.gh-proxy.org/{url}"
 token_transport = "none"
 
 [[proxies]]
+id = "v6-gh-proxy-raw"
+name = "v6.gh-proxy.org"
+provider = "github"
+intent = "raw"
+access = "public"
+template = "https://v6.gh-proxy.org/{url}"
+token_transport = "none"
+
+[[proxies]]
 id = "ghfast-raw"
 name = "ghfast.top"
 provider = "github"

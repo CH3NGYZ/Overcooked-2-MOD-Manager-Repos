@@ -19,6 +19,15 @@ template = "https://cdn.gh-proxy.org/{url}"
 token_transport = "none"
 
 [[proxies]]
+id = "v6-gh-proxy-org"
+name = "v6.gh-proxy.org"
+provider = "github"
+intent = "release"
+access = "public"
+template = "https://v6.gh-proxy.org/{url}"
+token_transport = "none"
+
+[[proxies]]
 id = "ghp-keleyaa"
 name = "ghp.keleyaa.com"
 provider = "github"

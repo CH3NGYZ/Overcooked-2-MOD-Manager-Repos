@@ -91,7 +91,7 @@ route = [
     { kind = "proxy", id = "gh-release-public-eo" }, # 自有
     # { kind = "proxy", id = "oc2gh-release-public-eo" }, # 自有
     # { kind = "proxy", id = "oc2gh-release-public-cf" }, # 自有
-    { kind = "direct" }
+    { kind = "direct" },
 ]
 download_threads = 16
 max_parallelism = 1
@@ -106,7 +106,7 @@ route = [
     { kind = "proxy", id = "gh-raw-public-eo" }, # 自有
     # { kind = "proxy", id = "oc2gh-raw-eo" }, # 自有
     # { kind = "proxy", id = "oc2gh-raw-cf" }, # 自有
-    { kind = "direct" }
+    { kind = "direct" },
 ]
 download_threads = 16
 max_parallelism = 1
@@ -194,6 +194,7 @@ max_parallelism = 1
 cache_seconds = 60
 [request_plans.release]
 route = [
+    { kind = "proxy", id = "v6-gh-proxy-org" },
     { kind = "proxy", id = "gh-release-public-eo" }, # 自有
     # { kind = "proxy", id = "oc2gh-release-eo" }, # 自有
     # { kind = "proxy", id = "oc2gh-release-cf" }, # 自有
@@ -202,6 +203,7 @@ download_threads = 16
 max_parallelism = 1
 [request_plans.raw]
 route = [
+    { kind = "proxy", id = "v6-gh-proxy-raw" },
     { kind = "proxy", id = "gh-raw-public-eo" }, # 自有
     # { kind = "proxy", id = "oc2gh-raw-eo" }, # 自有
     # { kind = "proxy", id = "oc2gh-raw-cf" }, # 自有
