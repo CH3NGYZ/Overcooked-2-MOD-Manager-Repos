@@ -2,7 +2,7 @@ schema_version = 1
 
 [cloudflare_preferred_ip]
 regions = ["cn"]
-download_url = "https://speed.cloudflare.com/__down?bytes=20971520"
+download_url = "https://gh.ch3ng.top/QingyuQingxue/OC2-Map-Bundle/releases/download/yuyuan/yuyuan_v0.4.6.zip"
 preferred_domains = [
     "azhe.cloudflare.182682.xyz",
     "bestcf.top",
