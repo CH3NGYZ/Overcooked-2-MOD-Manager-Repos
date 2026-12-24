@@ -1,8 +1,8 @@
 type = "map"
 
 [[map_sources]]
-network_plan.mainland = "qingyuqingxue-map-proxy-only"
-network_plan.international = "qingyuqingxue-map-proxy-only"
+network_plan.mainland = "qingyuqingxue-map-cn"
+network_plan.international = "qingyuqingxue-map-global"
 id = "community-maps"
 mode = "release-tags"
 provider = "github"
