@@ -6,7 +6,6 @@ download_url = "https://gh.ch3ng.top/earendil-works/pi/releases/download/v1.11.0
 preferred_domains = [
     "v6.gh-proxy.org",
     "v4.gh-proxy.org",
-    "gh-proxy.org",
     "azhe.cloudflare.182682.xyz",
     "bestcf.top",
     "cdn.2020111.xyz",
