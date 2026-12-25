@@ -20,3 +20,13 @@ intent = "api"
 access = "public"
 template = "https://ghapi.5882778.xyz/{url_path}"
 token_transport = "matching_platform_token"
+
+[[proxies]]
+id = "gh-geekertao-top"
+description = "gh-geekertao-top"
+name = "gh-geekertao-top"
+provider = "github"
+intent = "api"
+access = "public"
+template = "https://gh.geekertao.top/{url}"
+token_transport = "none"
