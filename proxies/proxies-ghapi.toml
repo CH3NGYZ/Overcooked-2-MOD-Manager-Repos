@@ -10,3 +10,13 @@ access = "public"
 template = "https://ghapi.ch3ng.top/{url_path}"
 token_transport = "matching_platform_token"
 use_cloudflare_preferred_ip = true
+
+[[proxies]]
+id = "gh-api-public-eo"
+description = "GitHub API Public EdgeOne"
+name = "gh-api-public-eo"
+provider = "github"
+intent = "api"
+access = "public"
+template = "https://ghapi.5882778.xyz/{url_path}"
+token_transport = "matching_platform_token"

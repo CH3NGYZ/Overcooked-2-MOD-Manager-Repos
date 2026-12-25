@@ -10,3 +10,13 @@ access = "public"
 template = "https://gcapi.ch3ng.top/{url_path}"
 token_transport = "matching_platform_token"
 use_cloudflare_preferred_ip = true
+
+[[proxies]]
+id = "gc-api-public-eo"
+description = "GitCode API Public EdgeOne"
+name = "gc-api-public-eo"
+provider = "gitcode"
+intent = "api"
+access = "public"
+template = "https://gcapi.5882778.xyz/{url_path}"
+token_transport = "matching_platform_token"

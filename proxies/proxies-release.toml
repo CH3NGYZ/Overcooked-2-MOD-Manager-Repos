@@ -137,7 +137,7 @@ token_transport = "none"
 
 [[proxies]]
 id = "gh-release-public-eo-cf"
-description = "GitHub Release EdgeOne Cloufalre"
+description = "GitHub Release EdgeOne CloudFlare"
 name = "gh-release-public-eo-cf"
 provider = "github"
 intent = "release"
@@ -145,3 +145,13 @@ access = "public"
 template = "https://gh.ch3ng.top/{url_path}"
 token_transport = "none"
 use_cloudflare_preferred_ip = true
+
+[[proxies]]
+id = "gh-release-public-eo"
+description = "GitHub Release EdgeOne"
+name = "gh-release-public-eo"
+provider = "github"
+intent = "release"
+access = "public"
+template = "https://gh.5882778.xyz/{url_path}"
+token_transport = "none"

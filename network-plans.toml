@@ -27,21 +27,24 @@ access = "public"
 [request_plans.api]
 route = [
     { kind = "official" },
-    { kind = "proxy", id = "gh-api-public-eo-cf" }, # 自有
+    { kind = "proxy", id = "gh-api-public-eo-cf" }, # 自有cf套eo
+    { kind = "proxy", id = "gh-api-public-eo" },    # 自有eo
 ]
 max_parallelism = 1
 cache_seconds = 60
 [request_plans.release]
 route = [
     { kind = "direct" },
-    { kind = "proxy", id = "gh-release-public-eo-cf" }, # 自有
+    { kind = "proxy", id = "gh-release-public-eo-cf" }, # 自有cf套eo
+    { kind = "proxy", id = "gh-release-public-eo" },    # 自有eo
 ]
 download_threads = 16
 max_parallelism = 1
 [request_plans.raw]
 route = [
     { kind = "direct" },
-    { kind = "proxy", id = "gh-raw-public-eo-cf" }, # 自有
+    { kind = "proxy", id = "gh-raw-public-eo-cf" }, # 自有cf套eo
+    { kind = "proxy", id = "gh-raw-public-eo" },    # 自有eo
 ]
 download_threads = 16
 max_parallelism = 1
@@ -65,7 +68,8 @@ access = "public"
 [request_plans.api]
 route = [
     { kind = "official" },
-    { kind = "proxy", id = "gh-api-public-eo-cf" }, # 自有
+    { kind = "proxy", id = "gh-api-public-eo-cf" }, # 自有cf套eo
+    { kind = "proxy", id = "gh-api-public-eo" },    # 自有eo
 ]
 max_parallelism = 1
 cache_seconds = 60
@@ -80,7 +84,8 @@ route = [
     { kind = "proxy", id = "cdn-crashmc" },
     { kind = "proxy", id = "github-ednovas" },
     { kind = "proxy", id = "xget" },
-    { kind = "proxy", id = "gh-release-public-eo-cf" }, # 自有
+    { kind = "proxy", id = "gh-release-public-eo-cf" }, # 自有cf套eo
+    { kind = "proxy", id = "gh-release-public-eo" },    # 自有eo
     { kind = "direct" },
 ]
 download_threads = 16
@@ -93,7 +98,8 @@ route = [
     { kind = "proxy", id = "ghfast-raw" },
     { kind = "proxy", id = "fastly-jsdelivr" },
     { kind = "proxy", id = "g-blfrp-raw" },
-    { kind = "proxy", id = "gh-raw-public-eo-cf" }, # 自有
+    { kind = "proxy", id = "gh-raw-public-eo-cf" }, # 自有cf套eo
+    { kind = "proxy", id = "gh-raw-public-eo" },    # 自有eo
     { kind = "direct" },
 ]
 download_threads = 16
@@ -118,7 +124,8 @@ access = "public"
 [request_plans.api]
 route = [
     { kind = "official" },
-    { kind = "proxy", id = "gt-api-public-eo-cf" }, # 自有
+    { kind = "proxy", id = "gt-api-public-eo-cf" }, # 自有cf套eo
+    { kind = "proxy", id = "gt-api-public-eo" },    # 自有eo
 ]
 max_parallelism = 1
 cache_seconds = 60
@@ -145,7 +152,8 @@ access = "public"
 route = [
     { kind = "webapi" },
     { kind = "official" },
-    { kind = "proxy", id = "gc-api-public-eo-cf" }, # 自有
+    { kind = "proxy", id = "gc-api-public-eo-cf" }, # 自有cf套eo
+    { kind = "proxy", id = "gc-api-public-eo" },    # 自有eo
 ]
 max_parallelism = 1
 cache_seconds = 60
@@ -170,20 +178,23 @@ access = "public"
 [request_plans.api]
 route = [
     { kind = "official" },
-    { kind = "proxy", id = "gh-api-public-eo-cf" }, # 自有
+    { kind = "proxy", id = "gh-api-public-eo-cf" }, # 自有cf套eo
+    { kind = "proxy", id = "gh-api-public-eo" },    # 自有eo
 ]
 max_parallelism = 1
 cache_seconds = 60
 [request_plans.release]
 route = [
-    { kind = "proxy", id = "gh-release-public-eo-cf" }, # 自有
+    { kind = "proxy", id = "gh-release-public-eo-cf" }, # 自有cf套eo
+    { kind = "proxy", id = "gh-release-public-eo" },    # 自有eo
     { kind = "direct" },
 ]
 download_threads = 16
 max_parallelism = 1
 [request_plans.raw]
 route = [
-    { kind = "proxy", id = "gh-raw-public-eo-cf" }, # 自有
+    { kind = "proxy", id = "gh-raw-public-eo-cf" }, # 自有cf套eo
+    { kind = "proxy", id = "gh-raw-public-eo" },    # 自有eo
     { kind = "direct" },
 ]
 download_threads = 16
@@ -207,24 +218,29 @@ access = "public"
 [request_plans.api]
 route = [
     { kind = "official" },
-    { kind = "proxy", id = "gh-api-public-eo-cf" }, # 自有
+    { kind = "proxy", id = "gh-api-public-eo-cf" }, # 自有cf套eo
+    { kind = "proxy", id = "gh-api-public-eo" },    # 自有eo
 ]
 max_parallelism = 1
 cache_seconds = 60
 [request_plans.release]
 route = [
-    { kind = "proxy", id = "gh-release-public-eo-cf" }, # 自有
+    { kind = "proxy", id = "gh-release-public-eo-cf" }, # 自有cf套eo
+    { kind = "proxy", id = "gh-release-public-eo" },    # 自有eo
     { kind = "direct" },
 ]
 download_threads = 16
-max_parallelism = 1
+max_parallelism = 2
+race = true
 [request_plans.raw]
 route = [
-    { kind = "proxy", id = "gh-raw-public-eo-cf" }, # 自有
+    { kind = "proxy", id = "gh-raw-public-eo-cf" }, # 自有cf套eo
+    { kind = "proxy", id = "gh-raw-public-eo" },    # 自有eo
     { kind = "direct" },
 ]
 download_threads = 16
-max_parallelism = 1
+max_parallelism = 2
+race = true
 [request_plans.avatars]
 url_template = "https://github.com/{owner}.png"
 route = [
