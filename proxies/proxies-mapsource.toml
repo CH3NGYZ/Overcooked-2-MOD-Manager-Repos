@@ -39,3 +39,23 @@ intent = "release"
 access = "private"
 template = "https://ghapi.5882778.xyz/{url_path}"
 token_transport = "none"
+
+[[proxies]]
+id = "oc2gh-release-cf"
+description = "GitHub Release Cloudflare"
+name = "oc2gh-release-cf"
+provider = "github"
+intent = "release"
+access = "private"
+template = "https://oc2gh.ch3ng.top/{url_path}"
+token_transport = "none"
+
+[[proxies]]
+id = "oc2gh-release-eo"
+description = "GitHub Release EdgeOne"
+name = "oc2gh-release-eo"
+provider = "github"
+intent = "release"
+access = "private"
+template = "https://oc2gh.5882778.xyz/{url_path}"
+token_transport = "none"
