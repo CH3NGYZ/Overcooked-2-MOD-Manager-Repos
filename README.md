@@ -41,7 +41,7 @@ mainland = "github-cn"
 international = "github-global"
 ```
 
-当前三平台的公开 MOD/地图合用四份计划（GitHub 分大陆和国际）；清雨青雪地图的代理专用计划保持 `type = ["map"]` 并独立引用。以后某类仓库需要不同策略时，再建立对应类型的计划，并调整默认映射或源级引用。同 provider 的默认映射类型不能重叠，所引用计划必须支持映射中的全部类型；空列表、重复类型和未知类型会被拒绝。
+当前三平台的公开 MOD/地图合用四份计划（GitHub 分大陆和国际）；清雨清雪地图源独立引用 `type = ["map"]` 的 private 地区计划，API 与 Release 资产专用 EdgeOne 代理由可信清单提供。以后某类仓库需要不同策略时，再建立对应类型的计划，并调整默认映射或源级引用。同 provider 的默认映射类型不能重叠，所引用计划必须支持映射中的全部类型；空列表、重复类型和未知类型会被拒绝。
 
 合并后的计划使用不带 mod/map 后缀的 ID。计划的 `aliases` 保存旧 `*-mod`、`*-map` ID，已有源引用仍能解析并继续局部覆盖，不保留重复计划；别名与计划 ID 使用同一命名空间，不能冲突。
 
@@ -58,7 +58,7 @@ API 计划可在 `[request_plans.api]` 中设置 `cache_seconds`，单位为秒�
 
 源条目不再声明顶层 `download_threads`。计划的 `release.download_threads`、`raw.download_threads` 指定每路同时下载的分片数上限（1–32），`max_parallelism` 指定同时下载同一文件的线路数上限（1–3）。顺序模式只允许 1 路；竞速模式下两者乘积不能超过 8。API 和头像不参与分片竞速。未知 ID、provider/type 不匹配、错误代理职责及非法并发组合会被拒绝。
 
-GitHub 公开 Release、Raw 默认不竞速：中国大陆优先使用公益代理，失败后按自有 EdgeOne → 自有 Cloudflare → GitHub 直连回退；国际按 GitHub 直连 → 自有 EdgeOne → 自有 Cloudflare；一条线路失败才尝试下一条。GitHub 的 Release/Raw 计划使用 16 分片；Gitee 和 GitCode 的 Release/Raw 固定使用单分片。清雨青雪的 GitHub 社区地图源在大陆和国际都使用 `qingyuqingxue-map-proxy-only`；API、Release 和 Raw 统一按 EdgeOne → Cloudflare 回退，不走官方直连。小文件（不超过 1 MiB）或不支持 Range 的下载使用同一线路内的普通流式传输。
+GitHub 公开 Release、Raw 默认不竞速：中国大陆优先使用公益代理，失败后按自有 EdgeOne → 自有 Cloudflare → GitHub 直连回退；国际按 GitHub 直连 → 自有 EdgeOne → 自有 Cloudflare；一条线路失败才尝试下一条。GitHub 的 Release/Raw 计划使用 16 分片；Gitee 和 GitCode 的 Release/Raw 固定使用单分片。清雨青雪的 GitHub 社区地图源在大陆和国际分别使用 `qingyuqingxue-map-private-cn` / `qingyuqingxue-map-private-global`。私有 Release 列表与 ZIP 资产按 `ghapi.ch3ng.top` → `ghapi.5882778.xyz` 顺序走 API／Release 专用私有代理，资产下载使用 `assets[].url` 和 `Accept: application/octet-stream`；Raw 与头像直连。小文件（不超过 1 MiB）或不支持 Range 的下载使用同一线路内的普通流式传输。
 
 MOD 与地图 Release 支持经典分卷 ZIP：例如 `example_v1.z01`、`example_v1.z02`、`example_v1.zip` 必须上传在同一个 Release，安装规则仍匹配最后的 `.zip`。管理器按完整文件名去掉 `.zip` 后的名称精确查找分卷，要求从 `.z01` 连续编号（最多 `.z99`），拒绝缺号、重复和越界；没有匹配分卷时保持普通单文件下载。分卷 ZIP64 与 `.zip.001` 格式暂不支持。
 

@@ -201,8 +201,8 @@ pt-BR = "Fonte de mapas de Dandan"
 # pt-BR = "Este é um canal gratuito de downloads mantido pela comunidade na China continental. Não baixe muitos mapas em pouco tempo, pois o acesso pode ser bloqueado."
 
 [[map_sources]]
-network_plan.mainland = "qingyuqingxue-map-cn"
-network_plan.international = "qingyuqingxue-map-global"
+network_plan.mainland = "qingyuqingxue-map-private-cn"
+network_plan.international = "qingyuqingxue-map-private-global"
 id = "community-maps"
 mode = "release-tags"
 provider = "github"

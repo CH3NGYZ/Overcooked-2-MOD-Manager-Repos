@@ -173,34 +173,27 @@ route = [{ kind = "direct" }]
 max_parallelism = 1
 
 [[request_plans]]
-id = "qingyuqingxue-map-global"
+id = "qingyuqingxue-map-private-global"
+aliases = ["qingyuqingxue-map-global"]
 type = ["map"]
 provider = "github"
-access = "public"
+access = "private"
 [request_plans.api]
 route = [
-    { kind = "official" },
-    { kind = "proxy", id = "gh-geekertao-top" }, # 三方api
-    { kind = "proxy", id = "gh-api-public-eo-cf" }, # 自有cf套eo
-    { kind = "proxy", id = "gh-api-public-eo" },    # 自有eo
+    { kind = "proxy", id = "gh-api-qingyu-private-eo-cf" },
+    { kind = "proxy", id = "gh-api-qingyu-private-eo" },
 ]
 max_parallelism = 1
 cache_seconds = 60
 [request_plans.release]
 route = [
-    { kind = "proxy", id = "gh-release-public-eo-cf" }, # 自有cf套eo
-    { kind = "proxy", id = "gh-release-public-eo" },    # 自有eo
-    { kind = "direct" },
+    { kind = "proxy", id = "gh-release-qingyu-private-eo-cf" },
+    { kind = "proxy", id = "gh-release-qingyu-private-eo" },
 ]
 download_threads = 16
 max_parallelism = 1
 [request_plans.raw]
-route = [
-    { kind = "proxy", id = "gh-raw-public-eo-cf" }, # 自有cf套eo
-    { kind = "proxy", id = "gh-raw-public-eo" },    # 自有eo
-    { kind = "direct" },
-]
-download_threads = 16
+route = [{ kind = "direct" }]
 max_parallelism = 1
 [request_plans.avatars]
 url_template = "https://github.com/{owner}.png"
@@ -214,36 +207,28 @@ route = [
 max_parallelism = 5
 
 [[request_plans]]
-id = "qingyuqingxue-map-cn"
+id = "qingyuqingxue-map-private-cn"
+aliases = ["qingyuqingxue-map-cn", "qingyuqingxue-map-proxy-only"]
 type = ["map"]
 provider = "github"
-access = "public"
+access = "private"
 [request_plans.api]
 route = [
-    { kind = "official" },
-    { kind = "proxy", id = "gh-api-public-eo-cf" }, # 自有cf套eo
-    { kind = "proxy", id = "gh-api-public-eo" },    # 自有eo
+    { kind = "proxy", id = "gh-api-qingyu-private-eo-cf" },
+    { kind = "proxy", id = "gh-api-qingyu-private-eo" },
 ]
 max_parallelism = 1
 cache_seconds = 60
 [request_plans.release]
 route = [
-    { kind = "proxy", id = "gh-release-public-eo-cf" }, # 自有cf套eo
-    { kind = "proxy", id = "gh-release-public-eo" },    # 自有eo
-    { kind = "direct" },
+    { kind = "proxy", id = "gh-release-qingyu-private-eo-cf" },
+    { kind = "proxy", id = "gh-release-qingyu-private-eo" },
 ]
 download_threads = 16
-max_parallelism = 2
-race = true
+max_parallelism = 1
 [request_plans.raw]
-route = [
-    { kind = "proxy", id = "gh-raw-public-eo-cf" }, # 自有cf套eo
-    { kind = "proxy", id = "gh-raw-public-eo" },    # 自有eo
-    { kind = "direct" },
-]
-download_threads = 16
-max_parallelism = 2
-race = true
+route = [{ kind = "direct" }]
+max_parallelism = 1
 [request_plans.avatars]
 url_template = "https://github.com/{owner}.png"
 route = [

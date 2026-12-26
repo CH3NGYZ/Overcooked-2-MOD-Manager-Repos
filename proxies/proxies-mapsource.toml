@@ -1,21 +1,41 @@
 schema_version = 1
 
 [[proxies]]
-id = "oc2gh-release-cf"
-description = "GitHub Release Cloudflare"
-name = "oc2gh-release-cf"
+id = "gh-api-qingyu-private-eo-cf"
+description = "Qingyu private GitHub API through EdgeOne"
+name = "gh-api-qingyu-private-eo-cf"
+provider = "github"
+intent = "api"
+access = "private"
+template = "https://ghapi.ch3ng.top/{url_path}"
+token_transport = "matching_platform_token"
+
+[[proxies]]
+id = "gh-release-qingyu-private-eo-cf"
+description = "Qingyu private GitHub release assets through EdgeOne"
+name = "gh-release-qingyu-private-eo-cf"
 provider = "github"
 intent = "release"
 access = "private"
-template = "https://oc2gh.ch3ng.top/{url_path}"
+template = "https://ghapi.ch3ng.top/{url_path}"
 token_transport = "none"
 
 [[proxies]]
-id = "oc2gh-release-eo"
-description = "GitHub Release EdgeOne"
-name = "oc2gh-release-eo"
+id = "gh-api-qingyu-private-eo"
+description = "Qingyu private GitHub API through EdgeOne backup"
+name = "gh-api-qingyu-private-eo"
+provider = "github"
+intent = "api"
+access = "private"
+template = "https://ghapi.5882778.xyz/{url_path}"
+token_transport = "matching_platform_token"
+
+[[proxies]]
+id = "gh-release-qingyu-private-eo"
+description = "Qingyu private GitHub release assets through EdgeOne backup"
+name = "gh-release-qingyu-private-eo"
 provider = "github"
 intent = "release"
 access = "private"
-template = "https://oc2gh.5882778.xyz/{url_path}"
+template = "https://ghapi.5882778.xyz/{url_path}"
 token_transport = "none"
