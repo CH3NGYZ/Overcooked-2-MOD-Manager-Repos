@@ -9,6 +9,7 @@ intent = "api"
 access = "private"
 template = "https://ghapi.ch3ng.top/{url_path}"
 token_transport = "matching_platform_token"
+use_cloudflare_preferred_ip = true
 
 [[proxies]]
 id = "gh-release-qingyu-private-eo-cf"
@@ -19,6 +20,7 @@ intent = "release"
 access = "private"
 template = "https://ghapi.ch3ng.top/{url_path}"
 token_transport = "none"
+use_cloudflare_preferred_ip = true
 
 [[proxies]]
 id = "gh-api-qingyu-private-eo"
