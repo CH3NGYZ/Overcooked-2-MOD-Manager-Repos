@@ -2,10 +2,10 @@ schema_version = 1
 
 [cloudflare_preferred_ip]
 regions = ["cn"]
-download_url = "https://gh.ch3ng.top/earendil-works/pi/releases/download/v1.11.0/pi-windows-x64.zip"
+download_url = "https://speed.cloudflare.com/__down?during=download&bytes=10485760"
 preferred_domains = [
     "v6.gh-proxy.org",
-    "v4.gh-proxy.org",
+    # "v4.gh-proxy.org",
     "azhe.cloudflare.182682.xyz",
     "bestcf.top",
     "cdn.2020111.xyz",
