@@ -27,7 +27,7 @@ access = "public"
 [request_plans.api]
 route = [
     { kind = "official" },
-    { kind = "proxy", id = "gh-geekertao-top" }, # 三方api
+    { kind = "proxy", id = "gh-geekertao-top" },    # 三方api
     { kind = "proxy", id = "gh-api-public-eo-cf" }, # 自有cf套eo
     { kind = "proxy", id = "gh-api-public-eo" },    # 自有eo
 ]
@@ -69,7 +69,7 @@ access = "public"
 [request_plans.api]
 route = [
     { kind = "official" },
-    { kind = "proxy", id = "gh-geekertao-top" }, # 三方api
+    { kind = "proxy", id = "gh-geekertao-top" },    # 三方api
     { kind = "proxy", id = "gh-api-public-eo-cf" }, # 自有cf套eo
     { kind = "proxy", id = "gh-api-public-eo" },    # 自有eo
 ]
@@ -192,7 +192,8 @@ route = [
     { kind = "proxy", id = "gh-release-qingyu-private-eo" },
 ]
 download_threads = 16
-max_parallelism = 1
+max_parallelism = 2
+race = true
 [request_plans.raw]
 route = [{ kind = "direct" }]
 max_parallelism = 1
@@ -227,7 +228,8 @@ route = [
     { kind = "proxy", id = "gh-release-qingyu-private-eo" },
 ]
 download_threads = 16
-max_parallelism = 1
+max_parallelism = 2
+race = true
 [request_plans.raw]
 route = [{ kind = "direct" }]
 max_parallelism = 1
