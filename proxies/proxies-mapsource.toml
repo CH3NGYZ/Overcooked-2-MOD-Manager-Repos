@@ -2,7 +2,7 @@ schema_version = 1
 
 [[proxies]]
 id = "gh-api-qingyu-private-eo-cf"
-description = "Qingyu private GitHub API through EdgeOne"
+description = "Qingyu private GitHub API through EdgeOne through CloudFlare"
 name = "gh-api-qingyu-private-eo-cf"
 provider = "github"
 intent = "api"
@@ -13,7 +13,7 @@ use_cloudflare_preferred_ip = true
 
 [[proxies]]
 id = "gh-release-qingyu-private-eo-cf"
-description = "Qingyu private GitHub release assets through EdgeOne"
+description = "Qingyu private GitHub release assets through EdgeOne through CloudFlare"
 name = "gh-release-qingyu-private-eo-cf"
 provider = "github"
 intent = "release"
@@ -24,7 +24,7 @@ use_cloudflare_preferred_ip = true
 
 [[proxies]]
 id = "gh-api-qingyu-private-eo"
-description = "Qingyu private GitHub API through EdgeOne backup"
+description = "Qingyu private GitHub API through EdgeOne"
 name = "gh-api-qingyu-private-eo"
 provider = "github"
 intent = "api"
@@ -34,10 +34,20 @@ token_transport = "matching_platform_token"
 
 [[proxies]]
 id = "gh-release-qingyu-private-eo"
-description = "Qingyu private GitHub release assets through EdgeOne backup"
+description = "Qingyu private GitHub release assets through EdgeOne"
 name = "gh-release-qingyu-private-eo"
 provider = "github"
 intent = "release"
 access = "private"
 template = "https://ghapi.5882778.xyz/{url_path}"
 token_transport = "none"
+
+[[proxies]]
+id = "gh-api-qingyu-private-cf"
+description = "Qingyu private GitHub API through CloudFlare"
+name = "gh-api-qingyu-private-cf"
+provider = "github"
+intent = "api"
+access = "private"
+template = "https://qingxue-private-map-bundle-api.ch3ng.top/{url_path}"
+token_transport = "matching_platform_token"
