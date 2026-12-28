@@ -53,9 +53,9 @@ template = "https://qingxue-private-map-bundle-api.ch3ng.top/{url_path}"
 token_transport = "matching_platform_token"
 
 [[proxies]]
-id = "gh-api-qingyu-private-remon"
-description = "Qingyu private GitHub API through Remon"
-name = "gh-api-qingyu-private-remon"
+id = "gh-api-qingyu-private-eo-cf-remon"
+description = "Qingyu private GitHub API through EdgeOne through EdgeOne through Remon"
+name = "gh-api-qingyu-private-eo-cf-remon"
 provider = "github"
 intent = "api"
 access = "private"
