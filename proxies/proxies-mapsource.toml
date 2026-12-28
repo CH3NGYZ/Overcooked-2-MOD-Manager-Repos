@@ -1,6 +1,26 @@
 schema_version = 1
 
 [[proxies]]
+id = "gh-api-qingyu-private-eo-cf-vercel"
+description = "Qingyu private GitHub API through EdgeOne, then Cloudflare, then the default Vercel domain"
+name = "gh-api-qingyu-private-eo-cf-vercel"
+provider = "github"
+intent = "api"
+access = "private"
+template = "https://vercel-api-proxy-ox7a.vercel.app/https/ghapi.ch3ng.top/{url_path}"
+token_transport = "matching_platform_token"
+
+[[proxies]]
+id = "gh-api-qingyu-private-eo-cf-vercel-custom"
+description = "Qingyu private GitHub API through the custom Vercel domain"
+name = "gh-api-qingyu-private-eo-cf-vercel-custom"
+provider = "github"
+intent = "api"
+access = "private"
+template = "https://qingxue-private-map-bundle-api-vercel.ch3ng.top/https/ghapi.ch3ng.top/{url_path}"
+token_transport = "matching_platform_token"
+
+[[proxies]]
 id = "gh-api-qingyu-private-eo-cf"
 description = "Qingyu private GitHub API through EdgeOne through CloudFlare"
 name = "gh-api-qingyu-private-eo-cf"
