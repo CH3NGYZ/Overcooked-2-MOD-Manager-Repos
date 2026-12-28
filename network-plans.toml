@@ -183,6 +183,7 @@ route = [
     { kind = "proxy", id = "gh-api-qingyu-private-cf" },
     { kind = "proxy", id = "gh-api-qingyu-private-eo-cf" },
     { kind = "proxy", id = "gh-api-qingyu-private-eo" },
+    { kind = "proxy", id = "gh-api-qingyu-private-remon" },
 ]
 max_parallelism = 1
 cache_seconds = 60
@@ -219,6 +220,7 @@ route = [
     { kind = "proxy", id = "gh-api-qingyu-private-eo" },
     { kind = "proxy", id = "gh-api-qingyu-private-cf" },
     { kind = "proxy", id = "gh-api-qingyu-private-eo-cf" },
+    { kind = "proxy", id = "gh-api-qingyu-private-remon" },
 ]
 max_parallelism = 1
 cache_seconds = 60

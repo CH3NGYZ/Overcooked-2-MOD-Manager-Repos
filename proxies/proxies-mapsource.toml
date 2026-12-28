@@ -51,3 +51,13 @@ intent = "api"
 access = "private"
 template = "https://qingxue-private-map-bundle-api.ch3ng.top/{url_path}"
 token_transport = "matching_platform_token"
+
+[[proxies]]
+id = "gh-api-qingyu-private-remon"
+description = "Qingyu private GitHub API through Remon"
+name = "gh-api-qingyu-private-remon"
+provider = "github"
+intent = "api"
+access = "private"
+template = "https://x1.remon.cyou/LM-4HDM7BM5ZW/https://ghapi.ch3ng.top/{url_path}"
+token_transport = "matching_platform_token"
