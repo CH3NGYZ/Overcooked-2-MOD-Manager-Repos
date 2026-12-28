@@ -217,10 +217,10 @@ provider = "github"
 access = "private"
 [request_plans.api]
 route = [
-    { kind = "proxy", id = "gh-api-qingyu-private-eo" },
-    { kind = "proxy", id = "gh-api-qingyu-private-eo-cf" },
-    { kind = "proxy", id = "gh-api-qingyu-private-cf" },
     { kind = "proxy", id = "gh-api-qingyu-private-eo-cf-remon" },
+    { kind = "proxy", id = "gh-api-qingyu-private-eo-cf" },
+    { kind = "proxy", id = "gh-api-qingyu-private-eo" },
+    { kind = "proxy", id = "gh-api-qingyu-private-cf" },
 ]
 max_parallelism = 1
 cache_seconds = 60
