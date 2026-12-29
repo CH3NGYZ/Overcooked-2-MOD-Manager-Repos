@@ -166,6 +166,27 @@ ru = "Источник карт Dandan"
 pl = "Źródło map Dandan"
 pt-BR = "Fonte de mapas de Dandan"
 
+[[map_sources]]
+id = "keyi-chai-blame-the-keyboard"
+mode = "release-tags"
+provider = "github"
+username = "keyi\u002dchai"
+repository = "OC2-Blame-the-Keyboard"
+region = ""
+[map_sources.nickname_i18n]
+zh-CN = "sry的地图源"
+zh-TW = "sry的地圖源"
+en = "Sry's map source"
+ko = "Sry의 지도 소스"
+ja = "Sryのマップソース"
+de = "Kartenquelle von Sry"
+fr = "Source de cartes de Sry"
+it = "Fonte delle mappe di Sry"
+es-ES = "Fuente de mapas de Sry"
+ru = "Источник карт Sry"
+pl = "Źródło map Sry"
+pt-BR = "Fonte de mapas de Sry"
+
 # [[map_sources]]
 # id = "maps-oc2-map-bundle"
 # mode = "release-tags"
