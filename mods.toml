@@ -4,6 +4,25 @@ type = "mod"
 # 子源按基本信息、下载方式、对应参数与资产规则、安装目录、备注排列。
 # [[mod_sources]] 的顺序决定源在管理器中以名称排序的展示顺序。
 [[mod_sources]]
+id = "repositories-liangcheng"
+region = ""
+url = "mods/mods-liangcheng.toml"
+[mod_sources.nickname_i18n]
+zh-CN = "凉城"
+zh-TW = "涼城"
+en = "LiangCheng"
+ko = "LiangCheng"
+ja = "LiangCheng"
+de = "LiangCheng"
+fr = "LiangCheng"
+it = "LiangCheng"
+es-ES = "LiangCheng"
+ru = "LiangCheng"
+pl = "LiangCheng"
+pt-BR = "LiangCheng"
+
+
+[[mod_sources]]
 id = "repositories-azhe-settings-manager"
 region = ""
 url = "mods/mods-azhe-settings-manager.toml"
