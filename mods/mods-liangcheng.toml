@@ -32,7 +32,7 @@ repository = "OC2kitchenstyle"
 platform = "windows"
 
 download_mode = "release"
-asset_rules = [{ type = "regex", value = '(?i)^(OC2kitchenstyle|庖厨绘录)-[0-9]+\.[0-9]+\.[0-9]+\.zip$' }]
+asset_rules = [{ type = "glob", value = '*.zip' }]
 plugin_guid = "liangcheng.oc2.kitchenstyle"
 install_target = ""
 
