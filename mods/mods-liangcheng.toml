@@ -29,7 +29,7 @@ group_i18n.pt-BR = "Personalização visual"
 provider = "github"
 username = "smilecoldcity"
 repository = "OC2kitchenstyle"
-platform = "windows"
+platform = ""
 
 download_mode = "release"
 asset_rules = [{ type = "glob", value = '*.zip' }]

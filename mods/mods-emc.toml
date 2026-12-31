@@ -30,7 +30,7 @@ group_i18n.pt-BR = "Ferramentas úteis"
 provider = "github"
 username = "emomc"
 repository = "Overcooked-2-MOD-DLC-Grid"
-platform = "windows"
+platform = ""
 
 # 下载方式与发布资产规则
 download_mode = "release"
