@@ -1,6 +1,7 @@
 type = "mod"
 
 [[mods]]
+max_release = 3
 enabled = true
 # 仓库基本信息
 name_i18n.zh-CN = "自制图食材版本修复"
@@ -24,7 +25,6 @@ download_mode = "release"
 
 # Release 参数
 channel = "all"
-max_release_count = 10
 
 # 版本资产规则
 asset_rules = [{ type = "exact", value = "OC2DIYLevel-IngredientVariantFix.dll" }]

@@ -2,6 +2,7 @@ type = "mod"
 
 
 [[mods]]
+max_release = 3
 enabled = true
 # 仓库基本信息
 name_i18n.zh-CN = "主机实用 MOD（街机 MOD）稳定版"
@@ -36,7 +37,6 @@ download_mode = "release"
 
 # Release 参数
 channel = "all"
-max_release_count = 10
 
 # 版本资产规则
 asset_rules = [
@@ -118,6 +118,7 @@ replaces = [{ provider = "github", username = "CH3NGYZ", repository = "Overcooke
 
 
 [[mods]]
+max_release = 3
 enabled = true
 # 仓库基本信息
 name_i18n.zh-CN = "主机实用 MOD（街机 MOD）测试版"
@@ -152,7 +153,6 @@ download_mode = "release"
 
 # Release 参数
 channel = "all"
-max_release_count = 10
 
 # 版本资产规则
 asset_rules = [
@@ -242,5 +242,4 @@ provider = "github"
 username = "CH3NGY2"
 repository = "Overcooked-2-HostUtilities-Beta"
 region = "global"
-max_release_count = 8
 replaces = [{ provider = "github", username = "CH3NGYZ", repository = "Overcooked-2-HostUtilities-Beta-Releases", channel = "all" }]

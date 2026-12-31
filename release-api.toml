@@ -1,0 +1,5 @@
+# Defaults for Release-list requests on 2.6.11 and newer.
+# Older clients still read the compatible network-plans.toml in this archive.
+[api]
+release_perpage = 30
+max_parallelism = 5

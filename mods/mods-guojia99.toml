@@ -1,6 +1,7 @@
 type = "mod"
 
 [[mods]]
+max_release = 3
 enabled = true
 # 仓库基本信息
 name_i18n.zh-CN = "DIYLevel Web 前置"
@@ -35,7 +36,6 @@ download_mode = "release"
 
 # Release 参数
 channel = "all"
-max_release_count = 10
 
 # 本地 MOD 识别绑定
 plugin_guid = "oc2.oc2diylevelruntimewloader"

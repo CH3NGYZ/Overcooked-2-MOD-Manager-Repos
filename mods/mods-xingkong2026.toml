@@ -1,6 +1,7 @@
 type = "mod"
 
 [[mods]]
+max_release = 3
 enabled = true
 # 仓库基本信息
 name_i18n.zh-CN = "厨神秘典"
@@ -38,7 +39,6 @@ download_mode = "release"
 
 # Release 参数
 channel = "all"
-max_release_count = 10
 
 # 版本资产规则：只匹配轻量版 ZIP。
 asset_rules = [{ type = "regex", value = '^厨神秘典-\d+\.\d+-轻量版\.zip$' }]
@@ -441,6 +441,7 @@ note_i18n.ja = """
 """
 
 [[mods]]
+max_release = 3
 enabled = true
 # 仓库基本信息
 name_i18n.zh-CN = "最大订单数修复 星空"
@@ -478,7 +479,6 @@ download_mode = "release"
 
 # Release 参数
 channel = "all"
-max_release_count = 10
 asset_rules = [{ type = "glob", value = "最大订单数修复星空-*.zip" }]
 
 # 本地 MOD 识别绑定

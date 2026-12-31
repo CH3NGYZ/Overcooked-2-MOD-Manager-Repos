@@ -2,6 +2,7 @@ type = "mod"
 
 
 [[mods]]
+max_release = 3
 enabled = true
 # 仓库基本信息
 name_i18n.zh-CN = "随机大小 MOD"

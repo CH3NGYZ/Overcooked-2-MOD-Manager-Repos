@@ -1,6 +1,7 @@
 type = "mod"
 
 [[mods]]
+max_release = 3
 provider = "github"
 username = "CH3NGY2"
 repository = "Overcooked-2-SkipLoading"

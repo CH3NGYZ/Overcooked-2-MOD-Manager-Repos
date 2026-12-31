@@ -1,6 +1,7 @@
 type = "mod"
 
 [[mods]]
+max_release = 3
 enabled = true
 # 仓库基本信息
 name_i18n.zh-CN = "macOS Xbox 手柄支持修复"
@@ -38,7 +39,6 @@ download_mode = "release"
 
 # Release 参数
 channel = "all"
-max_release_count = 10
 
 # 版本资产规则
 asset_rules = [
@@ -141,6 +141,7 @@ note_i18n.ja = """
 """
 
 [[mods]]
+max_release = 3
 enabled = false
 # 仓库基本信息
 name_i18n.zh-CN = "修复战局频繁加入失败"
@@ -178,7 +179,6 @@ download_mode = "release"
 
 # Release 参数
 channel = "all"
-max_release_count = 10
 
 # 版本资产规则
 asset_rules = [

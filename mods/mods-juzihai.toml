@@ -1,6 +1,7 @@
 type = "mod"
 
 [[mods]]
+max_release = 3
 enabled = true
 name_i18n.zh-CN = "订单序号"
 name_i18n.zh-TW = "訂單序號"

@@ -1,6 +1,7 @@
 type = "mod"
 
 [[mods]]
+max_release = 3
 enabled = true
 # 仓库基本信息
 name_i18n.zh-CN = "MOD 设置"
@@ -39,7 +40,6 @@ download_mode = "release"
 
 # Release 参数
 channel = "all"
-max_release_count = 10
 
 # 版本资产规则
 asset_rules = [
@@ -76,6 +76,7 @@ kind = "conflicts"
 guid = "com.bepis.bepinex.configurationmanager"
 
 [[mods]]
+max_release = 3
 enabled = false
 # 仓库基本信息
 name_i18n.zh-CN = "BepInEx 配置管理器"
@@ -113,7 +114,6 @@ download_mode = "release"
 
 # Release 参数
 channel = "all"
-max_release_count = 10
 
 # 版本资产规则
 asset_rules = [
@@ -146,6 +146,7 @@ note_i18n.ja = """この MOD は、《HostUtilities》などの MOD が作成し
 
 
 [[mods]]
+max_release = 3
 enabled = false
 # 仓库基本信息
 name_i18n.zh-CN = "BepInEx 配置管理器 - HiDPI 缩放修复"
@@ -183,7 +184,6 @@ download_mode = "release"
 
 # Release 参数
 channel = "all"
-max_release_count = 10
 
 # 版本资产规则
 asset_rules = [
