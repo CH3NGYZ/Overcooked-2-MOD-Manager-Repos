@@ -23,6 +23,25 @@ pt-BR = "LiangCheng"
 
 
 [[mod_sources]]
+id = "repositories-juzihai"
+region = ""
+url = "mods/mods-juzihai.toml"
+[mod_sources.nickname_i18n]
+zh-CN = "橘子海"
+zh-TW = "橘子海"
+en = "JuZiHai"
+ko = "JuZiHai"
+ja = "JuZiHai"
+de = "JuZiHai"
+fr = "JuZiHai"
+it = "JuZiHai"
+es-ES = "JuZiHai"
+ru = "JuZiHai"
+pl = "JuZiHai"
+pt-BR = "JuZiHai"
+
+
+[[mod_sources]]
 id = "repositories-azhe-settings-manager"
 region = ""
 url = "mods/mods-azhe-settings-manager.toml"
