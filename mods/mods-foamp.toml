@@ -42,8 +42,7 @@ channel = "all"
 
 # 版本资产规则
 asset_rules = [
-  { type = "regex", value = '^Overcooked2RecipeViewer-v\d+\.\d+\.\d+\.zip$' },
-  { type = "exact", value = 'Overcooked2RecipeViewer.dll' },
+  { type = "regex", value = '^Overcooked2RecipeViewer-v\d+\.\d+\.\d+-modhub\.zip$' },
 ]
 
 # 本地 MOD 识别绑定
@@ -53,10 +52,12 @@ local_original_filename = "Overcooked2RecipeViewer.dll"
 version_regex = ""
 
 # 安装目录
-install_target = "BepInEx/plugins"
+install_target = ""
 
 # 仓库备注
 note_i18n.zh-CN = '''
+支持全部关卡浏览、对局历史、卡片拖拽、布局保存和导出分享。管理器一键安装后首次启动游戏会在本地自动生成菜谱资源，无需额外安装 Python。准备完成后按 Insert 打开。
+
 一个基于 BepInEx 的《胡闹厨房 2》（Overcooked! 2）菜谱查看 Mod。使用游戏原版菜谱卡片展示当前关卡的全部可用菜谱，方便提前查看、整理和分享。
 
 **这是菜谱查看、排列和分享工具，仅调整查看器中的显示与布局，不改变游戏实际订单、订单生成逻辑、出菜顺序、计时或得分。**
@@ -91,6 +92,8 @@ note_i18n.zh-CN = '''
 遇到问题请前往 [Issues](https://github.com/foamp/Overcooked2RecipeViewer/issues)，附上游戏与 Mod 版本、关卡及人数、复现步骤，以及 `BepInEx\LogOutput.log` 中的相关日志；界面问题可附截图。'''
 
 note_i18n.zh-TW = '''
+支援全部關卡瀏覽、對局歷史、卡片拖曳、版面儲存及匯出分享。管理器一鍵安裝後首次啟動遊戲會在本機自動產生食譜資源，無須另外安裝 Python。準備完成後按 Insert 開啟。
+
 一個基於 BepInEx 的《煮過頭 2》（Overcooked! 2）菜譜查看 Mod。使用遊戲原版菜譜卡片展示目前關卡的全部可用菜譜，方便提前查看、整理和分享。
 
 **這是菜譜查看、排列和分享工具，僅調整查看器中的顯示與版面配置，不改變遊戲實際訂單、訂單生成邏輯、出菜順序、計時或得分。**
@@ -125,6 +128,8 @@ note_i18n.zh-TW = '''
 遇到問題請前往 [Issues](https://github.com/foamp/Overcooked2RecipeViewer/issues)，附上遊戲與 Mod 版本、關卡及人數、重現步驟，以及 `BepInEx\LogOutput.log` 中的相關日誌；介面問題可附上截圖。'''
 
 note_i18n.en = '''
+Browse all levels, match order history, drag-and-drop layouts, and export/share recipes. The manager package prepares recipe resources locally on first launch; no separate Python installation is required. Press Insert after preparation.
+
 A BepInEx mod for viewing recipes in Overcooked! 2. It uses the game's original recipe cards to display all available recipes in the current level, making them easier to view, organize, and share.
 
 **This is a recipe viewing, organization, and sharing tool. It only changes the display and layout of the viewer and does not change actual orders, order generation, serving order, timers, or scores.**
@@ -158,6 +163,8 @@ You can use **MOD Settings** to configure **Overcooked2RecipeViewer**.
 
 If you encounter a problem, please visit [Issues](https://github.com/foamp/Overcooked2RecipeViewer/issues) and include the game and mod versions, level and player count, reproduction steps, and relevant logs from `BepInEx\LogOutput.log`. Screenshots are helpful for UI issues.'''
 note_i18n.de = '''
+Alle Level durchsuchen, Bestellverlauf anzeigen, Layouts per Drag-and-drop anpassen und Rezepte exportieren. Das Managerpaket erstellt beim ersten Spielstart lokale Rezeptressourcen; eine separate Python-Installation ist nicht erforderlich.
+
 Ein BepInEx-Mod zum Anzeigen von Rezepten in Overcooked! 2. Er verwendet die Originalrezeptkarten des Spiels, um alle verfügbaren Rezepte in der aktuellen Ebene anzuzeigen, so dass sie leichter angezeigt, organisiert und geteilt werden können.
 
 **Dies ist ein Rezept-Anzeige-, Organisations- und Freigabe-Tool. Es ändert nur die Anzeige und das Layout des Betrachters und ändert nicht die tatsächlichen Bestellungen, Auftragsgenerierung, Serving Order, Timer oder Scores.**
@@ -192,6 +199,8 @@ Sie können **MOD Settings** verwenden, um **Overcooked2RecipeViewer** zu konfig
 Wenn Sie auf ein Problem stoßen, besuchen Sie bitte [Issues](https://github.com/foamp/Overcooked2RecipeViewer/issues) und fügen Sie die Spiel- und Mod-Versionen, Level- und Spieleranzahl, Wiedergabeschritte und relevante Protokolle von `BepInEx\LogOutput.log` hinzu. Screenshots sind hilfreich für UI-Probleme.
 '''
 note_i18n.fr = '''
+Parcourez tous les niveaux, consultez l’historique des commandes et personnalisez les mises en page. Le paquet du gestionnaire prépare les ressources locales au premier lancement, sans installation séparée de Python.
+
 Un mod BepInEx pour visualiser les recettes en Overcooked! 2. Il utilise les cartes de recettes originales du jeu pour afficher toutes les recettes disponibles au niveau actuel, les rendant plus faciles à voir, à organiser et à partager.
 
 **Il s'agit d'un outil de visualisation, d'organisation et de partage de recettes. Il ne change que l'affichage et la mise en page du spectateur et ne modifie pas les commandes réelles, la génération de commandes, la commande de service, les minuteries ou les scores.**
@@ -226,6 +235,8 @@ Vous pouvez utiliser **MOD Settings** pour configurer **Overcooked2RecipeViewer*
 Si vous rencontrez un problème, veuillez visiter [Issues](https://github.com/foamp/Overcooked2RecipeViewer/issues) et inclure les versions de jeu et mod, le nombre de niveaux et de joueurs, les étapes de reproduction et les journaux pertinents de `BepInEx\LogOutput.log`. Captures d'écran sont utiles pour les problèmes d'interface utilisateur.
 '''
 note_i18n.it = '''
+Sfoglia tutti i livelli, consulta la cronologia degli ordini e personalizza i layout. Il pacchetto del gestore prepara le risorse locali al primo avvio, senza installare Python separatamente.
+
 A BepInEx mod per la visualizzazione di ricette in Overcooked! 2. Utilizza le carte di ricetta originali del gioco per visualizzare tutte le ricette disponibili a livello attuale, rendendole più facili da visualizzare, organizzare e condividere.
 
 **Questo è uno strumento di visualizzazione, organizzazione e condivisione della ricetta, che cambia solo il display e il layout dello spettatore e non cambia ordini reali, generazione dell'ordine, ordine di servizio, timer, o punteggi.**
@@ -260,6 +271,8 @@ Immettere un livello e premere il tasto `Insert` per aprire il Visualizzatore Ri
 Se si riscontra un problema, si prega di visitare [Issues](https://github.com/foamp/Overcooked2RecipeViewer/issues) e includere le versioni di gioco e mod, il numero di livello e giocatore, i passaggi di riproduzione e i registri rilevanti da `BepInEx\LogOutput.log`.
 '''
 note_i18n.es-ES = '''
+Explora todos los niveles, consulta el historial de pedidos y personaliza diseños. El paquete del gestor prepara los recursos locales al iniciar por primera vez, sin instalar Python por separado.
+
 Un mod BepInEx para ver recetas en Overcooked! 2. Utiliza las tarjetas de receta originales del juego para mostrar todas las recetas disponibles en el nivel actual, haciéndolas más fáciles de ver, organizar y compartir.
 
 **Esta es una herramienta de visualización, organización e intercambio de recetas. Sólo cambia la pantalla y el diseño del espectador y no cambia los pedidos reales, la generación de pedidos, el orden de servicio, los temporizadores o las puntuaciones.**
@@ -294,6 +307,8 @@ Puedes usar **MOD Settings** para configurar **Overcooked2RecipeViewer**.
 Si usted encuentra un problema, por favor visite [Issues](https://github.com/foamp/Overcooked2RecipeViewer/issues) e incluya las versiones de juego y mod, nivel y cuenta de jugador, pasos de reproducción, y los registros relevantes de `BepInEx\LogOutput.log`. Imágenes son útiles para problemas de interfaz de usuario.
 '''
 note_i18n.ru = '''
+Просматривайте все уровни, историю заказов и сохраняйте пользовательские раскладки. Пакет менеджера подготавливает локальные ресурсы при первом запуске; отдельная установка Python не нужна.
+
 Мод BepInEx для просмотра рецептов в Overcooked! 2. Он использует оригинальные карты рецептов игры для отображения всех доступных рецептов на текущем уровне, что облегчает их просмотр, организацию и обмен.
 
 **Это инструмент просмотра рецептов, организации и совместного использования. Он только изменяет дисплей и макет зрителя и не изменяет фактические заказы, генерацию заказов, порядок обслуживания, таймеры или оценки.**
@@ -328,6 +343,8 @@ note_i18n.ru = '''
 Если вы столкнулись с проблемой, пожалуйста, посетите [Issues](https://github.com/foamp/Overcooked2RecipeViewer/issues) и включите версии игры и модов, уровень и количество игроков, шаги воспроизведения и соответствующие журналы от `BepInEx\LogOutput.log`.
 '''
 note_i18n.pl = '''
+Przeglądaj wszystkie poziomy, historię zamówień i własne układy. Pakiet menedżera przygotowuje lokalne zasoby przy pierwszym uruchomieniu, bez osobnej instalacji Python.
+
 BepInEx mod do przeglądania przepisów w Overcooked! 2. Używa oryginalnych kart receptur gry, aby wyświetlić wszystkie dostępne przepisy na obecnym poziomie, ułatwiając im oglądanie, organizowanie i udostępnianie.
 
 **Jest to narzędzie do przeglądania receptur, organizacji i udostępniania. Zmienia on tylko wyświetlanie i układ przeglądarki i nie zmienia rzeczywistych zamówień, generowania zamówień, obsługi porządku, timerów lub wyników.**
@@ -362,6 +379,8 @@ Wprowadź poziom i naciśnij klawisz `Insert`, aby otworzyć Przeglądarkę Reci
 Jeśli napotkasz problem, odwiedź [Issues](https://github.com/foamp/Overcooked2RecipeViewer/issues) i załącz wersje gry i mod, poziom i liczenie graczy, kroki reprodukcji, i odpowiednie dzienniki z `BepInEx\LogOutput.log`. Screenshots są pomocne w kwestiach UI.
 '''
 note_i18n.pt-BR = '''
+Explore todos os níveis, consulte o histórico de pedidos e personalize os layouts. O pacote do gerenciador prepara recursos locais na primeira execução, sem instalar Python separadamente.
+
 Um mod BepInEx para ver receitas em Overcooked! 2. Ele usa as placas de receita originais do jogo para exibir todas as receitas disponíveis no nível atual, tornando-as mais fáceis de visualizar, organizar e compartilhar.
 
 **Esta é uma ferramenta de visualização, organização e compartilhamento de receitas. Ela só muda a exibição e o layout do visualizador e não altera as ordens reais, a geração de pedidos, a ordem de serviço, os timers ou as pontuações.**
@@ -397,6 +416,8 @@ Se você encontrar um problema, visite [Issues](https://github.com/foamp/Overcoo
 '''
 
 note_i18n.ko = '''
+모든 레벨의 레시피와 주문 기록을 보고 카드 배치를 편집할 수 있습니다. 관리자 패키지는 첫 실행 시 로컬 리소스를 준비하며 Python을 별도로 설치할 필요가 없습니다.
+
 BepInEx 기반의 《Overcooked! 2》 레시피 보기 모드입니다. 게임의 기본 레시피 카드를 사용하여 현재 스테이지에서 사용할 수 있는 모든 레시피를 표시하므로 레시피를 미리 확인하고 정리하거나 공유할 수 있습니다.
 
 **이 모드는 레시피를 확인하고 정리하며 공유하기 위한 도구입니다. 레시피 뷰어의 표시와 레이아웃만 변경하며 실제 주문, 주문 생성 로직, 음식 제출 순서, 시간 제한 또는 점수에는 영향을 주지 않습니다.**
@@ -430,6 +451,8 @@ BepInEx 기반의 《Overcooked! 2》 레시피 보기 모드입니다. 게임�
 
 문제가 발생하면 [Issues](https://github.com/foamp/Overcooked2RecipeViewer/issues)에 게임 및 모드 버전, 스테이지와 플레이어 수, 재현 방법, `BepInEx\LogOutput.log`의 관련 로그를 첨부해 주세요. UI 문제의 경우 스크린샷을 함께 첨부하면 좋습니다.'''
 note_i18n.ja = """
+全ステージのレシピや注文履歴を閲覧し、カード配置を編集できます。管理ツールのパッケージは初回起動時にローカル素材を準備するため、Python の別途インストールは不要です。
+
 BepInEx ベースの《Overcooked! 2》レシピビューア MOD です。ゲーム本来のレシピカードを使って現在のレベルの利用可能なレシピをすべて表示し、事前の確認や整理、共有をしやすくします。
 
 **これはレシピの表示・並べ替え・共有ツールです。ビューア内の表示とレイアウトのみを変更し、実際の注文、注文生成ロジック、提供順、タイマー、スコアは変更しません。**
