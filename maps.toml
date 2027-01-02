@@ -1,6 +1,27 @@
 type = "map"
 
 [[map_sources]]
+id = "mow-kitchen-chaos"
+mode = "release-tags"
+provider = "github"
+username = "MoW2003"
+repository = "kitchenChaos"
+region = ""
+[map_sources.nickname_i18n]
+zh-CN = "MOW的地图源"
+zh-TW = "MOW的地圖源"
+en = "MOW's map source"
+ko = "MOW의 지도 소스"
+ja = "MOWのマップソース"
+de = "Kartenquelle von MOW"
+fr = "Source de cartes de MOW"
+it = "Fonte delle mappe di MOW"
+es-ES = "Fuente de mapas de MOW"
+ru = "Источник карт MOW"
+pl = "Źródło map MOW"
+pt-BR = "Fonte de mapas de MOW"
+
+[[map_sources]]
 id = "maps-oc2-map-dxm"
 mode = "release-tags"
 provider = "gitcode"
