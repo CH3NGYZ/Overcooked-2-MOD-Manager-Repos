@@ -75,7 +75,7 @@ kind = "conflicts"
 guid = "local.oc2.levelcompatibility"
 
 [[mods]]
-max_release = 5
+max_release = 10
 enabled = true
 # 仓库基本信息
 name_i18n.zh-CN = "自制地图 快速载入 (卡餐车加速)"
