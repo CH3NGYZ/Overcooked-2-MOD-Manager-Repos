@@ -890,9 +890,8 @@ kind = "requires"
 guid = "oc2.levelbrowser"
 
 [[mods.relations.by_version.rules]]
-kind = "requires"
+kind = "conflicts"
 guid = "oc2.diylevel.fastinit"
-version = ">1.10.3"
 
 # [[mods.relations.by_version.rules]]
 # kind = "requires"

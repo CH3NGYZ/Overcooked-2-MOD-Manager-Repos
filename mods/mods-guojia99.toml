@@ -618,6 +618,15 @@ kind = "requires"
 guid = "dev.gua.overcooked.diylevel"
 version = ">=0.11.0,<0.12.0"
 
+# 分版本依赖
+[[mods.relations.by_version]]
+version = ">=5.0.0"
+
+[[mods.relations.by_version.rules]]
+kind = "requires"
+guid = "dev.gua.overcooked.diylevel"
+version = ">=0.12.0"
+
 [[mods.repositories]]
 provider = "gitcode"
 username = "CH3NGYZ"
