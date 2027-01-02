@@ -1,7 +1,7 @@
 type = "mod"
 
 [[mods]]
-max_release = 3
+max_release = 5
 enabled = true
 # 仓库基本信息
 name_i18n.zh-CN = "厨神秘典"
@@ -441,7 +441,7 @@ note_i18n.ja = """
 """
 
 [[mods]]
-max_release = 3
+max_release = 5
 enabled = true
 # 仓库基本信息
 name_i18n.zh-CN = "最大订单数修复 星空"

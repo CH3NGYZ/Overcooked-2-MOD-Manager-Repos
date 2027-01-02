@@ -1,7 +1,7 @@
 type = "mod"
 
 [[mods]]
-max_release = 3
+max_release = 5
 enabled = true
 name_i18n.zh-CN = "庖厨绘录"
 name_i18n.zh-TW = "庖廚繪錄"

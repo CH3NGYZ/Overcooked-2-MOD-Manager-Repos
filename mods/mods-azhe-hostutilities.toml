@@ -2,7 +2,7 @@ type = "mod"
 
 
 [[mods]]
-max_release = 3
+max_release = 5
 enabled = true
 # 仓库基本信息
 name_i18n.zh-CN = "主机实用 MOD（街机 MOD）稳定版"
@@ -118,7 +118,7 @@ replaces = [{ provider = "github", username = "CH3NGYZ", repository = "Overcooke
 
 
 [[mods]]
-max_release = 3
+max_release = 5
 enabled = true
 # 仓库基本信息
 name_i18n.zh-CN = "主机实用 MOD（街机 MOD）测试版"

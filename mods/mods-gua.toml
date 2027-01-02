@@ -1,7 +1,7 @@
 type = "mod"
 
 [[mods]]
-max_release = 3
+max_release = 5
 enabled = true
 # 仓库基本信息
 name_i18n.zh-CN = "DIYLevel - 自定义关卡"
@@ -918,7 +918,7 @@ repository = "Overcooked2-LevelEditor"
 
 
 [[mods]]
-max_release = 3
+max_release = 5
 enabled = true
 # 仓库基本信息
 name_i18n.zh-CN = "投掷一切 MOD"
@@ -1063,7 +1063,7 @@ note_i18n.ja = """
 """
 
 [[mods]]
-max_release = 3
+max_release = 5
 enabled = true
 # 仓库基本信息
 name_i18n.zh-CN = "喷气背包 MOD"
@@ -1220,7 +1220,7 @@ note_i18n.ja = """
 """
 
 [[mods]]
-max_release = 3
+max_release = 5
 enabled = true
 # 仓库基本信息
 name_i18n.zh-CN = "更多菜单 MOD"
@@ -1365,7 +1365,7 @@ note_i18n.ja = """
 """
 
 [[mods]]
-max_release = 3
+max_release = 5
 enabled = true
 # 仓库基本信息
 name_i18n.zh-CN = "换位 MOD"
@@ -1474,7 +1474,7 @@ note_i18n.ja = """
 """
 
 [[mods]]
-max_release = 3
+max_release = 5
 enabled = true
 # 仓库基本信息
 name_i18n.zh-CN = "随机食材 MOD"
@@ -1607,7 +1607,7 @@ note_i18n.ja = """
 """
 
 [[mods]]
-max_release = 3
+max_release = 5
 enabled = true
 # 仓库基本信息
 name_i18n.zh-CN = "困难敌群 MOD"
